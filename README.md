@@ -31,6 +31,9 @@ Python 3 and nothing else. A push to `main` builds and publishes the site
   firmware would, and plays a captured camera boot into its terminal.
 - `lib/player.js` and `lib/anim.js` play a drawn animation with an optional narration
   (`backpack/hookup/`).
+- A drawn animation inside a live scene (`backpack/sim/clip-anim.html`) is written as
+  [Motion](https://motion.dev) sequences: lists of what moves and when, which can be started
+  from any time. Its `run(n, from)` and `setPaused()` are what `lib/live.js` calls.
 - `backpack/vendor/backpack-ui` holds the firmware's pages; `./sync-backpack.sh` refreshes
   them from a thingino-backpack checkout.
 
@@ -43,5 +46,6 @@ backpack firmware whose pages it runs.
   by Melissa LeBlanc-Williams for Adafruit Industries, MIT licence
   (`backpack/vendor/espflash/LICENSE.md`), with its header and footer cropped and its
   flashing library replaced by one that only prints.
+- Animations use [Motion](https://motion.dev), MIT licence (`backpack/vendor/motion/LICENSE.md`).
 - Montserrat is under the SIL Open Font License 1.1 (`backpack/vendor/backpack-ui/fonts/OFL.txt`).
 - The narration is voiced with [ElevenLabs](https://elevenlabs.io/).

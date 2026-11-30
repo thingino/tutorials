@@ -1,6 +1,7 @@
 // Stands in for esptool-js in a staged take of a web flasher: the same two classes the
 // page imports, printing what esptool-js prints for an ESP32-S3, with no device behind it.
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// window.SIM_FAST: the player is seeking, so nothing waits.
+const sleep = (ms) => new Promise((r) => setTimeout(r, window.SIM_FAST ? 0 : ms));
 export class Transport {
   constructor(device) { this.device = device; }
   async connect() {} async disconnect() {} async waitForUnlock() {}

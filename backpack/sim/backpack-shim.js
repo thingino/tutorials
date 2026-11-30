@@ -35,8 +35,9 @@
     if (a === 'bootrom') {
       // Power off, boot pin held, power on: the bootrom enumerates, the pin is let go.
       S.camera.power = 'off'; S.camera.boot_pin = 'held'; setUsb([]);
-      setTimeout(() => { S.camera.power = 'on'; }, 900);
-      setTimeout(() => { setUsb(['a108:c309']); S.camera.boot_pin = 'released'; }, 2300);
+      const k = window.SIM_FAST ? 0 : 1;   // the player is seeking: at once
+      setTimeout(() => { S.camera.power = 'on'; }, 900 * k);
+      setTimeout(() => { setUsb(['a108:c309']); S.camera.boot_pin = 'released'; }, 2300 * k);
       return ok('Entering bootrom');
     }
     for (const k of ['bootsel', 'usb_port', 'startup']) if (p.has(k)) S.camera[k] = p.get(k);

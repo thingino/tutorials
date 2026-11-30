@@ -39,7 +39,8 @@ const SCRIPTS = {
 };
 const script = SCRIPTS[new URLSearchParams(location.search).get('script')] || [];
 const t = document.getElementById('t');
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// window.SIM_FAST: the player is seeking, so nothing waits.
+const sleep = (ms) => new Promise((r) => setTimeout(r, window.SIM_FAST ? 0 : ms));
 function prompt() {
   const d = document.createElement('div');
   d.innerHTML = '<span class="p">$ </span><span class="c"></span><span class="cur"></span>';

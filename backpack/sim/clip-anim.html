@@ -95,7 +95,8 @@ PINS.forEach(([name, gpio, color], i) => {
     const d = pad.side === 'r'
       ? `M${ax},${ay} C${ax},${out} ${pad.x + 150},${pad.y} ${pad.x + 7},${pad.y}`
       : `M${ax},${ay} C${ax},${ay + 190} 930,712 790,712 L530,712 C478,712 478,${pad.y} ${pad.x - 7},${pad.y}`;
-    wire = el('path', { d, fill: 'none', stroke: color, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, wiring);
+    // Square ends: a round one would show as a dot at the far pin while the wire is drawn.
+    wire = el('path', { d, fill: 'none', stroke: color, 'stroke-width': 4.5 }, wiring);
   }
   rows.push({ row, wire, pad, color });
 });

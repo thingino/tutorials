@@ -163,11 +163,16 @@ el('text', { x: 970, y: 232, fill: '#ffd166', 'font-size': 20, 'font-weight': 60
 el('text', { x: 970, y: 266, fill: '#d8e2dc', 'font-size': 16 }, mark).textContent = 'A flash chip’s has 25';
 el('text', { x: 970, y: 288, fill: '#d8e2dc', 'font-size': 16 }, mark).textContent = 'in it: W25Q…, GD25Q…,';
 el('text', { x: 970, y: 310, fill: '#d8e2dc', 'font-size': 16 }, mark).textContent = 'XM25QH…, MX25L…';
+// The warning: other chips come in the same package.
 const no = el('g', {}, mark);
-el('text', { x: 690, y: 412, fill: '#ff6b6b', 'font-size': 18, 'font-weight': 600 }, no).textContent = 'Not these, though they have 8 pins too:';
-el('text', { x: 690, y: 444, fill: '#aeb8b0', 'font-size': 16 }, no).textContent = '24C… is an EEPROM. Amplifiers, motor drivers and';
-el('text', { x: 690, y: 468, fill: '#aeb8b0', 'font-size': 16 }, no).textContent = 'power regulators come in the same package.';
-el('text', { x: 690, y: 516, fill: '#8f9a92', 'font-size': 15 }, no).textContent = 'No 25 on it? Search its marking before you clip on.';
+el('rect', { x: 672, y: 384, width: 496, height: 146, rx: 10, fill: '#2a2410', stroke: '#ffd166', 'stroke-width': 2 }, no);
+el('path', { d: 'M716,404 L744,452 L688,452 Z', fill: '#ffd166', stroke: '#ffd166', 'stroke-width': 4, 'stroke-linejoin': 'round' }, no);
+el('rect', { x: 713, y: 418, width: 6, height: 18, rx: 2, fill: '#2a2410' }, no);
+el('circle', { cx: 716, cy: 444, r: 3.5, fill: '#2a2410' }, no);
+el('text', { x: 762, y: 424, fill: '#ffd166', 'font-size': 19, 'font-weight': 600 }, no).textContent = 'Careful: other chips look the same.';
+el('text', { x: 762, y: 450, fill: '#e8eaed', 'font-size': 16 }, no).textContent = 'Many chips have 8 legs. Only clip onto the flash.';
+el('text', { x: 696, y: 484, fill: '#d8e2dc', 'font-size': 15 }, no).textContent = '•  24C… on the marking is a settings memory, not the flash.';
+el('text', { x: 696, y: 510, fill: '#d8e2dc', 'font-size': 15 }, no).textContent = '•  No 25 at all? Search the marking online before you clip on.';
 const flip = el('g', { opacity: 0 }, camera);
 el('path', { d: 'M212,690 a22,12 0 1 1 44,0', fill: 'none', stroke: '#ffd166', 'stroke-width': 3 }, flip);
 el('path', { d: 'M250,683 l7,8 l7,-9', fill: 'none', stroke: '#ffd166', 'stroke-width': 3, 'stroke-linejoin': 'round' }, flip);

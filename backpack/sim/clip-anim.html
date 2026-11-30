@@ -286,6 +286,14 @@ const SEQ = [seq0, seq1, seq2, seq3];
 SEQ.forEach((q) => { q.pause(); q.time = 0; });
 window.SEEKS = true;                        // run() takes a time to start from
 window.LENGTHS = SEQ.map((q) => Math.ceil(q.duration * 1000));
+// Where to look on a small screen, as [from ms, [x, y, w, h]] through each part.
+const FOCI = [
+  [[0, [500, 50, 780, 660]]],
+  [[0, [40, 86, 500, 560]], [2400, [630, 140, 580, 420]], [4300, [40, 86, 640, 630]]],
+  [[0, [40, 16, 640, 600]]],
+  [[0, [600, 50, 670, 630]]],
+];
+window.FOCUS = FOCI[0][0][1];
 let paused = false, live = null;
 window.setPaused = (p) => {
   paused = p;
@@ -303,6 +311,7 @@ window.run = (n, from = 0) => new Promise((done) => {
     const now = performance.now();
     if (!paused) acc += now - last;
     last = now;
+    window.FOCUS = FOCI[n].filter(([from]) => acc >= from).at(-1)[1];
     if (!window.SIM_FAST && acc < ms) return requestAnimationFrame(frame);
     live = null;
     q.pause();

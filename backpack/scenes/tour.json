@@ -3,35 +3,194 @@
   "title": "The backpack’s page",
   "sub": "a tour, tab by tab",
   "steps": [
-    {"src": "sim/backpack.html?bootlog#camera", "actions": [
-      {"caption": ["Camera: power, boot pin and USB.", "Power cycle the camera, put it in its bootrom, and copy the command that flashes it through this backpack."]},
-      {"wait": 1500},
-      {"click": "button[data-action=bootrom]"},
-      {"waitFor": "#st-usb", "match": "a108", "est": 2600},
-      {"wait": 2200}]},
-    {"src": "sim/backpack.html?bootlog&boot&speed=12#camera", "actions": [
-      {"caption": ["Terminal: the camera’s console, in the browser.", "Connect, click the terminal and type. Up to three UARTs, each also on its own network port."]},
-      {"click": "[data-tab=terminal]"},
-      {"wait": 900},
-      {"click": "#term-card .card-h button", "text": "Connect"},
-      {"wait": 6500}]},
-    {"src": "sim/backpack.html?bootlog#terminal", "actions": [
-      {"caption": ["Boot log: the console from the first moment of power.", "Recorded every time the camera powers on, for as long as you set. Copy or download it."]},
-      {"click": "[data-tab=bootlog]"},
-      {"wait": 4500}]},
-    {"src": "sim/backpack.html?bootlog#bootlog", "actions": [
-      {"caption": ["Flash chip: read and write the flash through a clip.", "For a camera that will not start at all: flashrom over the network, with the wiring drawn for your board."]},
-      {"click": "[data-tab=flash]"},
-      {"wait": 4500}]},
-    {"src": "sim/backpack.html?bootlog#flash", "actions": [
-      {"caption": ["Wiring: which pin goes where.", "The pinout for your backpack board. Pick the board at the top."]},
-      {"click": "[data-tab=wiring]"},
-      {"wait": 4500}]},
-    {"src": "sim/backpack.html?bootlog#wiring", "actions": [
-      {"caption": ["Settings: consoles, startup, Wi-Fi and updates.", "Name the UARTs, choose what the camera does when the backpack starts, and update the backpack over Wi-Fi."]},
-      {"click": "[data-tab=settings]"},
-      {"wait": 1800},
-      {"hover": "[data-setting=startup]"},
-      {"wait": 3000}]}
+    {
+      "src": "sim/backpack.html?bootlog#camera",
+      "actions": [
+        {
+          "caption": [
+            "Camera: power, boot pin and USB.",
+            "Power cycle the camera, put it in its bootrom, and copy the command that flashes it through this backpack."
+          ]
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button[data-action=bootrom]"
+        },
+        {
+          "waitFor": "#st-usb",
+          "match": "a108",
+          "est": 2600
+        },
+        {
+          "wait": 2200
+        }
+      ]
+    },
+    {
+      "src": "sim/backpack.html?bootlog&boot&speed=12#camera",
+      "actions": [
+        {
+          "caption": [
+            "Terminal: the camera’s console, in the browser.",
+            "Connect, click the terminal and type. Up to three UARTs, each also on its own network port."
+          ]
+        },
+        {
+          "click": "[data-tab=terminal]"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "look": [
+            56,
+            60,
+            660,
+            495
+          ]
+        },
+        {
+          "wait": 900
+        },
+        {
+          "click": "#term-card .card-h button",
+          "text": "Connect"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "look": [
+            56,
+            100,
+            660,
+            495
+          ]
+        },
+        {
+          "wait": 6500
+        }
+      ]
+    },
+    {
+      "src": "sim/backpack.html?bootlog#terminal",
+      "actions": [
+        {
+          "caption": [
+            "Boot log: the console from the first moment of power.",
+            "Recorded every time the camera powers on, for as long as you set. Copy or download it."
+          ]
+        },
+        {
+          "click": "[data-tab=bootlog]"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "look": [
+            56,
+            60,
+            660,
+            495
+          ]
+        },
+        {
+          "wait": 4500
+        }
+      ]
+    },
+    {
+      "src": "sim/backpack.html?bootlog#bootlog",
+      "actions": [
+        {
+          "caption": [
+            "Flash chip: read and write the flash through a clip.",
+            "For a camera that will not start at all: flashrom over the network, with the wiring drawn for your board."
+          ]
+        },
+        {
+          "click": "[data-tab=flash]"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "look": [
+            56,
+            60,
+            660,
+            495
+          ]
+        },
+        {
+          "wait": 4500
+        }
+      ]
+    },
+    {
+      "src": "sim/backpack.html?bootlog#flash",
+      "actions": [
+        {
+          "caption": [
+            "Wiring: which pin goes where.",
+            "The pinout for your backpack board. Pick the board at the top."
+          ]
+        },
+        {
+          "click": "[data-tab=wiring]"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "look": [
+            56,
+            60,
+            660,
+            495
+          ]
+        },
+        {
+          "wait": 4500
+        }
+      ]
+    },
+    {
+      "src": "sim/backpack.html?bootlog#wiring",
+      "actions": [
+        {
+          "caption": [
+            "Settings: consoles, startup, Wi-Fi and updates.",
+            "Name the UARTs, choose what the camera does when the backpack starts, and update the backpack over Wi-Fi."
+          ]
+        },
+        {
+          "click": "[data-tab=settings]"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "look": [
+            56,
+            60,
+            660,
+            495
+          ]
+        },
+        {
+          "wait": 1800
+        },
+        {
+          "hover": "[data-setting=startup]"
+        },
+        {
+          "wait": 3000
+        }
+      ]
+    }
   ]
 }

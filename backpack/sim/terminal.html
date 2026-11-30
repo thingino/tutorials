@@ -49,6 +49,8 @@ const SCRIPTS = {
     ] },
   ],
 };
+// On a small screen: the lower left, where the lines are.
+window.FOCUS = [0, 250, 880, 470];
 const script = SCRIPTS[new URLSearchParams(location.search).get('script')] || [];
 const t = document.getElementById('t');
 // window.SIM_FAST: the player is seeking, so nothing waits.

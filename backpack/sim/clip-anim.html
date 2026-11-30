@@ -2,27 +2,97 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>clip</title>
 <style>
   @font-face { font-family: Montserrat; font-weight: 400; src: url(montserrat-400.woff2) format("woff2"); }
   @font-face { font-family: Montserrat; font-weight: 600; src: url(montserrat-600.woff2) format("woff2"); }
-  html, body { margin: 0; height: 100%; background: #0c0f0e; overflow: hidden; }
-  svg { display: block; width: 1280px; height: 720px; font-family: Montserrat, sans-serif; }
-  .muted { fill: #8f9a92; font-size: 17px; }
-  .lab { fill: #d8e2dc; font-size: 17px; font-weight: 600; }
+  html, body { height: 100%; margin: 0; background: #0c0f0e; color: #f3f5f1; font-family: Montserrat, system-ui, sans-serif; }
+  /* The picture is panels, each a drawing or a note about one thing. Which are on show is
+     the body's data-shot, and how they are arranged is the width there is: side by side
+     when it is wide, one at a time when it is narrow. */
+  body { box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: clamp(8px, 1.6vw, 20px); overflow: hidden; }
+  .pills { display: none; flex-wrap: wrap; gap: 8px; }
+  .pills span { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-weight: 600; font-size: clamp(12px, 1.3vw, 16px); }
+  .pills .no { background: #2a1114; border: 2px solid #ff6b6b; color: #ff8f8f; }
+  .pills .ok { background: #10241c; border: 2px solid #199e70; color: #5fd3a6; }
+  .pills svg { width: 1.5em; height: 1.5em; flex: none; }
+  .shots { flex: 1; display: grid; grid-template-rows: minmax(0, 1fr); gap: clamp(8px, 1.5vw, 18px); min-height: 0; }
+  .panel { display: none; min-width: 0; min-height: 0; flex-direction: column; animation: in .45s ease; }
+  @keyframes in { from { opacity: 0; } }
+  .art { position: relative; flex: 1; min-height: 0; }
+  .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .boxed { background: #111614; border: 2px solid #2a322d; border-radius: 16px; }
+  svg text { font-family: Montserrat, sans-serif; }
+  .muted { fill: #8f9a92; }
+
+  .list { justify-content: center; gap: clamp(4px, .9vw, 12px); font-size: clamp(13px, 1.65vw, 20px); font-weight: 600; }
+  .list .head, .list .row { display: grid; grid-template-columns: 5.2em 1fr 7.6em; align-items: center; gap: .6em; }
+  .list .head { color: #8f9a92; font-weight: 400; font-size: .78em; }
+  .list .row { color: var(--c, #5f6a63); opacity: .25; }
+  .list .row i { height: 0; border-top: 3px dotted currentColor; opacity: .7; }
+
+  .mark { justify-content: center; }
+  .markbox { display: grid; gap: clamp(10px, 1.6vw, 20px); padding: clamp(12px, 2vw, 26px); }
+  .chipline { display: grid; grid-template-columns: minmax(120px, 1fr) 1fr; gap: clamp(10px, 2vw, 26px); align-items: center; }
+  .chipline svg { width: 100%; height: auto; }
+  .mark h3 { margin: 0 0 .3em; color: #ffd166; font-size: clamp(15px, 1.7vw, 20px); font-weight: 600; }
+  .mark p, .mark li { margin: 0; color: #d8e2dc; font-size: clamp(13px, 1.3vw, 16px); line-height: 1.45; }
+  .mark p b { color: #ffd166; }
+  .warn { display: grid; grid-template-columns: auto 1fr; gap: 12px; padding: clamp(10px, 1.4vw, 16px); background: #2a2410; border: 2px solid #ffd166; border-radius: 10px; }
+  .warn svg { width: clamp(34px, 4.4vw, 56px); height: auto; }
+  .warn ul { margin: .5em 0 0; padding-left: 1.1em; }
+  .flip { margin: 0; color: #ffd166; font-weight: 600; font-size: clamp(13px, 1.3vw, 16px); text-align: center; }
+
+  body[data-shot=dot] .pills, body[data-shot=close] .pills { display: flex; }
+  body[data-shot=wire] .wire, body[data-shot=wire] .list,
+  body[data-shot=cam] .cam, body[data-shot=mark] .mark, body[data-shot=dot] .cam, body[data-shot=close] .close { display: flex; }
+  @media (min-width: 721px) {
+    body[data-shot=wire] .shots { grid-template-columns: minmax(230px, 1fr) 2.2fr; }
+    body[data-shot=cam] .shots, body[data-shot=mark] .shots, body[data-shot=dot] .shots { grid-template-columns: 1fr 1.25fr; }
+    body[data-shot=close] .shots { grid-template-columns: 1fr 1.35fr; }
+    body[data-shot=cam] .mark, body[data-shot=mark] .cam, body[data-shot=dot] .mark, body[data-shot=close] .cam { display: flex; }
+  }
+  @media (max-width: 720px) {
+    body[data-shot=wire] .shots { grid-template-rows: minmax(0, 1fr) auto; }
+    .wire { order: -1; }
+    .list .head { display: none; }
+    .list { gap: 1px; }
+  }
 </style>
 </head>
-<body>
-<svg id="s" viewBox="0 0 1280 720"></svg>
+<body data-shot="wire">
+<div class="pills" id="pills">
+  <span class="no"><svg viewBox="0 0 40 40" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14,8 v8 M26,8 v8 M8,16 h24 v5 a12,10 0 0 1 -24,0 Z M4,36 L36,4"/></svg>Camera: no power at all</span>
+  <span class="ok">Backpack: on or off</span>
+</div>
+<div class="shots">
+  <div class="panel list" id="list"><div class="head"><span>chip pin</span><span></span><span>backpack pin</span></div></div>
+  <div class="panel wire"><div class="art"><svg id="wire" viewBox="462 50 760 676"></svg></div></div>
+  <div class="panel cam"><div class="art"><svg id="cam" viewBox="34 84 502 556"></svg></div><p class="flip" id="flip">↻ Not on this side? Turn the board over.</p></div>
+  <div class="panel mark"><div class="markbox boxed" id="mark">
+    <div class="chipline">
+      <svg viewBox="0 0 290 190"><g fill="#b9bec4"><rect x="30" y="2" width="30" height="18"/><rect x="88" y="2" width="30" height="18"/><rect x="146" y="2" width="30" height="18"/><rect x="204" y="2" width="30" height="18"/><rect x="30" y="170" width="30" height="18"/><rect x="88" y="170" width="30" height="18"/><rect x="146" y="170" width="30" height="18"/><rect x="204" y="170" width="30" height="18"/></g><rect x="12" y="20" width="250" height="150" rx="10" fill="#2b2e31" stroke="#44484d" stroke-width="2"/><circle cx="34" cy="148" r="8" fill="#e8eaed"/><text x="137" y="80" text-anchor="middle" fill="#c8ccd0" font-size="17">winbond</text><text x="137" y="120" text-anchor="middle" fill="#e8eaed" font-size="30" font-weight="600">W<tspan fill="#ffd166">25</tspan>Q128JV</text></svg>
+      <div><h3>Read the marking.</h3><p>A flash chip’s has <b>25</b> in it: W25Q…, GD25Q…, XM25QH…, MX25L…</p></div>
+    </div>
+    <div class="warn">
+      <svg viewBox="0 0 64 58"><path d="M32,6 L60,54 L4,54 Z" fill="#ffd166" stroke="#ffd166" stroke-width="5" stroke-linejoin="round"/><rect x="29" y="22" width="6" height="18" rx="2" fill="#2a2410"/><circle cx="32" cy="47" r="3.5" fill="#2a2410"/></svg>
+      <div><h3>Careful: other chips look the same.</h3><p>Many chips have 8 legs. Only clip onto the flash.</p>
+        <ul><li>24C… on the marking is a settings memory, not the flash.</li><li>No 25 at all? Search the marking online before you clip on.</li></ul></div>
+    </div>
+  </div></div>
+  <div class="panel close"><div class="art boxed"><svg id="close" viewBox="606 56 648 608"></svg></div></div>
+</div>
 <script src="motion.js"></script>
 <script>
-// A drawn animation in two views, four parts, each a Motion sequence (motion.js). window.run(0): the clip's adapter wired to the
-// backpack, every wire to its pin. run(1): the flash chip on a camera board, and how to be
-// sure of it. run(2): its pin 1. run(3): the clip going onto the chip. Each returns a promise for when it is done; with
+// A drawn animation in four parts, each a Motion sequence (motion.js). window.run(0): the
+// clip's adapter wired to the backpack, every wire to its pin. run(1): the flash chip on a
+// camera board, and how to be sure of it. run(2): its pin 1, and what has power. run(3):
+// the clip going onto the chip. Each returns a promise for when it is done; with
 // window.SIM_FAST set (the player is seeking) a part lands on its last frame at once.
 const NS = 'http://www.w3.org/2000/svg';
-const svg = document.getElementById('s');
-const el = (tag, attrs, parent = svg) => {
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs, parent) => {
   const e = document.createElementNS(NS, tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]);
   parent.append(e);
@@ -35,61 +105,58 @@ const PINS = [
   ['DI', 'GPIO9', '#f2c230'], ['CLK', 'GPIO7', '#2fbf71'], ['HOLD', 'GPIO44', '#d55181'], ['VCC', 'GPIO3', '#ff8c00'],
 ];
 
-// =================== view 1: the adapter wired to the backpack ===================
-const wiring = el('g', { opacity: 0 });
-// The backpack: an ESP32-S3-DevKitC-1, its two USB ports up.
+// =================== the adapter wired to the backpack ===================
+const wiring = $('wire');
+// The backpack: an ESP32-S3-DevKitC-1, its two USB ports up. Only the pins in use are named.
 const colL = ['GND', 'GND', 19, 20, 21, 47, 48, 45, 0, 35, 36, 37, 38, 39, 40, 41, 42, 2, 1, 44, 43, 'GND'];
 const colR = ['GND', '5V', 14, 13, 12, 11, 10, 9, 46, 3, 8, 18, 17, 16, 15, 7, 6, 5, 4, 'RST', '3V3', '3V3'];
 const BX = { l: 566, r: 734 }, padY = (i) => 138 + i * 24.5;
 el('rect', { x: 540, y: 104, width: 220, height: 586, rx: 12, fill: '#1b2a1f', stroke: '#2f4a35', 'stroke-width': 3 }, wiring);
 el('rect', { x: 578, y: 84, width: 52, height: 30, rx: 8, fill: '#b8bcc2', stroke: '#3987e5', 'stroke-width': 2 }, wiring);
 el('rect', { x: 670, y: 84, width: 52, height: 30, rx: 8, fill: '#b8bcc2', stroke: '#8a9299', 'stroke-width': 2 }, wiring);
-el('rect', { x: 612, y: 470, width: 76, height: 150, rx: 4, fill: '#9aa0a6' }, wiring);
-el('text', { x: 650, y: 550, 'text-anchor': 'middle', fill: '#2b2f33', 'font-size': 12, 'font-weight': 600 }, wiring).textContent = 'ESP32-S3';
-el('text', { x: 650, y: 68, 'text-anchor': 'middle', class: 'muted', 'font-size': 15 }, wiring).textContent = 'backpack · ESP32-S3-DevKitC-1';
+el('rect', { x: 618, y: 500, width: 64, height: 150, rx: 4, fill: '#9aa0a6' }, wiring);
+el('text', { x: 650, y: 580, 'text-anchor': 'middle', fill: '#2b2f33', 'font-size': 11, 'font-weight': 600 }, wiring).textContent = 'ESP32-S3';
+el('text', { x: 650, y: 70, 'text-anchor': 'middle', class: 'muted', 'font-size': 18 }, wiring).textContent = 'backpack · DevKitC-1';
+const USED = new Set(PINS.map((p) => p[1]).filter(Boolean));
 const pads = {};
 [['l', colL], ['r', colR]].forEach(([side, col]) => col.forEach((name, i) => {
-  const x = BX[side], y = padY(i);
+  const x = BX[side], y = padY(i), key = typeof name === 'number' ? 'GPIO' + name : name;
   const c = el('circle', { cx: x, cy: y, r: 7, fill: '#c9a227', opacity: 0.55 }, wiring);
   el('circle', { cx: x, cy: y, r: 3, fill: '#111' }, wiring);
-  const t = el('text', { x: side === 'l' ? x + 13 : x - 13, y: y + 4, 'text-anchor': side === 'l' ? 'start' : 'end', fill: '#8f9a92', 'font-size': 11, 'font-weight': 600 }, wiring);
-  t.textContent = { 43: 'TX', 44: 'RX' }[name] || name;
-  const key = (typeof name === 'number' ? 'GPIO' + name : name);
-  if (!(key in pads) || side === 'r') pads[key] = { x, y, c, t, side };
+  if (!USED.has(key) || (key in pads && side !== 'r')) return;
+  const t = el('text', { x: side === 'l' ? x + 14 : x - 14, y: y + 6, 'text-anchor': side === 'l' ? 'start' : 'end', fill: '#8f9a92', 'font-size': 17, 'font-weight': 600 }, wiring);
+  t.textContent = name;
+  pads[key] = { x, y, c, t, side };
 }));
 // The adapter: a small square board. The clip's ribbon plugs into the black connector in
 // its middle, and the chip's pins come out four a side: 1 to 4 along one edge, 8 to 5
 // along the other, as on the chip itself.
-const AD = { x: 900, y: 300, w: 216, h: 184 };
-const adPin = (i) => (i < 4 ? [AD.x + 30 + i * 52, AD.y + 18] : [AD.x + 30 + (7 - i) * 52, AD.y + AD.h - 18]);
+const AD = { x: 880, y: 296, w: 276, h: 192 };
+const adPin = (i) => (i < 4 ? [AD.x + 36 + i * 68, AD.y + 18] : [AD.x + 36 + (7 - i) * 68, AD.y + AD.h - 18]);
 el('rect', { x: AD.x, y: AD.y, width: AD.w, height: AD.h, rx: 8, fill: '#1d6a3a', stroke: '#2f8a52', 'stroke-width': 2 }, wiring);
-el('rect', { x: AD.x + 14, y: AD.y + 58, width: AD.w - 28, height: 68, rx: 4, fill: '#16181a', stroke: '#3a3f44', 'stroke-width': 2 }, wiring);
-el('rect', { x: AD.x + 88, y: AD.y + 58, width: 40, height: 12, fill: '#0c0f0e' }, wiring);
+el('rect', { x: AD.x + 14, y: AD.y + 64, width: AD.w - 28, height: 64, rx: 4, fill: '#16181a', stroke: '#3a3f44', 'stroke-width': 2 }, wiring);
 for (let k = 0; k < 8; k++) {
   const o = (k - 3.5) * 6.4;
-  el('path', { d: `M${AD.x + AD.w - 16},${AD.y + 92} C${AD.x + 290},${AD.y + 92} ${AD.x + 280},150 ${AD.x + 400},110`, transform: `translate(${-o * 0.3},${o})`, fill: 'none', stroke: k === 0 ? RED : '#e9e9e4', 'stroke-width': 6.4 }, wiring);
+  el('path', { d: `M${AD.x + AD.w - 16},${AD.y + 96} C${AD.x + 340},${AD.y + 96} ${AD.x + 330},150 ${AD.x + 450},110`, transform: `translate(${-o * 0.3},${o})`, fill: 'none', stroke: k === 0 ? RED : '#e9e9e4', 'stroke-width': 6.4 }, wiring);
 }
-el('text', { x: AD.x + AD.w / 2, y: AD.y + 98, 'text-anchor': 'middle', fill: '#8f9a92', 'font-size': 13, 'font-weight': 600 }, wiring).textContent = 'clip adapter';
-el('text', { x: 1196, y: 440, 'text-anchor': 'middle', class: 'muted', 'font-size': 15 }, wiring).textContent = 'ribbon, to the clip';
+el('text', { x: AD.x + AD.w / 2, y: AD.y + 102, 'text-anchor': 'middle', fill: '#aeb8b0', 'font-size': 16, 'font-weight': 600 }, wiring).textContent = 'clip adapter';
 // The list, and the wires: each drawn in turn, its pin and its line in the list lighting up.
 const rows = [];
-el('text', { x: 70, y: 196, class: 'muted', 'font-size': 15 }, wiring).textContent = 'chip pin';
-el('text', { x: 300, y: 196, class: 'muted', 'font-size': 15 }, wiring).textContent = 'backpack pin';
 PINS.forEach(([name, gpio, color], i) => {
   const [ax, ay] = adPin(i), up = i < 4;
   el('circle', { cx: ax, cy: ay, r: 7, fill: '#d0d4d8' }, wiring);
   el('circle', { cx: ax, cy: ay, r: 3, fill: '#6b7178' }, wiring);
-  el('text', { x: ax, y: ay + (up ? 30 : -19), 'text-anchor': 'middle', fill: '#e8f0ea', 'font-size': 12, 'font-weight': 600 }, wiring).textContent = (i + 1) + ' ' + name;
-  const row = el('g', { opacity: 0.25 }, wiring);
-  const ry = 232 + i * 40;
-  el('text', { x: 70, y: ry, fill: color || '#5f6a63', 'font-size': 20, 'font-weight': 600 }, row).textContent = (i + 1) + ' · ' + name;
-  el('text', { x: 300, y: ry, fill: color || '#5f6a63', 'font-size': 20, 'font-weight': 600 }, row).textContent = gpio || 'not connected';
-  if (gpio) el('path', { d: `M190,${ry - 7} H280`, stroke: color, 'stroke-width': 3, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round' }, row);
+  el('text', { x: ax, y: ay + (up ? 34 : -21), 'text-anchor': 'middle', fill: '#e8f0ea', 'font-size': 16, 'font-weight': 600 }, wiring).textContent = (i + 1) + ' ' + name;
+  const row = document.createElement('div');
+  row.className = 'row';
+  if (color) row.style.setProperty('--c', color);
+  row.innerHTML = `<span>${i + 1} · ${name}</span>${gpio ? '<i></i>' : '<span></span>'}<span>${gpio || 'not connected'}</span>`;
+  $('list').append(row);
   let wire = null, pad = null;
   if (gpio) {
     pad = pads[gpio];
-    // A pin on the board's far side is reached round its lower end.
-    // A wire leaves its pin away from the board's middle, then sweeps over to the backpack.
+    // A wire leaves its pin away from the board's middle, then sweeps over to the backpack;
+    // a pin on the backpack's far side is reached round its lower end.
     const out = ay + (up ? -110 : 110);
     const d = pad.side === 'r'
       ? `M${ax},${ay} C${ax},${out} ${pad.x + 150},${pad.y} ${pad.x + 7},${pad.y}`
@@ -99,38 +166,22 @@ PINS.forEach(([name, gpio, color], i) => {
   }
   rows.push({ row, wire, pad, color });
 });
-// Each part is a Motion sequence: one list of what moves, when, with a playhead that can be
-// put anywhere.
-const steps = [[wiring, { opacity: [0, 1] }, { duration: 0.6, at: 0 }]];
-rows.forEach(({ row, wire, pad, color }, i) => {
-  const at = 0.9 + i * 0.9;
-  steps.push([row, { opacity: [0.25, 1] }, { duration: 0.8, at }]);
-  if (!wire) return;
-  // An undrawn wire is hidden: its round ends would show as dots.
-  wire.style.opacity = 0;
-  steps.push([wire, { opacity: [0, 1] }, { duration: 0.05, at }]);
-  steps.push([wire, { pathLength: [0, 1] }, { duration: 0.8, at, ease: 'easeInOut' }]);
-  steps.push([pad.c, { opacity: [0.55, 1], fill: ['#c9a227', color] }, { duration: 0.25, at: at + 0.7 }]);
-  steps.push([pad.t, { fill: ['#8f9a92', color] }, { duration: 0.25, at: at + 0.7 }]);
-});
-const seq0 = window.seq0 = Motion.animate(steps);
 
-// =================== view 2: the chip on the camera, and the clip ===================
-const camera = el('g', { opacity: 0 });
+// =================== the chip on the camera ===================
 // A camera board from above.
-const cam = el('g', { transform: 'translate(50,96)' }, camera);
+const cam = el('g', { transform: 'translate(50,96)' }, $('cam'));
 el('rect', { x: 0, y: 0, width: 470, height: 500, rx: 26, fill: '#141816', stroke: '#2a322d', 'stroke-width': 3 }, cam);
 for (const [x, y] of [[32, 32], [438, 32], [32, 468], [438, 468]]) {
   el('circle', { cx: x, cy: y, r: 14, fill: '#c87533' }, cam);
   el('circle', { cx: x, cy: y, r: 7, fill: '#0c0f0e' }, cam);
 }
 el('rect', { x: 70, y: 40, width: 150, height: 120, rx: 4, fill: '#2d8a3e' }, cam);
-el('rect', { x: 118, y: 70, width: 56, height: 56, rx: 3, fill: '#1c1f1e' }, cam);
-el('text', { x: 145, y: 152, 'text-anchor': 'middle', fill: '#e8f0ea', 'font-size': 11, 'font-weight': 600 }, cam).textContent = 'Wi-Fi module';
+el('rect', { x: 118, y: 62, width: 56, height: 56, rx: 3, fill: '#1c1f1e' }, cam);
+el('text', { x: 145, y: 148, 'text-anchor': 'middle', fill: '#e8f0ea', 'font-size': 14, 'font-weight': 600 }, cam).textContent = 'Wi-Fi module';
 el('rect', { x: 70, y: 330, width: 120, height: 120, rx: 6, fill: '#1c1f1e' }, cam);
-el('text', { x: 130, y: 386, 'text-anchor': 'middle', fill: '#aeb3b8', 'font-size': 13, 'font-weight': 600 }, cam).textContent = 'INGENIC';
-el('text', { x: 130, y: 404, 'text-anchor': 'middle', fill: '#aeb3b8', 'font-size': 13 }, cam).textContent = 'T31X';
-el('rect', { x: 250, y: 360, width: 150, height: 70, rx: 4, fill: '#1c1f1e' }, cam);
+el('text', { x: 130, y: 388, 'text-anchor': 'middle', fill: '#aeb3b8', 'font-size': 16, 'font-weight': 600 }, cam).textContent = 'INGENIC';
+el('text', { x: 130, y: 410, 'text-anchor': 'middle', fill: '#aeb3b8', 'font-size': 16 }, cam).textContent = 'T31X';
+el('rect', { x: 250, y: 380, width: 150, height: 60, rx: 4, fill: '#1c1f1e' }, cam);
 // Its flash chip: eight legs, a dot at pin 1.
 const FC = { x: 300, y: 190, w: 70, h: 96 };
 for (let i = 0; i < 4; i++) {
@@ -139,67 +190,24 @@ for (let i = 0; i < 4; i++) {
 }
 el('rect', { x: FC.x, y: FC.y, width: FC.w, height: FC.h, rx: 5, fill: '#2b2e31', stroke: '#44484d', 'stroke-width': 2 }, cam);
 el('circle', { cx: FC.x + 13, cy: FC.y + 14, r: 5, fill: '#e8eaed' }, cam);
-el('text', { x: FC.x + FC.w / 2, y: FC.y + FC.h + 40, 'text-anchor': 'middle', fill: '#d8e2dc', 'font-size': 14, 'font-weight': 600 }, cam).textContent = 'flash chip';
-el('text', { x: 235, y: 532, 'text-anchor': 'middle', class: 'muted', 'font-size': 15 }, cam).textContent = 'camera board, from above';
-const chipRing = el('rect', { x: FC.x - 30, y: FC.y - 12, width: FC.w + 60, height: FC.h + 24, rx: 12, fill: 'none', stroke: '#ffd166', 'stroke-width': 4, opacity: 0 }, cam);
-const dotRing = el('circle', { cx: FC.x + 13, cy: FC.y + 14, r: 10, fill: 'none', stroke: RED, 'stroke-width': 4, opacity: 0 }, cam);
-const dotNote = el('g', { opacity: 0 }, cam);
-el('path', { d: `M${FC.x + 22},${FC.y + 6} L${FC.x + 70},${FC.y - 40}`, stroke: RED, 'stroke-width': 3, fill: 'none' }, dotNote);
-el('text', { x: FC.x + 78, y: FC.y - 44, fill: RED, 'font-size': 17, 'font-weight': 600 }, dotNote).textContent = 'dot = pin 1';
-// How to be sure it is the flash: its marking, magnified. It leaves when the close-up comes.
-const mark = el('g', { opacity: 0 }, camera);
-el('path', { d: `M${50 + FC.x + FC.w + 34},${96 + FC.y + 30} L640,250`, stroke: '#ffd166', 'stroke-width': 2, 'stroke-dasharray': '4 6', fill: 'none' }, mark);
-el('rect', { x: 640, y: 150, width: 560, height: 400, rx: 16, fill: '#111614', stroke: '#2a322d', 'stroke-width': 2 }, mark);
-el('rect', { x: 690, y: 190, width: 250, height: 150, rx: 10, fill: '#2b2e31', stroke: '#44484d', 'stroke-width': 2 }, mark);
-for (let i = 0; i < 4; i++) {
-  el('rect', { x: 706 + i * 58, y: 172, width: 30, height: 18, fill: '#b9bec4' }, mark);
-  el('rect', { x: 706 + i * 58, y: 340, width: 30, height: 18, fill: '#b9bec4' }, mark);
-}
-el('circle', { cx: 712, cy: 318, r: 8, fill: '#e8eaed' }, mark);
-el('text', { x: 815, y: 250, 'text-anchor': 'middle', fill: '#c8ccd0', 'font-size': 17 }, mark).textContent = 'winbond';
-const part = el('text', { x: 815, y: 290, 'text-anchor': 'middle', fill: '#e8eaed', 'font-size': 30, 'font-weight': 600 }, mark);
-el('tspan', {}, part).textContent = 'W';
-el('tspan', { fill: '#ffd166' }, part).textContent = '25';
-el('tspan', {}, part).textContent = 'Q128JV';
-el('text', { x: 970, y: 232, fill: '#ffd166', 'font-size': 20, 'font-weight': 600 }, mark).textContent = 'Read the marking.';
-el('text', { x: 970, y: 266, fill: '#d8e2dc', 'font-size': 16 }, mark).textContent = 'A flash chip’s has 25';
-el('text', { x: 970, y: 288, fill: '#d8e2dc', 'font-size': 16 }, mark).textContent = 'in it: W25Q…, GD25Q…,';
-el('text', { x: 970, y: 310, fill: '#d8e2dc', 'font-size': 16 }, mark).textContent = 'XM25QH…, MX25L…';
-// The warning: other chips come in the same package.
-const no = el('g', {}, mark);
-el('rect', { x: 672, y: 384, width: 496, height: 146, rx: 10, fill: '#2a2410', stroke: '#ffd166', 'stroke-width': 2 }, no);
-el('path', { d: 'M716,404 L744,452 L688,452 Z', fill: '#ffd166', stroke: '#ffd166', 'stroke-width': 4, 'stroke-linejoin': 'round' }, no);
-el('rect', { x: 713, y: 418, width: 6, height: 18, rx: 2, fill: '#2a2410' }, no);
-el('circle', { cx: 716, cy: 444, r: 3.5, fill: '#2a2410' }, no);
-el('text', { x: 762, y: 424, fill: '#ffd166', 'font-size': 19, 'font-weight': 600 }, no).textContent = 'Careful: other chips look the same.';
-el('text', { x: 762, y: 450, fill: '#e8eaed', 'font-size': 16 }, no).textContent = 'Many chips have 8 legs. Only clip onto the flash.';
-el('text', { x: 696, y: 484, fill: '#d8e2dc', 'font-size': 15 }, no).textContent = '•  24C… on the marking is a settings memory, not the flash.';
-el('text', { x: 696, y: 510, fill: '#d8e2dc', 'font-size': 15 }, no).textContent = '•  No 25 at all? Search the marking online before you clip on.';
-const flip = el('g', { opacity: 0 }, camera);
-el('path', { d: 'M212,690 a22,12 0 1 1 44,0', fill: 'none', stroke: '#ffd166', 'stroke-width': 3 }, flip);
-el('path', { d: 'M250,683 l7,8 l7,-9', fill: 'none', stroke: '#ffd166', 'stroke-width': 3, 'stroke-linejoin': 'round' }, flip);
-el('text', { x: 276, y: 696, fill: '#ffd166', 'font-size': 16, 'font-weight': 600 }, flip).textContent = 'Not on this side? Turn the board over.';
+el('text', { x: FC.x + FC.w / 2, y: FC.y + FC.h + 44, 'text-anchor': 'middle', fill: '#d8e2dc', 'font-size': 20, 'font-weight': 600 }, cam).textContent = 'flash chip';
+el('text', { x: 235, y: 530, 'text-anchor': 'middle', class: 'muted', 'font-size': 19 }, cam).textContent = 'camera board, from above';
+const chipRing = el('rect', { x: FC.x - 30, y: FC.y - 12, width: FC.w + 60, height: FC.h + 24, rx: 12, fill: 'none', stroke: '#ffd166', 'stroke-width': 4 }, cam);
+const dotRing = el('circle', { cx: FC.x + 13, cy: FC.y + 14, r: 10, fill: 'none', stroke: RED, 'stroke-width': 4 }, cam);
+const dotNote = el('g', {}, cam);
+el('path', { d: `M${FC.x + 22},${FC.y + 6} L${FC.x + 64},${FC.y - 24}`, stroke: RED, 'stroke-width': 3, fill: 'none' }, dotNote);
+el('text', { x: FC.x + 60, y: FC.y - 32, 'text-anchor': 'middle', fill: RED, 'font-size': 22, 'font-weight': 600 }, dotNote).textContent = 'dot = pin 1';
 
-// Power, while the clip goes on: stated where it cannot be missed.
-const power = el('g', { opacity: 0 }, camera);
-el('rect', { x: 50, y: 30, width: 300, height: 48, rx: 24, fill: '#2a1114', stroke: '#ff6b6b', 'stroke-width': 2 }, power);
-el('path', { d: 'M78,44 v10 M90,44 v10 M72,54 h24 v6 a12,10 0 0 1 -24,0 Z', fill: 'none', stroke: '#ff6b6b', 'stroke-width': 3, 'stroke-linejoin': 'round' }, power);
-el('path', { d: 'M66,72 L102,38', stroke: '#ff6b6b', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, power);
-el('text', { x: 116, y: 61, fill: '#ff8f8f', 'font-size': 17, 'font-weight': 600 }, power).textContent = 'Camera: no power at all';
-el('rect', { x: 364, y: 30, width: 226, height: 48, rx: 24, fill: '#10241c', stroke: '#199e70', 'stroke-width': 2 }, power);
-el('text', { x: 477, y: 61, 'text-anchor': 'middle', fill: '#5fd3a6', 'font-size': 17, 'font-weight': 600 }, power).textContent = 'Backpack: on or off';
-
-// The close-up: the chip from the side, where the clip comes down.
-const close = el('g', { opacity: 0, transform: 'translate(590,0)' }, camera);
-el('rect', { x: 20, y: 60, width: 640, height: 600, rx: 18, fill: '#111614', stroke: '#2a322d', 'stroke-width': 2 }, close);
+// =================== the close-up: the chip from the side, and the clip ===================
+const close = el('g', { transform: 'translate(590,0)' }, $('close'));
 el('rect', { x: 90, y: 566, width: 500, height: 26, rx: 4, fill: '#1d3a2a', stroke: '#2f5a40', 'stroke-width': 2 }, close);
-el('text', { x: 340, y: 632, 'text-anchor': 'middle', class: 'muted', 'font-size': 15 }, close).textContent = 'the chip, from the side';
+el('text', { x: 340, y: 636, 'text-anchor': 'middle', class: 'muted', 'font-size': 21 }, close).textContent = 'the chip, from the side';
 const CHIP = { x: 340, top: 512, w: 128, h: 54 };
 el('path', { d: `M${CHIP.x - CHIP.w / 2},${CHIP.top + 34} h-16 v20 h-10`, fill: 'none', stroke: RED, 'stroke-width': 7, 'stroke-linejoin': 'round' }, close);
 el('path', { d: `M${CHIP.x + CHIP.w / 2},${CHIP.top + 34} h16 v20 h10`, fill: 'none', stroke: '#b9bec4', 'stroke-width': 7, 'stroke-linejoin': 'round' }, close);
 el('rect', { x: CHIP.x - CHIP.w / 2, y: CHIP.top, width: CHIP.w, height: CHIP.h, rx: 5, fill: '#2b2e31', stroke: '#44484d', 'stroke-width': 2 }, close);
 el('circle', { cx: CHIP.x - CHIP.w / 2 + 14, cy: CHIP.top + 12, r: 5, fill: '#e8eaed' }, close);
-el('text', { x: CHIP.x - CHIP.w / 2 - 34, y: CHIP.top + 26, 'text-anchor': 'end', fill: RED, 'font-size': 15, 'font-weight': 600 }, close).textContent = 'pin 1 side';
+el('text', { x: CHIP.x - CHIP.w / 2 - 34, y: CHIP.top + 30, 'text-anchor': 'end', fill: RED, 'font-size': 22, 'font-weight': 600 }, close).textContent = 'pin 1 side';
 // The ribbon, behind the clip: eight wires, the red one on the pin 1 side.
 const ribbon = el('g', {}, close);
 const RIB = (y) => `M${CHIP.x},${y - 268} C${CHIP.x},${y - 430} 470,150 700,96`;
@@ -232,26 +240,40 @@ function setClip(y, open) {
 }
 const CLIP_UP = 368, CLIP_ON = 508;
 const clipAll = [clip, ribbon];
-const redNote = el('g', { opacity: 0 }, close);
+const redNote = el('g', {}, close);
 el('path', { d: 'M226,196 L294,214', stroke: RED, 'stroke-width': 3, fill: 'none' }, redNote);
-el('text', { x: 220, y: 190, 'text-anchor': 'end', fill: RED, 'font-size': 17, 'font-weight': 600 }, redNote).textContent = 'red wire';
-const toAdapter = el('text', { x: 600, y: 150, 'text-anchor': 'middle', class: 'muted', 'font-size': 15, opacity: 0 }, close);
+el('text', { x: 220, y: 192, 'text-anchor': 'end', fill: RED, 'font-size': 24, 'font-weight': 600 }, redNote).textContent = 'red wire';
+const toAdapter = el('text', { x: 560, y: 158, 'text-anchor': 'middle', class: 'muted', 'font-size': 20 }, close);
 toAdapter.textContent = 'to the adapter';
 
-// ---------- the parts of view 2, as sequences ----------
-// What a part does not animate keeps the state the part before it ended in.
-for (const g of [camera, mark, flip, power, dotNote, dotRing, chipRing, close, redNote, toAdapter, ...clipAll]) g.style.opacity = 0;
+// =================== the parts, as sequences ===================
+// Each is one list of what moves, when, with a playhead that can be put anywhere. What a
+// part does not animate keeps the state the part before it ended in.
+const mark = $('mark'), flip = $('flip'), power = $('pills');
+for (const g of [mark, flip, power, dotNote, dotRing, chipRing, redNote, toAdapter, ...clipAll]) g.style.opacity = 0;
 const fade = (g, from, to, at, duration = 0.6) => [g, { opacity: [from, to] }, { duration, at }];
 // A sequence is as long as its last movement: this holds it open to `seconds`.
 const lasting = (seconds) => [Motion.motionValue(0), 1, { duration: seconds, at: 0 }];
 
+// The wires, one after another.
+const steps = [];
+rows.forEach(({ row, wire, pad, color }, i) => {
+  const at = 0.9 + i * 0.9;
+  steps.push([row, { opacity: [0.25, 1] }, { duration: 0.8, at }]);
+  if (!wire) return;
+  // An undrawn wire is hidden: its ends would show as dots.
+  wire.style.opacity = 0;
+  steps.push([wire, { opacity: [0, 1] }, { duration: 0.05, at }]);
+  steps.push([wire, { pathLength: [0, 1] }, { duration: 0.8, at, ease: 'easeInOut' }]);
+  steps.push([pad.c, { opacity: [0.55, 1], fill: ['#c9a227', color] }, { duration: 0.25, at: at + 0.7 }]);
+  steps.push([pad.t, { fill: ['#8f9a92', color] }, { duration: 0.25, at: at + 0.7 }]);
+});
+const seq0 = window.seq0 = Motion.animate(steps);
 // The camera board, its flash chip, and how to be sure of it.
 const seq1 = Motion.animate([
-  fade(wiring, 1, 0, 0),
-  fade(camera, 0, 1, 0.35),
-  [chipRing, { opacity: [0, 1, 0.4, 1, 0.4, 0.9] }, { duration: 1.5, at: 1.2 }],
-  fade(mark, 0, 1, 2.5),
-  fade(flip, 0, 1, 4.2),
+  [chipRing, { opacity: [0, 1, 0.4, 1, 0.4, 0.9] }, { duration: 1.5, at: 0.8 }],
+  fade(mark, 0, 1, 2.4),
+  fade(flip, 0, 1, 4.4),
   lasting(6),
 ]);
 // Its pin 1, and what has power.
@@ -268,7 +290,6 @@ const place = () => setClip(CLIP_UP + (CLIP_ON - CLIP_UP) * drop.get(), grip.get
 drop.on('change', place);
 grip.on('change', place);
 const seq3 = Motion.animate([
-  fade(close, 0, 1, 0),
   fade(flip, 1, 0, 0, 0.5),
   ...clipAll.map((g) => fade(g, 0, 1, 0.5, 0.5)),
   fade(toAdapter, 0, 1, 0.5, 0.5),
@@ -279,21 +300,21 @@ const seq3 = Motion.animate([
 ]);
 setClip(CLIP_UP, 1);
 
-// ---------- playing ----------
+// =================== playing ===================
 // run(n, from): part n, from `from` ms into it (a seek that lands inside it). A part starts
 // from the parts before it, finished. setPaused holds a part where it is.
 const SEQ = [seq0, seq1, seq2, seq3];
 SEQ.forEach((q) => { q.pause(); q.time = 0; });
 window.SEEKS = true;                        // run() takes a time to start from
 window.LENGTHS = SEQ.map((q) => Math.ceil(q.duration * 1000));
-// Where to look on a small screen, as [from ms, [x, y, w, h]] through each part.
-const FOCI = [
-  [[0, [500, 50, 780, 660]]],
-  [[0, [40, 86, 500, 560]], [2400, [630, 140, 580, 420]], [4300, [40, 86, 640, 630]]],
-  [[0, [40, 16, 640, 600]]],
-  [[0, [600, 50, 670, 630]]],
+// Which panels are on show, as [from ms, shot] through each part. On a wide page several
+// shots look alike (the camera board beside the marking); on a narrow one each is a panel.
+const SHOTS = [
+  [[0, 'wire']],
+  [[0, 'cam'], [2300, 'mark'], [4300, 'cam']],
+  [[0, 'dot']],
+  [[0, 'close']],
 ];
-window.FOCUS = FOCI[0][0][1];
 let paused = false, live = null;
 window.setPaused = (p) => {
   paused = p;
@@ -311,7 +332,8 @@ window.run = (n, from = 0) => new Promise((done) => {
     const now = performance.now();
     if (!paused) acc += now - last;
     last = now;
-    window.FOCUS = FOCI[n].filter(([from]) => acc >= from).at(-1)[1];
+    const shot = SHOTS[n].filter(([at]) => acc >= at || window.SIM_FAST).at(-1)[1];
+    if (document.body.dataset.shot !== shot) document.body.dataset.shot = shot;
     if (!window.SIM_FAST && acc < ms) return requestAnimationFrame(frame);
     live = null;
     q.pause();

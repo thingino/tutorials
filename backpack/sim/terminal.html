@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>terminal</title>
 <style>
   html, body { margin: 0; height: 100%; background: #0c0f0e; }
   #t > div { flex-shrink: 0; }
-  #t { box-sizing: border-box; height: 100%; overflow: hidden; padding: 26px 32px; font: 18px/1.45 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace; color: #d8e2dc; white-space: pre-wrap; display: flex; flex-direction: column; justify-content: flex-end; }
+  #t { box-sizing: border-box; height: 100%; overflow: hidden; padding: clamp(10px, 2.2vw, 28px); font: clamp(11px, 1.45vw, 18px)/1.45 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace; color: #d8e2dc; white-space: pre-wrap; overflow-wrap: anywhere; display: flex; flex-direction: column; justify-content: flex-end; }
   .p { color: #19c37d; } .dim { color: #7d8a83; } .ok { color: #19c37d; font-weight: 600; }
   .cur { display: inline-block; width: 11px; height: 22px; background: #d8e2dc; vertical-align: -4px; }
 </style>
@@ -49,8 +50,6 @@ const SCRIPTS = {
     ] },
   ],
 };
-// On a small screen: the lower left, where the lines are.
-window.FOCUS = [0, 250, 880, 470];
 const script = SCRIPTS[new URLSearchParams(location.search).get('script')] || [];
 const t = document.getElementById('t');
 // window.SIM_FAST: the player is seeking, so nothing waits.

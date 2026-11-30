@@ -23,6 +23,10 @@ Python 3 and nothing else. A push to `main` builds and publishes the site
 
 ## How a set is made
 
+- The layout is an ordinary responsive page, not a fixed canvas: the frame takes the width
+  there is and the page in it is loaded at that size, so a phone gets each page's own
+  narrow layout. Captions and the bar are text of the page. A drawn animation is built from
+  panels that sit side by side when there is room and show one at a time when there is not.
 - `lib/live.js` plays a scene on live pages. A scene is a JSON file of steps
   (`backpack/scenes/*.json`): each step loads a page into a frame and runs actions on it
   (click, type, choose, wait, a caption). The actions are listed at the top of `lib/live.js`.

@@ -25,14 +25,28 @@
         },
         {
           "caption": [
-            "Find the camera’s flash chip, and its pin 1.",
-            "An 8-pin chip near the processor. A dot on its body marks pin 1. Unplug the camera’s power before you clip on."
+            "Find the camera’s flash chip. Make sure it is the flash.",
+            "Look on both sides of the board, and take your time. Other chips have 8 pins too: read the marking. A flash chip’s has 25 in it, like W25Q128 or XM25QH64."
           ]
         },
         {
           "call": "run",
           "arg": 1,
-          "est": 4000
+          "est": 6000
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "caption": [
+            "Find its pin 1.",
+            "A dot or a dimple in one corner of the chip marks pin 1. Unplug the camera’s power before you clip on."
+          ]
+        },
+        {
+          "call": "run",
+          "arg": 2,
+          "est": 3000
         },
         {
           "wait": 2200
@@ -45,7 +59,7 @@
         },
         {
           "call": "run",
-          "arg": 2,
+          "arg": 3,
           "est": 5000
         },
         {

@@ -16,8 +16,8 @@
 <svg id="s" viewBox="0 0 1280 720"></svg>
 <script>
 // A drawn animation in two views, three parts. window.run(0): the clip's adapter wired to the
-// backpack, every wire to its pin. run(1): the flash chip on a camera board, and its pin 1.
-// run(2): the clip going onto the chip. Each returns a promise for when it is done; with
+// backpack, every wire to its pin. run(1): the flash chip on a camera board, and how to be
+// sure of it. run(2): its pin 1. run(3): the clip going onto the chip. Each returns a promise for when it is done; with
 // window.SIM_FAST set (the player is seeking) a part lands on its last frame at once.
 const NS = 'http://www.w3.org/2000/svg';
 const svg = document.getElementById('s');
@@ -144,6 +144,35 @@ const dotRing = el('circle', { cx: FC.x + 13, cy: FC.y + 14, r: 10, fill: 'none'
 const dotNote = el('g', { opacity: 0 }, cam);
 el('path', { d: `M${FC.x + 22},${FC.y + 6} L${FC.x + 70},${FC.y - 40}`, stroke: RED, 'stroke-width': 3, fill: 'none' }, dotNote);
 el('text', { x: FC.x + 78, y: FC.y - 44, fill: RED, 'font-size': 17, 'font-weight': 600 }, dotNote).textContent = 'dot = pin 1';
+// How to be sure it is the flash: its marking, magnified. It leaves when the close-up comes.
+const mark = el('g', { opacity: 0 }, camera);
+el('path', { d: `M${50 + FC.x + FC.w + 34},${96 + FC.y + 30} L640,250`, stroke: '#ffd166', 'stroke-width': 2, 'stroke-dasharray': '4 6', fill: 'none' }, mark);
+el('rect', { x: 640, y: 150, width: 560, height: 400, rx: 16, fill: '#111614', stroke: '#2a322d', 'stroke-width': 2 }, mark);
+el('rect', { x: 690, y: 190, width: 250, height: 150, rx: 10, fill: '#2b2e31', stroke: '#44484d', 'stroke-width': 2 }, mark);
+for (let i = 0; i < 4; i++) {
+  el('rect', { x: 706 + i * 58, y: 172, width: 30, height: 18, fill: '#b9bec4' }, mark);
+  el('rect', { x: 706 + i * 58, y: 340, width: 30, height: 18, fill: '#b9bec4' }, mark);
+}
+el('circle', { cx: 712, cy: 318, r: 8, fill: '#e8eaed' }, mark);
+el('text', { x: 815, y: 250, 'text-anchor': 'middle', fill: '#c8ccd0', 'font-size': 17 }, mark).textContent = 'winbond';
+const part = el('text', { x: 815, y: 290, 'text-anchor': 'middle', fill: '#e8eaed', 'font-size': 30, 'font-weight': 600 }, mark);
+el('tspan', {}, part).textContent = 'W';
+el('tspan', { fill: '#ffd166' }, part).textContent = '25';
+el('tspan', {}, part).textContent = 'Q128JV';
+el('text', { x: 970, y: 232, fill: '#ffd166', 'font-size': 20, 'font-weight': 600 }, mark).textContent = 'Read the marking.';
+el('text', { x: 970, y: 266, fill: '#d8e2dc', 'font-size': 16 }, mark).textContent = 'A flash chip’s has 25';
+el('text', { x: 970, y: 288, fill: '#d8e2dc', 'font-size': 16 }, mark).textContent = 'in it: W25Q…, GD25Q…,';
+el('text', { x: 970, y: 310, fill: '#d8e2dc', 'font-size': 16 }, mark).textContent = 'XM25QH…, MX25L…';
+const no = el('g', {}, mark);
+el('text', { x: 690, y: 412, fill: '#ff6b6b', 'font-size': 18, 'font-weight': 600 }, no).textContent = 'Not these, though they have 8 pins too:';
+el('text', { x: 690, y: 444, fill: '#aeb8b0', 'font-size': 16 }, no).textContent = '24C… is an EEPROM. Amplifiers, motor drivers and';
+el('text', { x: 690, y: 468, fill: '#aeb8b0', 'font-size': 16 }, no).textContent = 'power regulators come in the same package.';
+el('text', { x: 690, y: 516, fill: '#8f9a92', 'font-size': 15 }, no).textContent = 'No 25 on it? Search its marking before you clip on.';
+const flip = el('g', { opacity: 0 }, camera);
+el('path', { d: 'M212,690 a22,12 0 1 1 44,0', fill: 'none', stroke: '#ffd166', 'stroke-width': 3 }, flip);
+el('path', { d: 'M250,683 l7,8 l7,-9', fill: 'none', stroke: '#ffd166', 'stroke-width': 3, 'stroke-linejoin': 'round' }, flip);
+el('text', { x: 276, y: 696, fill: '#ffd166', 'font-size': 16, 'font-weight': 600 }, flip).textContent = 'Not on this side? Turn the board over.';
+
 // The close-up: the chip from the side, where the clip comes down.
 const close = el('g', { opacity: 0, transform: 'translate(590,0)' }, camera);
 el('rect', { x: 20, y: 60, width: 640, height: 600, rx: 18, fill: '#111614', stroke: '#2a322d', 'stroke-width': 2 }, close);
@@ -193,19 +222,25 @@ el('text', { x: 220, y: 190, 'text-anchor': 'end', fill: RED, 'font-size': 17, '
 const toAdapter = el('text', { x: 600, y: 150, 'text-anchor': 'middle', class: 'muted', 'font-size': 15, opacity: 0 }, close);
 toAdapter.textContent = 'to the adapter';
 
-function part1(k) {            // 4 s
-  wiring.setAttribute('opacity', 1 - ease(k / 0.12));
-  camera.setAttribute('opacity', ease((k - 0.08) / 0.14));
+function part1(k) {            // 6 s: the board, the chip, how to be sure of it
+  wiring.setAttribute('opacity', 1 - ease(k / 0.1));
+  camera.setAttribute('opacity', ease((k - 0.06) / 0.1));
   clipAll.forEach((g) => g.setAttribute('opacity', 0));
-  const p = (k - 0.3) / 0.3, beat = p > 0 && p < 1 ? (p * 2) % 1 : 0;
+  const p = (k - 0.2) / 0.25, beat = p > 0 && p < 1 ? (p * 2) % 1 : 0;
   chipRing.setAttribute('opacity', p > 0 ? (p < 1 ? 1 - 0.6 * beat : 0.9) : 0);
-  const q = (k - 0.62) / 0.38, b2 = q > 0 && q < 1 ? (q * 3) % 1 : 0;
+  mark.setAttribute('opacity', ease((k - 0.42) / 0.1));
+  flip.setAttribute('opacity', ease((k - 0.7) / 0.1));
+}
+function partDot(k) {          // 3 s: its pin 1
+  mark.setAttribute('opacity', 1 - ease(k / 0.2));
+  const q = (k - 0.2) / 0.8, b2 = q > 0 && q < 1 ? (q * 3) % 1 : 0;
   dotNote.setAttribute('opacity', ease(q / 0.2));
   dotRing.setAttribute('r', q >= 1 ? 10 : 9 + 14 * b2);
   dotRing.setAttribute('opacity', q > 0 ? (q < 1 ? 1 - b2 : 0.9) : 0);
 }
 function part2(k) {            // 5 s
   close.setAttribute('opacity', ease(k / 0.12));
+  flip.setAttribute('opacity', 1 - ease(k / 0.1));
   clipAll.forEach((g) => g.setAttribute('opacity', ease((k - 0.1) / 0.1)));
   toAdapter.setAttribute('opacity', ease((k - 0.1) / 0.1));
   // Down over the chip with the jaws held open, then let go.
@@ -215,7 +250,7 @@ function part2(k) {            // 5 s
 setClip(CLIP_UP, 1);
 part0(0);
 
-const PARTS = [[part0, 8500], [part1, 4000], [part2, 5000]];
+const PARTS = [[part0, 8500], [part1, 6000], [partDot, 3000], [part2, 5000]];
 window.run = (n) => new Promise((done) => {
   // A part starts from the parts before it, finished.
   for (let i = 0; i < n; i++) PARTS[i][0](1);

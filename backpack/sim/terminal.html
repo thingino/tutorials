@@ -5,8 +5,9 @@
 <title>terminal</title>
 <style>
   html, body { margin: 0; height: 100%; background: #0c0f0e; }
-  #t { box-sizing: border-box; height: 100%; overflow: hidden; padding: 26px 32px; font: 20px/1.45 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace; color: #d8e2dc; white-space: pre-wrap; display: flex; flex-direction: column; justify-content: flex-end; }
-  .p { color: #19c37d; } .dim { color: #7d8a83; } .ok { color: #19c37d; font-weight: 700; }
+  #t > div { flex-shrink: 0; }
+  #t { box-sizing: border-box; height: 100%; overflow: hidden; padding: 26px 32px; font: 18px/1.45 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace; color: #d8e2dc; white-space: pre-wrap; display: flex; flex-direction: column; justify-content: flex-end; }
+  .p { color: #19c37d; } .dim { color: #7d8a83; } .ok { color: #19c37d; font-weight: 600; }
   .cur { display: inline-block; width: 11px; height: 22px; background: #d8e2dc; vertical-align: -4px; }
 </style>
 </head>
@@ -25,6 +26,17 @@ const SCRIPTS = {
       ['', 'serprog: Programmer name is "backpack-serprog"', 700],
       ['', 'Found Winbond flash chip "W25Q128.V" (16384 kB, SPI) on serprog.', 600],
       ['', 'Reading flash... ', 3200, 'done.'],
+    ] },
+    { cmd: 'flashrom -p serprog:ip=thingino-backpack.local:8888 -r check.bin', out: [
+      ['dim', 'flashrom v1.4.0 on Linux 6.8.0 (x86_64)', 300],
+      ['', '', 300],
+      ['', 'serprog: Programmer name is "backpack-serprog"', 600],
+      ['', 'Found Winbond flash chip "W25Q128.V" (16384 kB, SPI) on serprog.', 600],
+      ['', 'Reading flash... ', 3200, 'done.'],
+    ] },
+    { cmd: 'sha256sum stock.bin check.bin', out: [
+      ['ok', '5f2b8c1e9a47d03b6e1c4f7a2d98b05c3e6a1f4d7b20c9e8a5d3f6b1c4e7a209  stock.bin', 500],
+      ['ok', '5f2b8c1e9a47d03b6e1c4f7a2d98b05c3e6a1f4d7b20c9e8a5d3f6b1c4e7a209  check.bin', 300],
     ] },
     { cmd: 'flashrom -p serprog:ip=thingino-backpack.local:8888 -w thingino.bin', out: [
       ['dim', 'flashrom v1.4.0 on Linux 6.8.0 (x86_64)', 300],

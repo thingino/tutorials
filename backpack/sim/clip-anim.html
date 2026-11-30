@@ -178,6 +178,15 @@ el('path', { d: 'M212,690 a22,12 0 1 1 44,0', fill: 'none', stroke: '#ffd166', '
 el('path', { d: 'M250,683 l7,8 l7,-9', fill: 'none', stroke: '#ffd166', 'stroke-width': 3, 'stroke-linejoin': 'round' }, flip);
 el('text', { x: 276, y: 696, fill: '#ffd166', 'font-size': 16, 'font-weight': 600 }, flip).textContent = 'Not on this side? Turn the board over.';
 
+// Power, while the clip goes on: stated where it cannot be missed.
+const power = el('g', { opacity: 0 }, camera);
+el('rect', { x: 50, y: 30, width: 300, height: 48, rx: 24, fill: '#2a1114', stroke: '#ff6b6b', 'stroke-width': 2 }, power);
+el('path', { d: 'M78,44 v10 M90,44 v10 M72,54 h24 v6 a12,10 0 0 1 -24,0 Z', fill: 'none', stroke: '#ff6b6b', 'stroke-width': 3, 'stroke-linejoin': 'round' }, power);
+el('path', { d: 'M66,72 L102,38', stroke: '#ff6b6b', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, power);
+el('text', { x: 116, y: 61, fill: '#ff8f8f', 'font-size': 17, 'font-weight': 600 }, power).textContent = 'Camera: no power at all';
+el('rect', { x: 364, y: 30, width: 226, height: 48, rx: 24, fill: '#10241c', stroke: '#199e70', 'stroke-width': 2 }, power);
+el('text', { x: 477, y: 61, 'text-anchor': 'middle', fill: '#5fd3a6', 'font-size': 17, 'font-weight': 600 }, power).textContent = 'Backpack: on or off';
+
 // The close-up: the chip from the side, where the clip comes down.
 const close = el('g', { opacity: 0, transform: 'translate(590,0)' }, camera);
 el('rect', { x: 20, y: 60, width: 640, height: 600, rx: 18, fill: '#111614', stroke: '#2a322d', 'stroke-width': 2 }, close);
@@ -238,6 +247,7 @@ function part1(k) {            // 6 s: the board, the chip, how to be sure of it
 }
 function partDot(k) {          // 3 s: its pin 1
   mark.setAttribute('opacity', 1 - ease(k / 0.2));
+  power.setAttribute('opacity', ease((k - 0.05) / 0.2));
   const q = (k - 0.2) / 0.8, b2 = q > 0 && q < 1 ? (q * 3) % 1 : 0;
   dotNote.setAttribute('opacity', ease(q / 0.2));
   dotRing.setAttribute('r', q >= 1 ? 10 : 9 + 14 * b2);

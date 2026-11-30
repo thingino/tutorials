@@ -39,8 +39,8 @@
         },
         {
           "caption": [
-            "Find its pin 1.",
-            "A dot or a dimple in one corner of the chip marks pin 1. Unplug the camera’s power before you clip on."
+            "Unplug the camera, then find pin 1.",
+            "The camera must have no power while you clip on. The backpack can stay on: it leaves the clip’s pins alone until flashrom runs. A dot in one corner of the chip marks pin 1."
           ]
         },
         {
@@ -54,7 +54,7 @@
         {
           "caption": [
             "Clip on, red wire to pin 1.",
-            "Squeeze the clip open, seat it straight down over the chip, and let go."
+            "Squeeze the clip open, seat it straight down over the chip, and let go. Check the red wire: a clip on backwards shorts the backpack’s power when flashing starts."
           ]
         },
         {
@@ -87,8 +87,8 @@
         },
         {
           "caption": [
-            "VCC: who powers the chip?",
-            "From the backpack suits most boards: unplug the camera’s own power first. Reads come back all FF or 00? The chip shares the processor’s supply: choose From the camera."
+            "VCC: who powers the chip while flashing?",
+            "From the backpack: the camera stays unplugged, and the backpack powers the chip. Reads all FF or 00? Choose From the camera: the camera is powered, and the backpack holds it in its bootrom."
           ]
         },
         {
@@ -128,8 +128,8 @@
       "actions": [
         {
           "caption": [
-            "Back up the chip first.",
-            "-r reads the whole chip into a file. Keep it: it is the way back to the original firmware."
+            "Back up the chip twice, and compare.",
+            "-r reads the whole chip into a file. Read it again, then compare the two with sha256sum: the same hash twice means a good backup, and a clip that grips every leg."
           ]
         },
         {
@@ -141,7 +141,23 @@
           "est": 8500
         },
         {
-          "wait": 1800
+          "wait": 1200
+        },
+        {
+          "call": "run",
+          "arg": 1,
+          "est": 8500
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "call": "run",
+          "arg": 2,
+          "est": 2500
+        },
+        {
+          "wait": 3500
         },
         {
           "caption": [
@@ -151,7 +167,7 @@
         },
         {
           "call": "run",
-          "arg": 1,
+          "arg": 3,
           "est": 13000
         },
         {

@@ -4,12 +4,62 @@
   "sub": "for a camera that will not start at all",
   "steps": [
     {
+      "src": "sim/clip-anim.html",
+      "actions": [
+        {
+          "caption": [
+            "Wire the clip’s adapter to the backpack.",
+            "Seven wires, one for each pin of the chip. Pin 3, WP, stays unconnected."
+          ]
+        },
+        {
+          "wait": 600
+        },
+        {
+          "call": "run",
+          "arg": 0,
+          "est": 8500
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "caption": [
+            "Find the camera’s flash chip, and its pin 1.",
+            "An 8-pin chip near the processor. A dot on its body marks pin 1. Unplug the camera’s power before you clip on."
+          ]
+        },
+        {
+          "call": "run",
+          "arg": 1,
+          "est": 4000
+        },
+        {
+          "wait": 2200
+        },
+        {
+          "caption": [
+            "Clip on, red wire to pin 1.",
+            "Squeeze the clip open, seat it straight down over the chip, and let go."
+          ]
+        },
+        {
+          "call": "run",
+          "arg": 2,
+          "est": 5000
+        },
+        {
+          "wait": 2800
+        }
+      ]
+    },
+    {
       "src": "sim/backpack.html#flash",
       "actions": [
         {
           "caption": [
-            "Clip onto the camera’s flash chip.",
-            "The Flash chip tab draws the wiring for your board. The dot on the chip is pin 1: line the clip’s red wire up with it."
+            "The Flash chip tab shows the same wiring.",
+            "Drawn for your board, pin by pin: open it to check your wires against it."
           ]
         },
         {

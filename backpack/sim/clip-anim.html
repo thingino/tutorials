@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>clip</title>
+<style>
+  @font-face { font-family: Montserrat; font-weight: 400; src: url(montserrat-400.woff2) format("woff2"); }
+  @font-face { font-family: Montserrat; font-weight: 600; src: url(montserrat-600.woff2) format("woff2"); }
+  html, body { margin: 0; height: 100%; background: #0c0f0e; overflow: hidden; }
+  svg { display: block; width: 1280px; height: 720px; font-family: Montserrat, sans-serif; }
+  .muted { fill: #8f9a92; font-size: 17px; }
+  .lab { fill: #d8e2dc; font-size: 17px; font-weight: 600; }
+</style>
+</head>
+<body>
+<svg id="s" viewBox="0 0 1280 720"></svg>
+<script>
+// A drawn animation in two views, three parts. window.run(0): the clip's adapter wired to the
+// backpack, every wire to its pin. run(1): the flash chip on a camera board, and its pin 1.
+// run(2): the clip going onto the chip. Each returns a promise for when it is done; with
+// window.SIM_FAST set (the player is seeking) a part lands on its last frame at once.
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('s');
+const el = (tag, attrs, parent = svg) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  parent.append(e);
+  return e;
+};
+const ease = (k) => (k <= 0 ? 0 : k >= 1 ? 1 : k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k));
+const RED = '#ff4d6d';
+// The chip's pins, the backpack pin each goes to, and its wire's colour.
+const PINS = [
+  ['CS', 'GPIO5', RED], ['DO', 'GPIO8', '#3987e5'], ['WP', null, null], ['GND', 'GND', '#8b949e'],
+  ['DI', 'GPIO9', '#f2c230'], ['CLK', 'GPIO7', '#2fbf71'], ['HOLD', 'GPIO44', '#d55181'], ['VCC', 'GPIO3', '#ff8c00'],
+];
+
+// =================== view 1: the adapter wired to the backpack ===================
+const wiring = el('g', { opacity: 0 });
+// The backpack: an ESP32-S3-DevKitC-1, its two USB ports up.
+const colL = ['GND', 'GND', 19, 20, 21, 47, 48, 45, 0, 35, 36, 37, 38, 39, 40, 41, 42, 2, 1, 44, 43, 'GND'];
+const colR = ['GND', '5V', 14, 13, 12, 11, 10, 9, 46, 3, 8, 18, 17, 16, 15, 7, 6, 5, 4, 'RST', '3V3', '3V3'];
+const BX = { l: 566, r: 734 }, padY = (i) => 138 + i * 24.5;
+el('rect', { x: 540, y: 104, width: 220, height: 586, rx: 12, fill: '#1b2a1f', stroke: '#2f4a35', 'stroke-width': 3 }, wiring);
+el('rect', { x: 578, y: 84, width: 52, height: 30, rx: 8, fill: '#b8bcc2', stroke: '#3987e5', 'stroke-width': 2 }, wiring);
+el('rect', { x: 670, y: 84, width: 52, height: 30, rx: 8, fill: '#b8bcc2', stroke: '#8a9299', 'stroke-width': 2 }, wiring);
+el('rect', { x: 612, y: 470, width: 76, height: 150, rx: 4, fill: '#9aa0a6' }, wiring);
+el('text', { x: 650, y: 550, 'text-anchor': 'middle', fill: '#2b2f33', 'font-size': 12, 'font-weight': 600 }, wiring).textContent = 'ESP32-S3';
+el('text', { x: 650, y: 68, 'text-anchor': 'middle', class: 'muted', 'font-size': 15 }, wiring).textContent = 'backpack · ESP32-S3-DevKitC-1';
+const pads = {};
+[['l', colL], ['r', colR]].forEach(([side, col]) => col.forEach((name, i) => {
+  const x = BX[side], y = padY(i);
+  const c = el('circle', { cx: x, cy: y, r: 7, fill: '#c9a227', opacity: 0.55 }, wiring);
+  el('circle', { cx: x, cy: y, r: 3, fill: '#111' }, wiring);
+  const t = el('text', { x: side === 'l' ? x + 13 : x - 13, y: y + 4, 'text-anchor': side === 'l' ? 'start' : 'end', fill: '#8f9a92', 'font-size': 11, 'font-weight': 600 }, wiring);
+  t.textContent = { 43: 'TX', 44: 'RX' }[name] || name;
+  const key = (typeof name === 'number' ? 'GPIO' + name : name);
+  if (!(key in pads) || side === 'r') pads[key] = { x, y, c, t, side };
+}));
+// The adapter: a small square board. The clip's ribbon plugs into the black connector in
+// its middle, and the chip's pins come out four a side: 1 to 4 along one edge, 8 to 5
+// along the other, as on the chip itself.
+const AD = { x: 900, y: 300, w: 216, h: 184 };
+const adPin = (i) => (i < 4 ? [AD.x + 30 + i * 52, AD.y + 18] : [AD.x + 30 + (7 - i) * 52, AD.y + AD.h - 18]);
+el('rect', { x: AD.x, y: AD.y, width: AD.w, height: AD.h, rx: 8, fill: '#1d6a3a', stroke: '#2f8a52', 'stroke-width': 2 }, wiring);
+el('rect', { x: AD.x + 14, y: AD.y + 58, width: AD.w - 28, height: 68, rx: 4, fill: '#16181a', stroke: '#3a3f44', 'stroke-width': 2 }, wiring);
+el('rect', { x: AD.x + 88, y: AD.y + 58, width: 40, height: 12, fill: '#0c0f0e' }, wiring);
+for (let k = 0; k < 8; k++) {
+  const o = (k - 3.5) * 6.4;
+  el('path', { d: `M${AD.x + AD.w - 16},${AD.y + 92} C${AD.x + 290},${AD.y + 92} ${AD.x + 280},150 ${AD.x + 400},110`, transform: `translate(${-o * 0.3},${o})`, fill: 'none', stroke: k === 0 ? RED : '#e9e9e4', 'stroke-width': 6.4 }, wiring);
+}
+el('text', { x: AD.x + AD.w / 2, y: AD.y + 98, 'text-anchor': 'middle', fill: '#8f9a92', 'font-size': 13, 'font-weight': 600 }, wiring).textContent = 'clip adapter';
+el('text', { x: 1196, y: 440, 'text-anchor': 'middle', class: 'muted', 'font-size': 15 }, wiring).textContent = 'ribbon, to the clip';
+// The list, and the wires: each drawn in turn, its pin and its line in the list lighting up.
+const rows = [];
+el('text', { x: 70, y: 196, class: 'muted', 'font-size': 15 }, wiring).textContent = 'chip pin';
+el('text', { x: 300, y: 196, class: 'muted', 'font-size': 15 }, wiring).textContent = 'backpack pin';
+PINS.forEach(([name, gpio, color], i) => {
+  const [ax, ay] = adPin(i), up = i < 4;
+  el('circle', { cx: ax, cy: ay, r: 7, fill: '#d0d4d8' }, wiring);
+  el('circle', { cx: ax, cy: ay, r: 3, fill: '#6b7178' }, wiring);
+  el('text', { x: ax, y: ay + (up ? 30 : -19), 'text-anchor': 'middle', fill: '#e8f0ea', 'font-size': 12, 'font-weight': 600 }, wiring).textContent = (i + 1) + ' ' + name;
+  const row = el('g', { opacity: 0.25 }, wiring);
+  const ry = 232 + i * 40;
+  el('text', { x: 70, y: ry, fill: color || '#5f6a63', 'font-size': 20, 'font-weight': 600 }, row).textContent = (i + 1) + ' · ' + name;
+  el('text', { x: 300, y: ry, fill: color || '#5f6a63', 'font-size': 20, 'font-weight': 600 }, row).textContent = gpio || 'not connected';
+  if (gpio) el('path', { d: `M190,${ry - 7} H280`, stroke: color, 'stroke-width': 3, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round' }, row);
+  let wire = null, pad = null;
+  if (gpio) {
+    pad = pads[gpio];
+    // A pin on the board's far side is reached round its lower end.
+    // A wire leaves its pin away from the board's middle, then sweeps over to the backpack.
+    const out = ay + (up ? -110 : 110);
+    const d = pad.side === 'r'
+      ? `M${ax},${ay} C${ax},${out} ${pad.x + 150},${pad.y} ${pad.x + 7},${pad.y}`
+      : `M${ax},${ay} C${ax},${ay + 190} 930,712 790,712 L530,712 C478,712 478,${pad.y} ${pad.x - 7},${pad.y}`;
+    wire = el('path', { d, fill: 'none', stroke: color, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, wiring);
+    wire.len = wire.getTotalLength();
+    wire.setAttribute('stroke-dasharray', wire.len);
+  }
+  rows.push({ row, wire, pad, color });
+});
+function part0(k) {            // 8.5 s
+  wiring.setAttribute('opacity', ease(k / 0.08));
+  rows.forEach(({ row, wire, pad, color }, i) => {
+    const q = ease((k - 0.1 - i * 0.105) / 0.1);
+    row.setAttribute('opacity', 0.25 + 0.75 * q);
+    if (!wire) return;
+    wire.setAttribute('stroke-dashoffset', wire.len * (1 - q));
+    pad.c.setAttribute('opacity', 0.55 + 0.45 * q);
+    pad.c.setAttribute('fill', q > 0.95 ? color : '#c9a227');
+    pad.t.setAttribute('fill', q > 0.95 ? color : '#8f9a92');
+  });
+}
+
+// =================== view 2: the chip on the camera, and the clip ===================
+const camera = el('g', { opacity: 0 });
+// A camera board from above.
+const cam = el('g', { transform: 'translate(50,96)' }, camera);
+el('rect', { x: 0, y: 0, width: 470, height: 500, rx: 26, fill: '#141816', stroke: '#2a322d', 'stroke-width': 3 }, cam);
+for (const [x, y] of [[32, 32], [438, 32], [32, 468], [438, 468]]) {
+  el('circle', { cx: x, cy: y, r: 14, fill: '#c87533' }, cam);
+  el('circle', { cx: x, cy: y, r: 7, fill: '#0c0f0e' }, cam);
+}
+el('rect', { x: 70, y: 40, width: 150, height: 120, rx: 4, fill: '#2d8a3e' }, cam);
+el('rect', { x: 118, y: 70, width: 56, height: 56, rx: 3, fill: '#1c1f1e' }, cam);
+el('text', { x: 145, y: 152, 'text-anchor': 'middle', fill: '#e8f0ea', 'font-size': 11, 'font-weight': 600 }, cam).textContent = 'Wi-Fi module';
+el('rect', { x: 70, y: 330, width: 120, height: 120, rx: 6, fill: '#1c1f1e' }, cam);
+el('text', { x: 130, y: 386, 'text-anchor': 'middle', fill: '#aeb3b8', 'font-size': 13, 'font-weight': 600 }, cam).textContent = 'INGENIC';
+el('text', { x: 130, y: 404, 'text-anchor': 'middle', fill: '#aeb3b8', 'font-size': 13 }, cam).textContent = 'T31X';
+el('rect', { x: 250, y: 360, width: 150, height: 70, rx: 4, fill: '#1c1f1e' }, cam);
+// Its flash chip: eight legs, a dot at pin 1.
+const FC = { x: 300, y: 190, w: 70, h: 96 };
+for (let i = 0; i < 4; i++) {
+  el('rect', { x: FC.x - 18, y: FC.y + 10 + i * 22, width: 18, height: 10, fill: i === 0 ? RED : '#b9bec4' }, cam);
+  el('rect', { x: FC.x + FC.w, y: FC.y + 10 + i * 22, width: 18, height: 10, fill: '#b9bec4' }, cam);
+}
+el('rect', { x: FC.x, y: FC.y, width: FC.w, height: FC.h, rx: 5, fill: '#2b2e31', stroke: '#44484d', 'stroke-width': 2 }, cam);
+el('circle', { cx: FC.x + 13, cy: FC.y + 14, r: 5, fill: '#e8eaed' }, cam);
+el('text', { x: FC.x + FC.w / 2, y: FC.y + FC.h + 40, 'text-anchor': 'middle', fill: '#d8e2dc', 'font-size': 14, 'font-weight': 600 }, cam).textContent = 'flash chip';
+el('text', { x: 235, y: 532, 'text-anchor': 'middle', class: 'muted', 'font-size': 15 }, cam).textContent = 'camera board, from above';
+const chipRing = el('rect', { x: FC.x - 30, y: FC.y - 12, width: FC.w + 60, height: FC.h + 24, rx: 12, fill: 'none', stroke: '#ffd166', 'stroke-width': 4, opacity: 0 }, cam);
+const dotRing = el('circle', { cx: FC.x + 13, cy: FC.y + 14, r: 10, fill: 'none', stroke: RED, 'stroke-width': 4, opacity: 0 }, cam);
+const dotNote = el('g', { opacity: 0 }, cam);
+el('path', { d: `M${FC.x + 22},${FC.y + 6} L${FC.x + 70},${FC.y - 40}`, stroke: RED, 'stroke-width': 3, fill: 'none' }, dotNote);
+el('text', { x: FC.x + 78, y: FC.y - 44, fill: RED, 'font-size': 17, 'font-weight': 600 }, dotNote).textContent = 'dot = pin 1';
+// The close-up: the chip from the side, where the clip comes down.
+const close = el('g', { opacity: 0, transform: 'translate(590,0)' }, camera);
+el('rect', { x: 20, y: 60, width: 640, height: 600, rx: 18, fill: '#111614', stroke: '#2a322d', 'stroke-width': 2 }, close);
+el('rect', { x: 90, y: 566, width: 500, height: 26, rx: 4, fill: '#1d3a2a', stroke: '#2f5a40', 'stroke-width': 2 }, close);
+el('text', { x: 340, y: 632, 'text-anchor': 'middle', class: 'muted', 'font-size': 15 }, close).textContent = 'the chip, from the side';
+const CHIP = { x: 340, top: 512, w: 128, h: 54 };
+el('path', { d: `M${CHIP.x - CHIP.w / 2},${CHIP.top + 34} h-16 v20 h-10`, fill: 'none', stroke: RED, 'stroke-width': 7, 'stroke-linejoin': 'round' }, close);
+el('path', { d: `M${CHIP.x + CHIP.w / 2},${CHIP.top + 34} h16 v20 h10`, fill: 'none', stroke: '#b9bec4', 'stroke-width': 7, 'stroke-linejoin': 'round' }, close);
+el('rect', { x: CHIP.x - CHIP.w / 2, y: CHIP.top, width: CHIP.w, height: CHIP.h, rx: 5, fill: '#2b2e31', stroke: '#44484d', 'stroke-width': 2 }, close);
+el('circle', { cx: CHIP.x - CHIP.w / 2 + 14, cy: CHIP.top + 12, r: 5, fill: '#e8eaed' }, close);
+el('text', { x: CHIP.x - CHIP.w / 2 - 34, y: CHIP.top + 26, 'text-anchor': 'end', fill: RED, 'font-size': 15, 'font-weight': 600 }, close).textContent = 'pin 1 side';
+// The ribbon, behind the clip: eight wires, the red one on the pin 1 side.
+const ribbon = el('g', {}, close);
+const RIB = (y) => `M${CHIP.x},${y - 268} C${CHIP.x},${y - 430} 470,150 700,96`;
+const ribWires = [];
+for (let k = 7; k >= 0; k--) ribWires.push([k, el('path', { fill: 'none', stroke: k === 0 ? RED : '#e9e9e4', 'stroke-width': 6.4, 'stroke-linecap': 'round' }, ribbon)]);
+// The clip: two jaws on a pivot, sprung shut.
+const clip = el('g', {}, close);
+const jawL = el('g', {}, clip), jawR = el('g', {}, clip);
+const JAW = 'M8,-262 L40,-262 L52,-168 L46,-150 L84,-34 L84,34 L66,40 L64,-6 L22,-128 L8,-150 Z';
+el('path', { d: JAW, fill: '#16181a', stroke: '#3a3f44', 'stroke-width': 2, 'stroke-linejoin': 'round' }, jawR);
+el('path', { d: JAW, fill: '#1c1f22', stroke: '#3a3f44', 'stroke-width': 2, 'stroke-linejoin': 'round', transform: 'scale(-1,1)' }, jawL);
+el('rect', { x: 64, y: 22, width: 12, height: 18, fill: '#c9a227' }, jawR);
+el('rect', { x: -76, y: 22, width: 12, height: 18, fill: '#c9a227' }, jawL);
+const spring = el('path', { fill: 'none', stroke: '#b9bec4', 'stroke-width': 5, 'stroke-linejoin': 'round' }, clip);
+el('circle', { cx: 0, cy: -150, r: 9, fill: '#6b7178' }, clip);
+function setClip(y, open) {
+  clip.setAttribute('transform', `translate(${CHIP.x},${y})`);
+  // The handles are squeezed to open the jaws: both turn about the pivot.
+  jawR.setAttribute('transform', `rotate(${-open * 13},0,-150)`);
+  jawL.setAttribute('transform', `rotate(${open * 13},0,-150)`);
+  const w = 30 - open * 16;
+  let d = `M${-w},-214`;
+  for (let i = 1; i <= 8; i++) d += ` L${-w + (2 * w * i) / 8},${-214 + (i % 2 ? -9 : 9)}`;
+  spring.setAttribute('d', d);
+  for (const [k, p] of ribWires) {
+    const o = (k - 3.5) * 6.4;
+    p.setAttribute('d', RIB(y));
+    p.setAttribute('transform', `translate(${o},${-o * 0.25})`);
+  }
+}
+const CLIP_UP = 368, CLIP_ON = 508;
+const clipAll = [clip, ribbon];
+const redNote = el('g', { opacity: 0 }, close);
+el('path', { d: 'M226,196 L294,214', stroke: RED, 'stroke-width': 3, fill: 'none' }, redNote);
+el('text', { x: 220, y: 190, 'text-anchor': 'end', fill: RED, 'font-size': 17, 'font-weight': 600 }, redNote).textContent = 'red wire';
+const toAdapter = el('text', { x: 600, y: 150, 'text-anchor': 'middle', class: 'muted', 'font-size': 15, opacity: 0 }, close);
+toAdapter.textContent = 'to the adapter';
+
+function part1(k) {            // 4 s
+  wiring.setAttribute('opacity', 1 - ease(k / 0.12));
+  camera.setAttribute('opacity', ease((k - 0.08) / 0.14));
+  clipAll.forEach((g) => g.setAttribute('opacity', 0));
+  const p = (k - 0.3) / 0.3, beat = p > 0 && p < 1 ? (p * 2) % 1 : 0;
+  chipRing.setAttribute('opacity', p > 0 ? (p < 1 ? 1 - 0.6 * beat : 0.9) : 0);
+  const q = (k - 0.62) / 0.38, b2 = q > 0 && q < 1 ? (q * 3) % 1 : 0;
+  dotNote.setAttribute('opacity', ease(q / 0.2));
+  dotRing.setAttribute('r', q >= 1 ? 10 : 9 + 14 * b2);
+  dotRing.setAttribute('opacity', q > 0 ? (q < 1 ? 1 - b2 : 0.9) : 0);
+}
+function part2(k) {            // 5 s
+  close.setAttribute('opacity', ease(k / 0.12));
+  clipAll.forEach((g) => g.setAttribute('opacity', ease((k - 0.1) / 0.1)));
+  toAdapter.setAttribute('opacity', ease((k - 0.1) / 0.1));
+  // Down over the chip with the jaws held open, then let go.
+  setClip(CLIP_UP + (CLIP_ON - CLIP_UP) * ease((k - 0.24) / 0.36), 1 - ease((k - 0.64) / 0.12));
+  redNote.setAttribute('opacity', ease((k - 0.8) / 0.12));
+}
+setClip(CLIP_UP, 1);
+part0(0);
+
+const PARTS = [[part0, 8500], [part1, 4000], [part2, 5000]];
+window.run = (n) => new Promise((done) => {
+  // A part starts from the parts before it, finished.
+  for (let i = 0; i < n; i++) PARTS[i][0](1);
+  const [draw, ms] = PARTS[n];
+  const t0 = performance.now();
+  (function frame() {
+    const k = window.SIM_FAST ? 1 : Math.min(1, (performance.now() - t0) / ms);
+    draw(k);
+    if (k < 1) requestAnimationFrame(frame); else done();
+  })();
+});
+</script>
+</body>
+</html>

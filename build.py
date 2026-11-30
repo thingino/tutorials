@@ -44,7 +44,7 @@ write("sim/portal.html", with_shim(read(src, "portal.html"), '<script src="porta
 write("sim/boot.js", "window.SIM_BOOT = " + read(here, "sim/boot.json").strip() + ";\n")
 for f in ("montserrat-400.woff2", "montserrat-600.woff2"):
     shutil.copy(os.path.join(src, "fonts", f), os.path.join(out, "sim", f))
-for f in ("backpack-shim.js", "portal-shim.js", "wifi.html", "terminal.html"):
+for f in ("backpack-shim.js", "portal-shim.js", "wifi.html", "terminal.html", "clip-anim.html"):
     copy("sim/" + f, "sim/" + f)
 
 # Adafruit's flasher: only the tool shows, and nothing is fetched from elsewhere.

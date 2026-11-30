@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>terminal</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0c0f0e; }
+  #t { box-sizing: border-box; height: 100%; overflow: hidden; padding: 26px 32px; font: 20px/1.45 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace; color: #d8e2dc; white-space: pre-wrap; display: flex; flex-direction: column; justify-content: flex-end; }
+  .p { color: #19c37d; } .dim { color: #7d8a83; } .ok { color: #19c37d; font-weight: 700; }
+  .cur { display: inline-block; width: 11px; height: 22px; background: #d8e2dc; vertical-align: -4px; }
+</style>
+</head>
+<body>
+<div id="t"></div>
+<script>
+// A terminal for the tutorials: window.run(n) types command n of the script named in
+// ?script= and prints what the tool prints, at about its pace. The output is written to
+// match the tool's, not captured from a run.
+const SCRIPTS = {
+  flashrom: [
+    { cmd: 'flashrom -p serprog:ip=thingino-backpack.local:8888 -r stock.bin', out: [
+      ['dim', 'flashrom v1.4.0 on Linux 6.8.0 (x86_64)', 300],
+      ['dim', 'flashrom is free software, get the source code at https://flashrom.org', 100],
+      ['', '', 500],
+      ['', 'serprog: Programmer name is "backpack-serprog"', 700],
+      ['', 'Found Winbond flash chip "W25Q128.V" (16384 kB, SPI) on serprog.', 600],
+      ['', 'Reading flash... ', 3200, 'done.'],
+    ] },
+    { cmd: 'flashrom -p serprog:ip=thingino-backpack.local:8888 -w thingino.bin', out: [
+      ['dim', 'flashrom v1.4.0 on Linux 6.8.0 (x86_64)', 300],
+      ['', '', 300],
+      ['', 'serprog: Programmer name is "backpack-serprog"', 600],
+      ['', 'Found Winbond flash chip "W25Q128.V" (16384 kB, SPI) on serprog.', 600],
+      ['', 'Reading old flash chip contents... ', 2200, 'done.'],
+      ['', 'Erase/write done from 0 to ffffff', 3200],
+      ['', 'Verifying flash... ', 2200, 'VERIFIED.', 'ok'],
+    ] },
+  ],
+};
+const script = SCRIPTS[new URLSearchParams(location.search).get('script')] || [];
+const t = document.getElementById('t');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function prompt() {
+  const d = document.createElement('div');
+  d.innerHTML = '<span class="p">$ </span><span class="c"></span><span class="cur"></span>';
+  t.append(d);
+  return d;
+}
+let line = prompt();
+window.run = async (n) => {
+  const s = script[n];
+  for (const ch of s.cmd) { line.querySelector('.c').textContent += ch; await sleep(28); }
+  await sleep(350);
+  line.querySelector('.cur').remove();
+  for (const [cls, text, wait, tail, tailCls] of s.out) {
+    const d = document.createElement('div');
+    if (cls) d.className = cls;
+    d.textContent = text || ' ';
+    t.append(d);
+    await sleep(wait);
+    if (tail) { const e = document.createElement('span'); if (tailCls) e.className = tailCls; e.textContent = tail; d.append(e); await sleep(300); }
+  }
+  line = prompt();
+};
+</script>
+</body>
+</html>

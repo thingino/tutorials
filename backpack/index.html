@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>thingino backpack · tutorials</title>
+<style>
+  @font-face { font-family: Montserrat; font-weight: 400; src: url(sim/montserrat-400.woff2) format("woff2"); }
+  @font-face { font-family: Montserrat; font-weight: 600; src: url(sim/montserrat-600.woff2) format("woff2"); }
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0d1210; color: #f3f5f1; font: 400 17px/1.55 Montserrat, system-ui, sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 3rem 1rem 4rem; }
+  h1 { font-size: 2rem; font-weight: 600; margin: 0 0 .4rem; }
+  h1 span { color: #ff8c00; }
+  .lead { color: #aeb8b0; margin: 0 0 2.2rem; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+  li a { display: grid; grid-template-columns: 2.6rem 1fr; gap: .2rem 1rem; align-items: center; padding: 1rem 1.1rem; border: 1px solid #2a322d; border-radius: 12px;
+    background: #141816; color: inherit; text-decoration: none; }
+  li a:hover, li a:focus-visible { border-color: #199e70; outline: none; }
+  .n { grid-row: span 2; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #199e70; color: #0d1210; font-weight: 600; display: grid; place-items: center; }
+  .t { font-weight: 600; }
+  .d { color: #aeb8b0; font-size: .93rem; }
+  footer { margin-top: 2.5rem; color: #8f9a92; font-size: .9rem; }
+  footer a { color: #aeb8b0; }
+</style>
+</head>
+<body>
+<main>
+  <p style="margin:0 0 1.2rem"><a href="../" style="color:#8f9a92;text-decoration:none;font-size:.9rem">&larr; all thingino tutorials</a></p>
+  <h1><span>thingino</span> backpack</h1>
+  <p class="lead">Short tutorials that play in the page. None of them is a video: the screens are the backpack's real pages running on a simulated device, so pause any of them and click around.</p>
+  <ol>
+    <li><a href="setup.html"><span class="n">1</span><span class="t">Set up the backpack</span><span class="d">Install the firmware from the browser, join it to your Wi-Fi, open its page.</span></a></li>
+    <li><a href="hookup.html"><span class="n">2</span><span class="t">The hookup</span><span class="d">Which wires go from the camera to the backpack: console, USB and the boot pin.</span></a></li>
+    <li><a href="clip.html"><span class="n">3</span><span class="t">Flash with a clip</span><span class="d">For a camera that will not start: read and write its flash chip with flashrom, through the backpack.</span></a></li>
+    <li><a href="tour.html"><span class="n">4</span><span class="t">The backpack's page</span><span class="d">A tour, tab by tab: camera, terminal, boot log, flash chip, wiring, settings.</span></a></li>
+  </ol>
+  <footer>
+    The firmware and its documentation are at <a href="https://github.com/thingino/thingino-backpack">github.com/thingino/thingino-backpack</a>.
+    The install step shows the <a href="https://adafruit.github.io/Adafruit_WebSerial_ESPTool/">Adafruit WebSerial ESPTool</a>, written by Melissa LeBlanc-Williams for Adafruit Industries.
+    The narration is voiced with <a href="https://elevenlabs.io/">ElevenLabs</a>.
+  </footer>
+</main>
+</body>
+</html>

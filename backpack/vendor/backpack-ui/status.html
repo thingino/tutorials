@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thingino backpack</title>
+<style>
+@font-face { font-family: Montserrat; font-weight: 400; font-display: swap; src: url(/montserrat-400.woff2) format("woff2"); }
+@font-face { font-family: Montserrat; font-weight: 600; font-display: swap; src: url(/montserrat-600.woff2) format("woff2"); }
+/* The thingino theme's tokens, as the web flasher, image builder and buildscope use them. */
+:root {
+  --bg: #0d1117; --s1: #161b22; --s2: #21262d; --track: #010409; --line: #30363d;
+  --ink: #c9d1d9; --ink-hi: #e6edf3; --ink2: #8b949e; --ink3: #6e7681;
+  --accent: #ff8c00; --accent-hi: #ff9e2c; --on-accent: #0d1117;
+  --good: #3fb950; --warn: #d29922; --crit: #f85149;
+  --r-pwr: #ff8c00; --r-uart: #199e70; --r-usb: #3987e5; --r-flash: #d55181; --r-vcc: #f85149; --r-gnd: #8b949e;
+  --board: #1b2a1f; --board-edge: #2f4a35; --pad: #c9a227;
+  --sans: Montserrat, system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.55 var(--sans); }
+a { color: var(--ink2); text-decoration: none; }
+a:hover { color: var(--ink-hi); }
+code { font: .9em var(--mono); color: var(--accent); }
+header { border-bottom: 1px solid var(--line); }
+.bar { max-width: 1180px; margin: 0 auto; padding: .75rem 1rem; display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.mark { width: 22px; height: 22px; fill: var(--accent); flex: none; }
+.brand { color: var(--accent); font-weight: 600; font-size: 1.15rem; }
+.unit { color: var(--ink-hi); font-weight: 600; }
+.meta { color: var(--ink2); font-size: .85rem; }
+.pill { margin-left: auto; display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .65rem; border-radius: 99px; background: var(--s2); border: 1px solid var(--line); font-size: .8rem; color: var(--ink2); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink3); }
+.dot.on { background: var(--good); box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 25%, transparent); }
+.dot.off { background: var(--crit); }
+main { max-width: 1180px; margin: 0 auto; padding: 1rem; }
+/* Three fixed columns, each card right under the one above it; one column on a narrow screen. */
+.cols { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; }
+.col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1rem; }
+@media (max-width: 900px) { .cols { flex-direction: column; align-items: stretch; } }
+.card { margin: 0; background: var(--s1); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.card-h { display: flex; align-items: center; gap: .55rem; padding: .6rem 1rem; background: var(--s2); border-bottom: 1px solid var(--line); }
+.card-h h2 { margin: 0; font-size: 1rem; font-weight: 600; color: var(--accent); }
+.card-h svg { width: 18px; height: 18px; flex: none; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card-h .end { margin-left: auto; display: flex; gap: .4rem; align-items: center; }
+.card-b { padding: .85rem 1rem 1rem; }
+p { margin: .35rem 0; }
+.muted { color: var(--ink2); font-size: .88rem; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .85rem; }
+.stat { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: .45rem .65rem; }
+.stat .k { font-size: .7rem; color: var(--ink2); text-transform: uppercase; letter-spacing: .08em; }
+.stat .v { color: var(--ink-hi); font-weight: 600; overflow-wrap: anywhere; }
+.badge { display: inline-block; padding: .1rem .5rem; border-radius: 99px; font-size: .75rem; font-weight: 600; background: var(--ink3); color: var(--bg); }
+.badge.good { background: var(--good); }
+.badge.warn { background: var(--warn); }
+.badge.crit { background: var(--crit); }
+.row { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+button { font: 500 .85rem var(--sans); padding: .4rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--s2); color: var(--ink-hi); cursor: pointer; transition: background .12s, border-color .12s; }
+button:hover { border-color: var(--ink3); background: #262c34; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+button.primary:hover { background: var(--accent-hi); }
+button.danger { color: var(--crit); border-color: color-mix(in srgb, var(--crit) 45%, var(--line)); }
+button:disabled { opacity: .45; cursor: default; }
+input[type=file] { color: var(--ink2); font: .85rem var(--sans); max-width: 100%; }
+input[type=file]::file-selector-button { font: 500 .85rem var(--sans); padding: .4rem .8rem; margin-right: .6rem; border-radius: 6px; border: 1px solid var(--line); background: var(--s2); color: var(--ink-hi); cursor: pointer; }
+select { max-width: 260px; font: .85rem var(--sans); padding: .35rem .55rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-hi); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; background: var(--bg); color: var(--ink2); padding: .3rem .7rem; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button.sel { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.setting { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; align-items: center; padding: .6rem 0; border-top: 1px solid var(--line); }
+.setting .name { color: var(--ink-hi); font-weight: 600; }
+.setting .help { grid-column: 1 / -1; color: var(--ink2); font-size: .82rem; }
+.cmd { display: flex; align-items: stretch; background: var(--track); border: 1px solid var(--line); border-radius: 6px; margin: .45rem 0; }
+.cmd code { flex: 1; padding: .45rem .65rem; font-size: .8rem; white-space: nowrap; overflow-x: auto; color: var(--ink-hi); }
+.cmd button { border: 0; border-left: 1px solid var(--line); border-radius: 0 6px 6px 0; background: transparent; color: var(--ink2); padding: 0 .7rem; font-size: .78rem; }
+.cmd button:hover { color: var(--accent); background: transparent; }
+.addrs { font: .8rem/1.7 var(--mono); color: var(--ink-hi); padding: .3rem 0 0 .9rem; }
+.addrs div { white-space: nowrap; overflow: hidden; }
+details { margin-top: .75rem; border-top: 1px solid var(--line); padding-top: .35rem; }
+summary { cursor: pointer; color: var(--ink2); font-size: .85rem; padding: .25rem 0; }
+.diagram { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: .6rem; margin-top: .6rem; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .7rem 0 0; font-size: .8rem; color: var(--ink2); }
+.legend span::before { content: ""; display: inline-block; width: .7rem; height: .7rem; border-radius: 3px; margin-right: .35rem; vertical-align: -1px; background: var(--c); }
+table.pins { width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: .8rem; }
+table.pins td { padding: .3rem .4rem; border-top: 1px solid var(--line); vertical-align: top; }
+table.pins td:first-child { font-family: var(--mono); white-space: nowrap; width: 1%; }
+.sw { display: inline-block; width: .65rem; height: .65rem; border-radius: 3px; margin-right: .4rem; }
+.progress { height: 6px; background: var(--bg); border-radius: 99px; overflow: hidden; margin-top: .6rem; display: none; }
+.progress div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.term { margin: 0; height: 32rem; overflow-y: auto; background: var(--track); border: 1px solid var(--line); border-radius: 6px; padding: .5rem .65rem; font: 13px/1.4 var(--mono); color: var(--ink); white-space: pre; outline: none; cursor: text; }
+.term:focus { border-color: var(--accent); }
+.term div { min-height: 1.4em; }
+.term .note { color: var(--ink3); }
+.tabs { display: flex; gap: .25rem; border-bottom: 1px solid var(--line); margin-bottom: 1rem; overflow-x: auto; }
+.tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--ink2); padding: .55rem .9rem; font-size: .92rem; white-space: nowrap; }
+.tabs button:hover { color: var(--ink-hi); background: none; }
+.tabs button.sel { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.pane { display: none; }
+.pane.on { display: block; }
+.pane.narrow { max-width: 760px; }
+.grid2 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); align-items: start; }
+.grid2 .wide { grid-column: 1 / -1; }
+.stack { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.card-h > .seg { margin-left: .75rem; }
+.note-box { background: color-mix(in srgb, var(--warn) 12%, transparent); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); color: var(--ink-hi); border-radius: 6px; padding: .6rem .8rem; }
+table.uarts { width: 100%; border-collapse: collapse; margin-top: .6rem; font-size: .85rem; }
+table.uarts td, table.uarts th { padding: .45rem .5rem; border-top: 1px solid var(--line); text-align: left; vertical-align: middle; }
+table.uarts th { color: var(--ink2); font-weight: 500; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; border-top: 0; }
+table.uarts tr.off td { opacity: .4; }
+table.uarts input[type=text] { font: .85rem var(--sans); padding: .35rem .55rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-hi); width: 100%; min-width: 8rem; }
+table.uarts code { color: var(--ink2); white-space: nowrap; }
+.switch { position: relative; display: inline-block; width: 38px; height: 22px; flex: none; }
+.switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.switch span { position: absolute; inset: 0; border-radius: 99px; background: var(--s2); border: 1px solid var(--line); cursor: pointer; transition: background .15s; }
+.switch span::before { content: ""; position: absolute; width: 16px; height: 16px; left: 2px; top: 2px; border-radius: 50%; background: var(--ink2); transition: transform .15s, background .15s; }
+.switch input:checked + span { background: var(--accent); border-color: var(--accent); }
+.switch input:checked + span::before { transform: translateX(16px); background: var(--on-accent); }
+.switch input:disabled + span { opacity: .55; cursor: default; }
+.card-h .end button { padding: .2rem .65rem; font-size: .8rem; }
+footer { text-align: center; color: var(--ink3); font-size: .875rem; padding: 0 1rem 1.5rem; }
+footer .v { color: var(--ink2); }
+#toasts { position: fixed; right: 1rem; bottom: 1rem; display: grid; gap: .5rem; z-index: 10; max-width: min(420px, calc(100vw - 2rem)); }
+.toast { background: var(--s1); border: 1px solid var(--line); border-left: 4px solid var(--good); border-radius: 6px; padding: .55rem .8rem; box-shadow: 0 8px 24px rgb(0 0 0 / .4); font-size: .88rem; animation: in .18s ease-out; }
+.toast.bad { border-left-color: var(--crit); }
+@keyframes in { from { transform: translateY(8px); opacity: 0; } }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <!-- Bootstrap Icons' cpu (MIT), the chip the other thingino apps put before their name. -->
+  <svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 0a.5.5 0 0 1 .5.5V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2A2.5 2.5 0 0 1 14 4.5h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14a2.5 2.5 0 0 1-2.5 2.5v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14A2.5 2.5 0 0 1 2 11.5H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2A2.5 2.5 0 0 1 4.5 2V.5A.5.5 0 0 1 5 0m-.5 3A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13h7a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 11.5 3zM5 6.5A1.5 1.5 0 0 1 6.5 5h3A1.5 1.5 0 0 1 11 6.5v3A1.5 1.5 0 0 1 9.5 11h-3A1.5 1.5 0 0 1 5 9.5zM6.5 6a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5z"/></svg>
+  <span class="brand">thingino backpack</span>
+  <span><span class="unit" id="name">&nbsp;</span> <span class="meta" id="meta"></span></span>
+  <span class="pill"><span class="dot" id="dot"></span><span id="online">connecting</span><span id="signal" hidden></span><span id="temp" hidden></span></span>
+</div></header>
+
+<main>
+<nav class="tabs" id="tabs"><button data-tab="camera">Camera</button><button data-tab="terminal">Terminal</button><button data-tab="bootlog">Boot log</button><button data-tab="flash">Flash chip</button><button data-tab="wiring">Wiring</button><button data-tab="settings">Settings</button></nav>
+<div class="pane" data-pane="camera"><div class="grid2">
+<section class="card">
+  <div class="card-h"><svg viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><h2>Camera</h2><span class="end"><span class="badge" id="power-badge">…</span></span></div>
+  <div class="card-b">
+  <div class="stats">
+    <div class="stat"><div class="k">Power</div><div class="v" id="st-power">…</div></div>
+    <div class="stat"><div class="k">Boot pin</div><div class="v" id="st-boot">…</div></div>
+    <div class="stat"><div class="k">USB</div><div class="v" id="st-usb">…</div></div>
+    <div class="stat"><div class="k">Flash chip</div><div class="v" id="st-flash">…</div></div>
+  </div>
+  <p class="muted" id="st-note" hidden></p>
+  <div class="row">
+    <button class="primary" id="power-toggle">Power on</button>
+    <button data-action="power-cycle" title="Cut the power for a second, then turn it back on">Power cycle</button>
+    <button data-action="bootrom" title="Hold the boot pin through a power cycle, and let go once the bootrom shows up on USB">Enter bootrom</button>
+    <button id="boot-toggle" title="Hold the boot pin and BOOTSEL, so the next power-on boots from USB">Hold boot pin</button>
+  </div>
+  </div>
+</section>
+<div class="stack">
+<section class="card">
+  <div class="card-h"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><h2>Flash the camera</h2></div>
+  <div class="card-b">
+  <p class="muted">Through this backpack's dfu-remote daemon, from a computer or the web flasher in remote mode.</p>
+  <div id="dfu-cmds"></div>
+  <details><summary>Addresses</summary><div class="addrs" id="addrs"></div></details>
+  </div>
+</section>
+<section class="card">
+  <div class="card-h"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg><h2>Console</h2></div>
+  <div class="card-b">
+  <p class="muted">The serial console, raw, one client at a time; a new one takes over. Ctrl-] leaves.</p>
+  <div id="console-cmds"></div>
+  <p class="muted">RFC 2217, for tools that set the baud rate or send a break, on the camera SoC's UART. Its DTR holds the boot pin and RTS cuts the power, as esptool's auto-reset does.</p>
+  <div id="rfc-cmds"></div>
+  </div>
+</section>
+</div>
+</div></div>
+
+<div class="pane" data-pane="terminal">
+<section class="card" id="term-card" >
+  <div class="card-h"><svg viewBox="0 0 24 24"><path d="M4 17l6-5-6-5M12 19h8"/></svg><h2>Terminal</h2><span class="seg" id="term-uarts"></span><span class="end"><span class="badge" id="term-badge">closed</span><button id="term-clear">Clear</button><button class="primary" id="term-open">Connect</button></span></div>
+  <div class="card-b">
+  <div id="terms"></div>
+  <p class="muted">Each UART is also on its own TCP port, raw: connecting here takes it over from socat, and socat takes it back the same way. Click the terminal to type; Ctrl-C over a selection copies it.</p>
+  </div>
+</section>
+</div>
+
+<div class="pane" data-pane="bootlog">
+<section class="card">
+  <div class="card-h"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/></svg><h2>Boot log</h2><span class="end"><span class="badge" id="bl-badge">none yet</span><button id="bl-copy" disabled>Copy</button><button id="bl-get" disabled>Download</button><button class="primary" id="bl-cycle">Power-cycle and record</button></span></div>
+  <div class="card-b">
+  <div class="row" style="align-items:center;gap:10px;margin-bottom:8px">
+    <span class="muted">Record for</span>
+    <span class="seg" id="bl-window"><button data-v="5">5 s</button><button data-v="10">10 s</button><button data-v="30">30 s</button><button data-v="60">1 min</button><button data-v="120">2 min</button></span>
+  </div>
+  <p class="muted" id="bl-state">No boot log yet: one is recorded each time the camera powers on.</p>
+  <pre class="term" id="bl-text" tabindex="0"></pre>
+  <p class="muted">Records the camera's console each time it powers on, even with no terminal open. Each recording replaces the last. A camera that shares the backpack's power starts booting before recording begins, so its first lines may be missing.</p>
+  </div>
+</section>
+</div>
+
+<div class="pane narrow" data-pane="flash">
+<section class="card" id="flash-card">
+  <div class="card-h"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="14" rx="1.5"/><path d="M3 8h3M3 12h3M3 16h3M18 8h3M18 12h3M18 16h3"/></svg><h2>Flash chip</h2><span class="end"><span class="badge" id="lent-badge">idle</span></span></div>
+  <div class="card-b">
+  <p class="note-box" id="flash-off" hidden>The flash programmer is off: UART 2 and 3 use the clip's pins. Set the UARTs back to 1 in Settings to use it.</p>
+  <div id="flash-on">
+  <p class="muted">The camera's SPI flash through a SOIC-8 clip, for flashrom 1.4.0 or later.</p>
+  <div id="serprog-cmds"></div>
+  <div class="setting">
+    <span class="name">VCC</span>
+    <span class="seg" data-flash="vcc"><button data-v="driven">From the backpack</button><button data-v="alone">From the camera</button></span>
+    <span class="help">From the backpack needs the camera off. From the camera is for boards whose flash shares the SoC's rail: each run power-cycles the camera with the boot pin held, so its bootrom leaves the flash alone.</span>
+  </div>
+  <div class="setting">
+    <span class="name">HOLD</span>
+    <span class="seg" data-flash="hold"><button data-v="driven">Driven high</button><button data-v="alone">Left alone</button></span>
+    <span class="help">Chips in quad mode ignore HOLD, so it can be left alone for them.</span>
+  </div>
+  <div class="diagram" id="clip"></div>
+  </div>
+  </div>
+</section>
+</div>
+
+<div class="pane" data-pane="wiring">
+<section class="card">
+  <div class="card-h"><svg viewBox="0 0 24 24"><path d="M9 3v4M15 3v4M7 7h10v5a5 5 0 0 1-10 0zM12 17v4"/></svg><h2>Wiring</h2><span class="end"><select id="board" aria-label="Board"></select></span></div>
+  <div class="card-b">
+  <div class="diagram" id="board-svg"></div>
+  <div class="legend">
+    <span style="--c:var(--r-pwr)">camera control</span>
+    <span style="--c:var(--r-uart)">UART</span>
+    <span style="--c:var(--r-usb)">USB</span>
+    <span style="--c:var(--r-flash)">flash clip</span>
+    <span style="--c:var(--r-vcc)">flash VCC</span>
+    <span style="--c:var(--r-gnd)">ground</span>
+  </div>
+  <table class="pins" id="pin-table"></table>
+  </div>
+</section>
+</div>
+
+<div class="pane" data-pane="settings"><div class="grid2">
+<section class="card wide">
+  <div class="card-h"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg><h2>UARTs</h2></div>
+  <div class="card-b">
+  <p class="muted">Up to three consoles, for a camera with more than one chip to watch: the SoC, a battery or motor MCU, a Wi-Fi chip. UART 2 and 3 use the flash clip's pins, so turning either on turns the flash programmer off; UART 3 also takes the backpack's own log UART. Turning one on or off restarts the backpack.</p>
+  <table class="uarts" id="uart-table"></table>
+  </div>
+</section>
+<section class="card">
+  <div class="card-h"><svg viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><h2>Camera</h2></div>
+  <div class="card-b">
+    <div class="setting" style="border-top:0;padding-top:0">
+      <span class="name">At backpack startup</span>
+      <span class="seg" data-setting="startup"><button data-v="normal">Boot normally</button><button data-v="bootrom">Enter bootrom</button></span>
+      <span class="help">Enter bootrom holds the camera's boot pin from the moment the backpack powers up (not when it only restarts, as after an update), so a camera on the same supply comes up in its bootrom; one behind the power switch gets a power cycle with the pin held instead.<span id="early-hold-note" hidden> This unit's bootloader is older than that: until the backpack is flashed over USB with a full image, it only works with the power switch.</span></span>
+    </div>
+    <div class="setting">
+      <span class="name">BOOTSEL</span>
+      <span class="seg" data-setting="bootsel"><button data-v="low">Pulled low</button><button data-v="high">Driven high</button></span>
+      <span class="help">For boards that bring out the SoC's boot select. It moves with the boot pin; driven high only while the camera is powered.</span>
+    </div>
+    <div class="setting">
+      <span class="name">USB port</span>
+      <span class="seg" data-setting="usb_port"><button data-v="on">Connected</button><button data-v="off">Disconnected</button></span>
+      <span class="help">Disconnected powers the port down and lets go of the lines, for a camera whose SoC hosts a USB Wi-Fi module on them. Entering the bootrom needs it connected.</span>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <div class="card-h"><svg viewBox="0 0 24 24"><path d="M4 17l6-5-6-5M12 19h8"/></svg><h2>Terminal</h2></div>
+  <div class="card-b">
+  <div class="setting" style="border-top:0;padding-top:0">
+    <span class="name">Colors</span>
+    <span class="seg" id="term-colors"><button data-v="show">Show</button><button data-v="plain">Plain text</button></span>
+    <span class="help">Plain text drops the colors and bold a console sends, from the next output on. Kept in this browser.</span>
+  </div>
+  </div>
+</section>
+<section class="card" id="wifi-card" hidden>
+  <div class="card-h"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/></svg><h2>Wi-Fi</h2></div>
+  <div class="card-b">
+  <div class="stats">
+    <div class="stat"><div class="k">Signal</div><div class="v" id="wifi-rssi">…</div></div>
+    <div class="stat"><div class="k">Channel</div><div class="v" id="wifi-channel">…</div></div>
+    <div class="stat" style="grid-column:1/-1"><div class="k">Network</div><div class="v" id="wifi-ssid">…</div></div>
+  </div>
+  <div class="setting">
+    <span class="name">TX power</span>
+    <span class="row"><select id="tx-power"></select><button id="tx-set">Apply</button></span>
+    <span class="help" id="tx-help">The most the radio transmits at.</span>
+  </div>
+  <div class="setting">
+    <span class="name">Forget this network</span>
+    <button class="danger" id="wifi-reset">Reset Wi-Fi</button>
+    <span class="help">Erases the saved network and restarts into the setup portal, an open access point.</span>
+  </div>
+  </div>
+</section>
+<section class="card">
+  <div class="card-h"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></svg><h2>Firmware</h2><span class="end"><span class="badge" id="fw-state">…</span></span></div>
+  <div class="card-b">
+  <p id="fw-now" class="muted">&nbsp;</p>
+  <div class="row"><input type="file" id="fw-file" accept=".bin"><button class="primary" id="fw-send" disabled>Update</button></div>
+  <div class="progress" id="fw-progress"><div></div></div>
+  <p class="muted">A release's <code>-app.bin</code> for this chip. The backpack restarts into it, and goes back to the firmware it runs now if the new one is not on the network within five minutes. A release's <code>-bootloader.bin</code> replaces the bootloader instead, without a restart: keep the power on while it does, as a cut then needs a flash over USB.</p>
+  </div>
+</section>
+</div></div>
+</main>
+<footer><a href="https://github.com/thingino/thingino-backpack" target="_blank" rel="noopener">thingino-backpack</a> <span class="v" id="foot-v"></span></footer>
+<div id="toasts"></div>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+function toast(text, bad) {
+  const t = document.createElement('div');
+  t.className = 'toast' + (bad ? ' bad' : '');
+  t.textContent = text;
+  $('toasts').append(t);
+  setTimeout(() => t.remove(), bad ? 7000 : 3500);
+}
+
+async function call(path, method = 'GET', body) {
+  try {
+    const r = await fetch(path, { method, body });
+    const j = await r.json().catch(() => ({ ok: false, error: 'HTTP ' + r.status }));
+    return j;
+  } catch (e) {
+    return { ok: false, error: 'The backpack did not answer.' };
+  }
+}
+async function act(path, label) {
+  const r = await call(path, 'POST');
+  if (r.ok) toast(r.message || label); else toast(r.error || 'Failed', true);
+  return r;
+}
+
+// Clipboard needs a secure context, which a LAN http page is not.
+function copy(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  const a = document.createElement('textarea');
+  a.value = text; a.style.position = 'fixed'; a.style.opacity = '0';
+  document.body.append(a); a.select(); document.execCommand('copy'); a.remove();
+  return Promise.resolve();
+}
+function cmd(text) {
+  return '<div class="cmd"><code>' + esc(text) + '</code><button data-copy="' + esc(text) + '">Copy</button></div>';
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-copy]');
+  if (b) copy(b.dataset.copy).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1200); });
+});
+
+// Each address on one line: one too wide for the card shrinks until it fits, the rest keep
+// their size. Measured only while the list is open, as a closed one has no width.
+function fitAddrs() {
+  for (const d of $('addrs').children) {
+    d.style.fontSize = '';
+    const room = d.clientWidth, need = d.scrollWidth;
+    if (room && need > room) d.style.fontSize = (parseFloat(getComputedStyle(d).fontSize) * room / need * 0.98) + 'px';
+  }
+}
+
+/* ---------- pins and boards ---------- */
+
+const ROLE_COLOR = { pwr: 'var(--r-pwr)', uart: 'var(--r-uart)', usb: 'var(--r-usb)', flash: 'var(--r-flash)', vcc: 'var(--r-vcc)', gnd: 'var(--r-gnd)' };
+
+// GPIO number -> what the backpack uses it for.
+function roles(p) {
+  const m = {};
+  const add = (g, short, long, c) => { if (g !== undefined && g !== null) m[g] = { short, long, c }; };
+  add(p.power, 'camera power', 'Camera power switch (high: on)', 'pwr');
+  add(p.bootsel, 'BOOTSEL', 'Camera SoC BOOTSEL, on boards that bring it out', 'pwr');
+  const many = uartsOn().length > 1;
+  const n0 = many ? U.uarts[0].name + ' ' : 'UART ';
+  add(p.tx, n0 + 'TX', 'UART 1 TX, to the ' + (many ? U.uarts[0].name : 'camera') + '\'s RX', 'uart');
+  add(p.rx, n0 + 'RX', 'UART 1 RX, from the ' + (many ? U.uarts[0].name : 'camera') + '\'s TX', 'uart');
+  for (const u of U.uarts.slice(1).filter((x) => x.on)) {
+    const i = u.i;
+    add(u.tx, u.name + ' TX', 'UART ' + (i + 1) + ' TX, to the ' + u.name + '\'s RX', 'uart');
+    add(u.rx, u.name + ' RX', 'UART ' + (i + 1) + ' RX, from the ' + u.name + '\'s TX', 'uart');
+  }
+  if (p.clip && !many) {
+    add(p.clip.cs, 'flash CS', 'Flash CS, clip pin 1', 'flash');
+    add(p.clip.miso, 'flash DO', 'Flash DO, clip pin 2', 'flash');
+    add(p.clip.clk, 'flash CLK', 'Flash CLK, clip pin 6', 'flash');
+    add(p.clip.hold, 'flash HOLD', 'Flash HOLD, clip pin 7', 'flash');
+    add(p.clip.vcc, 'flash VCC', 'Flash VCC, clip pin 8, during flashrom only', 'vcc');
+  }
+  add(p.boot, 'boot pin / DI', 'Camera boot pin: flash DI, pin 5, pulled low to boot from USB; also the clip\'s MOSI', 'flash');
+  if (p.usb_dm !== undefined) {
+    add(p.usb_dm, 'USB D-', 'Camera USB D-', 'usb');
+    add(p.usb_dp, 'USB D+', 'Camera USB D+', 'usb');
+  }
+  return m;
+}
+
+// Header pins in physical order, as seen from the top. Columns run left to right; numbers
+// are GPIOs, strings are silkscreen names. usb: where the connector is; native marks the
+// connector wired to the chip's own USB, which is the camera's.
+const BOARDS = {
+  devkitc: {
+    name: 'ESP32-S3-DevKitC-1', chip: 'esp32s3', usbAt: 'bottom', module: true,
+    usb: [{ x: .28, label: 'UART' }, { x: .72, label: 'USB', native: true }],
+    cols: [
+      { side: 'L', pins: ['3V3', '3V3', 'RST', 4, 5, 6, 7, 15, 16, 17, 18, 8, 3, 46, 9, 10, 11, 12, 13, 14, '5V', 'GND'] },
+      { side: 'R', pins: ['GND', 43, 44, 1, 2, 42, 41, 40, 39, 38, 37, 36, 35, 0, 45, 48, 47, 21, 20, 19, 'GND', 'GND'] },
+    ],
+    silk: { 43: 'TX', 44: 'RX' },
+    note: 'Camera USB goes to the port marked USB. The port marked UART is the backpack\'s own log, and drives GPIO44 (RX) whenever it is plugged in.',
+  },
+  devkitc_clone: {
+    name: 'ESP32-S3-DevKitC-1 clone (CH343)', chip: 'esp32s3', usbAt: 'bottom', module: true,
+    usb: [{ x: .28, label: 'USB', native: true }, { x: .72, label: 'UART' }],
+    cols: [
+      { side: 'L', pins: ['3V3', '3V3', 'RST', 4, 5, 6, 7, 15, 16, 17, 18, 8, 3, 46, 9, 10, 11, 12, 13, 14, '5V', 'GND'] },
+      { side: 'R', pins: ['GND', 43, 44, 1, 2, 42, 41, 40, 39, 38, 37, 36, 35, 0, 45, 48, 47, 21, 20, 19, 'GND', 'GND'] },
+    ],
+    silk: { 43: 'TX', 44: 'RX' },
+    note: 'The copies with a CH343 USB-UART bridge swap the two ports. Camera USB goes to the port marked USB. The port marked UART is the backpack\'s own log, and drives GPIO44 (RX) whenever it is plugged in.',
+  },
+  supermini: {
+    name: 'ESP32-S3 Super Mini', chip: 'esp32s3', usbAt: 'top',
+    usb: [{ x: .5, label: 'USB-C', native: true }],
+    cols: [
+      { side: 'L', pins: [43, 44, 1, 2, 3, 4, 5, 6, 7] },
+      { side: 'R', pins: ['5V', 'GND', '3V3', 13, 12, 11, 10, 9, 8] },
+    ],
+    silk: { 43: 'TX', 44: 'RX' },
+    note: 'The USB-C port is the camera\'s USB, so the board is powered from its 5V pin.',
+  },
+  xiao: {
+    name: 'Seeed XIAO ESP32S3', chip: 'esp32s3', usbAt: 'top',
+    usb: [{ x: .5, label: 'USB-C', native: true }],
+    cols: [
+      { side: 'L', pins: [1, 2, 3, 4, 5, 6, 43] },
+      { side: 'R', pins: ['5V', 'GND', '3V3', 9, 8, 7, 44] },
+    ],
+    silk: { 1: 'D0', 2: 'D1', 3: 'D2', 4: 'D3', 5: 'D4', 6: 'D5', 43: 'D6', 44: 'D7', 7: 'D8', 8: 'D9', 9: 'D10' },
+    note: 'The USB-C port is the camera\'s USB, so the board is powered from its 5V pin.',
+  },
+  s2mini: {
+    name: 'LOLIN S2 Mini', chip: 'esp32s2', usbAt: 'bottom',
+    usb: [{ x: .5, label: 'USB-C', native: true }],
+    cols: [
+      { side: 'L', pins: ['EN', 3, 5, 7, 9, 11, 12, '3V3'] },
+      { side: 'L', pins: [1, 2, 4, 6, 8, 10, 13, 14] },
+      { side: 'R', pins: [40, 38, 36, 34, 21, 17, 'GND', 15] },
+      { side: 'R', pins: [39, 37, 35, 33, 18, 16, 'GND', 'VBUS'] },
+    ],
+    silk: {},
+    note: 'The USB-C port is the camera\'s USB, so the board is powered from its VBUS pin.',
+  },
+};
+
+function boardSvg(b, rm) {
+  const pitch = 26, colGap = 24, padX = 26, rowsTop = 70;
+  const rows = Math.max(...b.cols.map((c) => c.pins.length));
+  const nL = b.cols.filter((c) => c.side === 'L').length;
+  const nR = b.cols.length - nL;
+  const inner = b.module ? 230 : 110;
+  const bw = padX * 2 + (nL + nR - 1) * colGap + inner;
+  const bh = rowsTop + rows * pitch + 60;
+  const label = 330, W = label * 2 + bw, bx = label, by = 20;
+  const colX = [];
+  let x = bx + padX;
+  b.cols.forEach((c, i) => {
+    colX.push(x);
+    x += (b.cols[i + 1] && b.cols[i + 1].side !== c.side) ? inner + colGap : colGap;
+  });
+  const top = b.usbAt === 'top';
+  const y0 = by + (top ? rowsTop : 40);
+  let s = '<svg viewBox="0 0 ' + W + ' ' + (bh + 40) + '" font-family="Montserrat, system-ui, sans-serif" role="img" aria-label="' + esc(b.name) + ' wiring">';
+  s += '<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="14" fill="var(--board)" stroke="var(--board-edge)" stroke-width="2"/>';
+  // module or chip
+  const cx = bx + bw / 2;
+  if (b.module) {
+    const my = top ? by + bh - 210 : by + 14;
+    s += '<rect x="' + (cx - 58) + '" y="' + my + '" width="116" height="190" rx="4" fill="#9aa0a6"/><rect x="' + (cx - 58) + '" y="' + my + '" width="116" height="44" fill="#2b2b2b"/>';
+    s += '<text x="' + cx + '" y="' + (my + 120) + '" text-anchor="middle" font-size="12" fill="#333">ESP32-S3</text>';
+  } else {
+    const cy = by + bh / 2;
+    s += '<rect x="' + (cx - 26) + '" y="' + (cy - 26) + '" width="52" height="52" rx="3" fill="#2b2b2b"/>';
+    s += '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="10" fill="#aaa">' + esc(b.chip.replace('esp32', '').toUpperCase()) + '</text>';
+  }
+  // USB connectors
+  for (const u of b.usb) {
+    const ux = bx + bw * u.x, uy = top ? by - 8 : by + bh - 26;
+    s += '<rect x="' + (ux - 22) + '" y="' + uy + '" width="44" height="34" rx="5" fill="#b8bcc2" stroke="' + (u.native ? 'var(--r-usb)' : '#777') + '" stroke-width="' + (u.native ? 3 : 1) + '"/>';
+    const ly = top ? uy + 52 : uy - 8;
+    s += '<text x="' + ux + '" y="' + ly + '" text-anchor="middle" font-size="12" font-weight="600" fill="' + (u.native ? 'var(--r-usb)' : '#cfd6cf') + '">' + esc(u.label) + (u.native ? ' · camera USB' : '') + '</text>';
+  }
+  // pins and labels
+  const rowLabels = { L: [], R: [] };
+  b.cols.forEach((c, ci) => {
+    c.pins.forEach((p, ri) => {
+      const px = colX[ci], py = y0 + ri * pitch + pitch / 2;
+      const isGnd = p === 'GND';
+      const r = typeof p === 'number' ? rm[p] : (isGnd ? { short: 'GND', c: 'gnd' } : null);
+      const col = r ? ROLE_COLOR[r.c] : null;
+      s += '<circle cx="' + px + '" cy="' + py + '" r="8" fill="' + (col || 'var(--pad)') + '" ' + (r ? '' : 'opacity=".55"') + '/><circle cx="' + px + '" cy="' + py + '" r="3.2" fill="#111"/>';
+      const silk = typeof p === 'number' ? (b.silk[p] || String(p)) : p;
+      const inward = c.side === 'L' ? 1 : -1;
+      const lastOfSide = c.side === 'L' ? (ci === nL - 1) : (ci === nL);
+      if (lastOfSide) {
+        s += '<text x="' + (px + inward * 13) + '" y="' + (py + 4) + '" text-anchor="' + (inward > 0 ? 'start' : 'end') + '" font-size="10" fill="#cfd6cf" opacity=".8">' + esc(silk) + '</text>';
+      }
+      if (r && !(isGnd && c.side === 'R' && false)) {
+        const name = typeof p === 'number' ? 'GPIO' + p : p;
+        const list = (rowLabels[c.side][ri] = rowLabels[c.side][ri] || []);
+        const text = isGnd ? 'GND' : name + ' · ' + r.short;
+        if (!list.some((it) => it.text === text)) list.push({ text, col });
+      }
+    });
+  });
+  for (const side of ['L', 'R']) {
+    rowLabels[side].forEach((items, ri) => {
+      if (!items) return;
+      const py = y0 + ri * pitch + pitch / 2;
+      const edge = side === 'L' ? colX[0] - 14 : colX[colX.length - 1] + 14;
+      const tx = side === 'L' ? bx - 14 : bx + bw + 14;
+      s += '<line x1="' + edge + '" y1="' + py + '" x2="' + (side === 'L' ? tx + 4 : tx - 4) + '" y2="' + py + '" stroke="' + items[0].col + '" stroke-width="1.5" opacity=".6"/>';
+      let t = '';
+      items.forEach((it, i) => { t += (i ? '<tspan fill="var(--ink3)">  ·  </tspan>' : '') + '<tspan fill="' + it.col + '">' + esc(it.text) + '</tspan>'; });
+      s += '<text x="' + tx + '" y="' + (py + 5) + '" text-anchor="' + (side === 'L' ? 'end' : 'start') + '" font-size="14" font-weight="600">' + t + '</text>';
+    });
+  }
+  return s + '</svg>';
+}
+
+function clipSvg(c, boot) {
+  const L = [['CS', 'GPIO' + c.cs, 'flash'], ['DO', 'GPIO' + c.miso, 'flash'], ['WP', 'none', null], ['GND', 'GND', 'gnd']];
+  const R = [['VCC', 'GPIO' + c.vcc, 'vcc'], ['HOLD', 'GPIO' + c.hold, 'flash'], ['CLK', 'GPIO' + c.clk, 'flash'], ['DI', 'GPIO' + boot, 'flash']];
+  let s = '<svg viewBox="0 0 600 290" font-family="Montserrat, system-ui, sans-serif" role="img" aria-label="SOIC-8 clip wiring">';
+  s += '<rect x="220" y="20" width="160" height="230" rx="8" fill="#2b2b2b"/><circle cx="244" cy="44" r="7" fill="#d9d9d9"/>';
+  s += '<text x="300" y="138" text-anchor="middle" font-size="14" fill="#bbb">flash chip</text><text x="300" y="158" text-anchor="middle" font-size="12" fill="#888">dot = pin 1</text>';
+  for (let i = 0; i < 4; i++) {
+    const y = 50 + 55 * i;
+    const cl = L[i][2] ? ROLE_COLOR[L[i][2]] : 'var(--ink3)', cr = ROLE_COLOR[R[i][2]];
+    s += '<rect x="192" y="' + y + '" width="28" height="14" fill="#b0b0b0"/><rect x="380" y="' + y + '" width="28" height="14" fill="#b0b0b0"/>';
+    s += '<text x="232" y="' + (y + 12) + '" font-size="13" font-weight="700" fill="#fff">' + (i + 1) + '</text><text x="360" y="' + (y + 12) + '" font-size="13" font-weight="700" fill="#fff">' + (8 - i) + '</text>';
+    s += '<text x="180" y="' + (y + 12) + '" text-anchor="end" font-size="21" font-weight="600" fill="' + cl + '">' + L[i][0] + ' · ' + L[i][1] + '</text>';
+    s += '<text x="420" y="' + (y + 12) + '" font-size="21" font-weight="600" fill="' + cr + '">' + R[i][0] + ' · ' + R[i][1] + '</text>';
+  }
+  s += '<text x="300" y="282" text-anchor="middle" font-size="17" fill="var(--ink2)">Red wire on pin 1, at the dot. 8 is across from 1.</text>';
+  return s + '</svg>';
+}
+
+function pinTable(p, rm) {
+  const rows = Object.keys(rm).map(Number).sort((a, b) => a - b).map((g) => {
+    const r = rm[g];
+    return '<tr><td><span class="sw" style="background:' + ROLE_COLOR[r.c] + '"></span>GPIO' + g + '</td><td>' + esc(r.long) + '</td></tr>';
+  });
+  if (p.usb_dm === undefined && p.usb) rows.push('<tr><td><span class="sw" style="background:var(--r-usb)"></span>' + esc(p.usb) + '</td><td>Camera USB</td></tr>');
+  rows.push('<tr><td><span class="sw" style="background:var(--r-gnd)"></span>GND</td><td>Common ground with the camera</td></tr>');
+  return rows.join('');
+}
+
+function drawBoard() {
+  const key = $('board').value;
+  const rm = roles(info.pins);
+  const b = BOARDS[key];
+  if (!b) { $('board-svg').innerHTML = '<p class="muted">No drawing for this board yet: the table below lists every pin.</p>'; return; }
+  $('board-svg').innerHTML = boardSvg(b, rm) + (b.note ? '<p class="muted" style="margin:.5rem .3rem 0">' + esc(b.note) + '</p>' : '');
+}
+
+/* ---------- state ---------- */
+
+let info = null;
+let camState = null;
+// The UARTs: how many are on, how many the chip has room for, and each one's settings.
+let U = { uarts: [] };
+const uartsOn = () => U.uarts.filter((u) => u.on);
+const BAUDS = [9600, 19200, 38400, 57600, 115200, 230400, 460800, 921600, 1500000];
+
+function showTab(name) {
+  if (!document.querySelector('.pane[data-pane="' + name + '"]')) name = 'camera';
+  for (const b of $('tabs').children) b.classList.toggle('sel', b.dataset.tab === name);
+  for (const el of document.querySelectorAll('.pane')) el.classList.toggle('on', el.dataset.pane === name);
+  try { localStorage.setItem('backpack-tab', name); } catch (e) { /* private mode */ }
+  history.replaceState(null, '', '#' + name);
+  if (name === 'terminal') { termCols(); T.el.focus(); }
+  if (name === 'camera') fitAddrs();
+  if (name === 'bootlog') blPoll();
+}
+$('tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab); };
+
+async function loadUarts() {
+  const r = await call('/api/uarts');
+  U = r.ok === false || !r.uarts ? { uarts: [{ on: true, name: 'Camera SoC', baud: 115200, tx: info.pins.tx, rx: info.pins.rx, port: info.ports.console }] } : r;
+  U.uarts.forEach((u, i) => { u.i = i; });
+  renderUarts();
+}
+
+function renderUarts() {
+  let h = '<tr><th>On</th><th>#</th><th>Name</th><th>Baud</th><th>Pins</th><th>Port</th></tr>';
+  U.uarts.forEach((u, i) => {
+    const bauds = BAUDS.includes(u.baud) ? BAUDS : BAUDS.concat(u.baud).sort((a, b) => a - b);
+    h += '<tr class="' + (u.on ? '' : 'off') + '"><td><label class="switch" title="' + (i ? 'Turn UART ' + (i + 1) + ' on or off' : 'The camera SoC\'s UART is always on') + '"><input type="checkbox" data-on="' + i + '"' + (u.on ? ' checked' : '') + (i ? '' : ' disabled') + ' aria-label="UART ' + (i + 1) + ' on"><span></span></label></td><td>' + (i + 1) + '</td>'
+      + '<td><input type="text" data-name="' + i + '" value="' + esc(u.name) + '" maxlength="24" aria-label="UART ' + (i + 1) + ' name"></td>'
+      + '<td><select data-baud="' + i + '" aria-label="UART ' + (i + 1) + ' baud rate">' + bauds.map((b) => '<option' + (b === u.baud ? ' selected' : '') + '>' + b + '</option>').join('') + '</select></td>'
+      + '<td><code>TX GPIO' + u.tx + ' · RX GPIO' + u.rx + '</code></td><td><code>' + u.port + '</code></td></tr>';
+  });
+  $('uart-table').innerHTML = h;
+  // A socat line per UART on, each on its own port.
+  const host = info.name + '.local';
+  const on = uartsOn();
+  $('console-cmds').innerHTML = on.length < 2 ? cmd('socat -,rawer,escape=0x1d tcp:' + host + ':' + info.ports.console)
+    : on.map((u) => '<div class="muted" style="margin-top:.5rem">' + esc(u.name) + '</div>' + cmd('socat -,rawer,escape=0x1d tcp:' + host + ':' + u.port)).join('');
+  const sw = $('term-uarts');
+  sw.innerHTML = on.map((u) => '<button data-v="' + u.i + '">' + esc(u.name) + '</button>').join('');
+  sw.hidden = on.length < 2;
+  termShow(T && U.uarts[T.i] && U.uarts[T.i].on ? T.i : 0);
+  const off = on.length > 1 || !info.pins.clip;
+  $('flash-off').hidden = !off;
+  $('flash-on').hidden = off;
+  $('lent-badge').hidden = off;
+  drawBoard();
+  $('pin-table').innerHTML = pinTable(info.pins, roles(info.pins));
+}
+
+$('uart-table').addEventListener('change', async (e) => {
+  const t = e.target;
+  if (t.dataset.on !== undefined) {
+    const i = Number(t.dataset.on), on = t.checked;
+    const extras = U.uarts.filter((u, j) => j > 0 && (j === i ? on : u.on)).length;
+    const what = on ? (U.uarts.some((u, j) => j > 0 && u.on) ? '' : ' It takes the flash clip\'s pins, so the flash programmer goes off.')
+      : (extras ? '' : ' The flash programmer comes back.');
+    if (!confirm('Turn UART ' + (i + 1) + ' (' + U.uarts[i].name + ') ' + (on ? 'on' : 'off') + '? The backpack restarts.' + what)) { t.checked = !on; return; }
+    const r = await act('/api/uarts?uart=' + i + '&on=' + (on ? 1 : 0));
+    if (r.ok) { U.uarts[i].on = on; renderUarts(); setTimeout(() => location.reload(), 12000); } else t.checked = !on;
+  } else if (t.dataset.name !== undefined) {
+    const i = Number(t.dataset.name), name = t.value.trim() || 'UART ' + (i + 1);
+    const r = await act('/api/uarts?uart=' + i + '&name=' + encodeURIComponent(name));
+    if (r.ok) { U.uarts[i].name = name; renderUarts(); }
+  } else if (t.dataset.baud !== undefined) {
+    const i = Number(t.dataset.baud);
+    const r = await act('/api/uarts?uart=' + i + '&baud=' + t.value);
+    if (r.ok) U.uarts[i].baud = Number(t.value);
+  }
+});
+$('term-uarts').onclick = (e) => { const b = e.target.closest('button'); if (b) termShow(Number(b.dataset.v), true); };
+
+function seg(el, value) {
+  for (const b of el.querySelectorAll('button')) b.classList.toggle('sel', b.dataset.v === value);
+}
+
+function online(up) {
+  $('dot').className = 'dot ' + (up ? 'on' : 'off');
+  $('online').textContent = up ? 'online' : 'offline';
+}
+
+async function pollCamera() {
+  const s = await call('/api/camera');
+  if (s.ok === false) { online(false); return; }
+  online(true);
+  camState = s;
+  const on = s.power === 'on';
+  $('power-badge').textContent = on ? 'on' : 'off';
+  $('power-badge').className = 'badge ' + (on ? 'good' : '');
+  $('st-power').textContent = on ? 'On' : 'Off';
+  $('st-boot').textContent = s.boot_pin === 'held' ? 'Held' : 'Released';
+  $('st-usb').textContent = s.usb_port === 'off' ? 'Disconnected' : (s.usb.length ? s.usb.join(', ') : 'No device');
+  $('st-flash').textContent = s.flash_lent ? 'Lent to flashrom' : 'Camera';
+  $('power-toggle').textContent = on ? 'Power off' : 'Power on';
+  $('boot-toggle').textContent = s.boot_pin === 'held' ? 'Release boot pin' : 'Hold boot pin';
+  const notes = [];
+  if (s.stuck_s !== null) notes.push('A USB transfer has been unanswered for ' + s.stuck_s + ' s.');
+  if (s.recoveries) notes.push(s.recoveries + ' recovery power cycle(s) so far.');
+  $('st-note').hidden = !notes.length;
+  $('st-note').textContent = notes.join(' ');
+  $('lent-badge').textContent = s.flash_lent ? 'in use by flashrom' : 'idle';
+  $('lent-badge').className = 'badge ' + (s.flash_lent ? 'warn' : '');
+  seg(document.querySelector('[data-setting="bootsel"]'), s.bootsel);
+  seg(document.querySelector('[data-setting="usb_port"]'), s.usb_port);
+  blShow(s.bootlog);
+  if (s.bootlog_s) seg($('bl-window'), String(s.bootlog_s));
+  if (s.startup) seg(document.querySelector('[data-setting="startup"]'), s.startup);
+  $('early-hold-note').hidden = s.early_hold !== false;
+}
+
+async function loadFlash() {
+  const f = await call('/api/flash');
+  if (f.ok === false) return;
+  seg(document.querySelector('[data-flash="vcc"]'), f.vcc);
+  seg(document.querySelector('[data-flash="hold"]'), f.hold);
+}
+
+async function loadFirmware() {
+  const o = await call('/api/ota');
+  if (o.ok === false) return;
+  $('fw-now').textContent = 'Running ' + o.version + ' from ' + o.slot + (o.bootloader != null ? ', bootloader v' + o.bootloader : '') + '.';
+  $('fw-state').textContent = o.state;
+  $('fw-state').className = 'badge ' + (o.state === 'valid' ? 'good' : 'warn');
+  if (o.state === 'on probation') setTimeout(loadFirmware, 3000);
+}
+
+// A word for a signal strength, as a phone's bars would put it.
+function signalWord(rssi) {
+  return rssi >= -55 ? 'excellent' : rssi >= -67 ? 'good' : rssi >= -75 ? 'fair' : 'weak';
+}
+
+// The chip's own temperature, from its sensor.
+async function pollTemp() {
+  const i = await call('/api/info');
+  if (i.ok === false || typeof i.temp_c !== 'number') return;
+  $('temp').hidden = false;
+  $('temp').textContent = '· ' + Math.round(i.temp_c) + ' °C';
+}
+
+async function pollWifi() {
+  const w = await call('/api/wifi');
+  if (w.ok === false || w.rssi === undefined) return;
+  const joined = w.rssi !== null;
+  $('wifi-rssi').textContent = joined ? w.rssi + ' dBm, ' + signalWord(w.rssi) : 'not joined';
+  $('wifi-ssid').textContent = joined ? w.ssid : '–';
+  $('wifi-channel').textContent = joined ? w.channel : '–';
+  $('signal').hidden = !joined;
+  if (joined) $('signal').textContent = '· ' + w.rssi + ' dBm';
+}
+
+async function loadWifi() {
+  const w = await call('/api/wifi');
+  if (w.ok === false) return;
+  const sel = $('tx-power');
+  sel.innerHTML = '';
+  for (let d = 20; d >= 2; d--) sel.add(new Option(d + ' dBm' + (d === 20 ? ', full' : ''), d));
+  if (w.tx_dbm !== null) sel.value = String(Math.round(w.tx_dbm));
+  pollWifi();
+  setInterval(pollWifi, 5000);
+  if (w.brownout) $('tx-help').textContent = 'The most the radio transmits at. The last reset was a brownout, so it is capped at 13 dBm until the next clean boot.';
+}
+
+async function init() {
+  info = await call('/api/info');
+  if (info.ok === false) { online(false); toast('Could not read /api/info', true); return; }
+  document.title = info.name;
+  $('name').textContent = info.name;
+  $('meta').textContent = info.chip + ' · ' + info.version;
+  $('foot-v').textContent = info.version;
+  const host = info.name + '.local';
+  $('dfu-cmds').innerHTML = cmd('thingino-dfu --host ' + host + ':' + info.ports.dfu + ' -l');
+  $('addrs').innerHTML = info.endpoints.map((a) => '<div>' + esc(a) + '</div>').join('');
+  $('addrs').closest('details').addEventListener('toggle', fitAddrs);
+  addEventListener('resize', fitAddrs);
+  $('rfc-cmds').innerHTML = cmd('rfc2217://' + host + ':' + info.ports.rfc2217);
+  if (info.pins.clip) {
+    $('serprog-cmds').innerHTML = cmd('flashrom -p serprog:ip=' + host + ':' + info.ports.serprog + ' -r dump.bin');
+    $('clip').innerHTML = clipSvg(info.pins.clip, info.pins.boot);
+  } else {
+    $('flash-off').textContent = 'This build has no flash programmer.';
+  }
+  const sel = $('board');
+  for (const [k, b] of Object.entries(BOARDS)) if (b.chip === info.chip) sel.add(new Option(b.name, k));
+  sel.add(new Option('Other board', 'other'));
+  // The unit keeps the board, set here or guessed from its chip, for every browser.
+  if ([...sel.options].some((o) => o.value === info.board)) sel.value = info.board;
+  sel.onchange = async () => {
+    drawBoard();
+    await act('/api/board?board=' + encodeURIComponent(sel.value));
+  };
+  await loadUarts();
+  let tab = location.hash.slice(1);
+  try { tab = tab || localStorage.getItem('backpack-tab'); } catch (e) { /* private mode */ }
+  showTab(tab || 'camera');
+  if (info.wifi) { $('wifi-card').hidden = false; loadWifi(); }
+  pollCamera(); setInterval(pollCamera, 2000);
+  pollTemp(); setInterval(pollTemp, 10000);
+  loadFlash(); loadFirmware();
+}
+
+/* ---------- actions ---------- */
+
+for (const b of document.querySelectorAll('[data-action]')) {
+  b.onclick = async () => { b.disabled = true; await act('/api/camera?action=' + b.dataset.action, b.textContent); b.disabled = false; pollCamera(); };
+}
+$('power-toggle').onclick = async () => {
+  const on = camState && camState.power === 'on';
+  await act('/api/camera?action=' + (on ? 'power-off' : 'power-on'));
+  pollCamera();
+};
+$('boot-toggle').onclick = async () => {
+  const held = camState && camState.boot_pin === 'held';
+  await act('/api/camera?action=' + (held ? 'boot-release' : 'boot-hold'));
+  pollCamera();
+};
+for (const el of document.querySelectorAll('[data-setting]')) {
+  el.onclick = async (e) => {
+    const b = e.target.closest('button');
+    if (!b || b.classList.contains('sel')) return;
+    const r = await act('/api/camera?' + el.dataset.setting + '=' + b.dataset.v);
+    if (r.ok) seg(el, b.dataset.v);
+    pollCamera();
+  };
+}
+for (const el of document.querySelectorAll('[data-flash]')) {
+  el.onclick = async (e) => {
+    const b = e.target.closest('button');
+    if (!b || b.classList.contains('sel')) return;
+    const r = await act('/api/flash?' + el.dataset.flash + '=' + b.dataset.v);
+    if (r.ok) seg(el, b.dataset.v);
+  };
+}
+$('tx-set').onclick = () => act('/api/wifi?tx_dbm=' + $('tx-power').value);
+$('wifi-reset').onclick = () => {
+  if (confirm('Forget the Wi-Fi network and restart into the setup portal?')) act('/api/wifi-reset');
+};
+$('fw-file').onchange = () => { $('fw-send').disabled = !$('fw-file').files.length; };
+$('fw-send').onclick = async () => {
+  const file = $('fw-file').files[0];
+  if (!file) return;
+  // A bootloader carries its description (magic 80) where an app has its own.
+  const head = new Uint8Array(await file.slice(0, 48).arrayBuffer());
+  const bootloader = head[0] === 0xE9 && head[32] === 80;
+  if (bootloader && !confirm('This is a bootloader. It is checked before anything is replaced, but if the power is cut while it is copied in (under a second), the backpack starts again only after a flash over USB. Go ahead?')) return;
+  const bar = $('fw-progress');
+  bar.style.display = 'block';
+  $('fw-send').disabled = true;
+  const x = new XMLHttpRequest();
+  x.open('POST', bootloader ? '/api/ota?part=bootloader' : '/api/ota');
+  x.upload.onprogress = (e) => { if (e.lengthComputable) bar.firstElementChild.style.width = (100 * e.loaded / e.total) + '%'; };
+  x.onload = () => {
+    let r = {};
+    try { r = JSON.parse(x.responseText); } catch (e) { r = { ok: false, error: 'HTTP ' + x.status }; }
+    if (r.ok && bootloader) { toast(r.message); bar.style.display = ''; $('fw-send').disabled = false; loadFirmware(); }
+    else if (r.ok) { toast(r.message); setTimeout(() => location.reload(), 15000); } else { toast(r.error, true); $('fw-send').disabled = false; }
+  };
+  x.onerror = () => { toast('The upload failed.', true); $('fw-send').disabled = false; };
+  x.send(file);
+};
+
+/* ---------- terminal ---------- */
+
+// A small terminal for a camera's shell: SGR colors, CR, BS, tabs, erase line and screen,
+// cursor left and right, and the cursor position query busybox asks the width with. No
+// cursor rows: full-screen programs (vi, top) need a real terminal on port 3000.
+const PALETTE = ['#484f58', '#ff7b72', '#3fb950', '#d29922', '#58a6ff', '#bc8cff', '#39c5cf', '#b1bac4',
+  '#6e7681', '#ffa198', '#56d364', '#e3b341', '#79c0ff', '#d2a8ff', '#56d4dd', '#f0f6fc'];
+const KEYS = { Enter: '\r', Backspace: '\x7f', Tab: '\t', Escape: '\x1b', ArrowUp: '\x1b[A', ArrowDown: '\x1b[B',
+  ArrowRight: '\x1b[C', ArrowLeft: '\x1b[D', Home: '\x1b[H', End: '\x1b[F', Delete: '\x1b[3~', PageUp: '\x1b[5~', PageDown: '\x1b[6~' };
+// One screen per UART, so each keeps its scrollback; T is the one shown, and the only one
+// that may be connected.
+const TS = [];
+let T = null;
+
+function termFor(i) {
+  if (!TS[i]) {
+    const el = document.createElement('pre');
+    el.className = 'term';
+    el.tabIndex = 0;
+    $('terms').append(el);
+    const keep = T;
+    T = TS[i] = { i, ws: null, el, line: null, cells: [], x: 0, cols: 80, fg: null, bg: null, bold: false, style: '', esc: null, homed: false, dec: null };
+    termLine();
+    termBind(el);
+    T = keep || T;
+  }
+  return TS[i];
+}
+function termShow(i, reconnect) {
+  const was = T;
+  const live = !!(was && was.ws);
+  if (was && was.i !== i && live) termClose();
+  T = termFor(i);
+  for (const t of TS) if (t) t.el.hidden = t !== T;
+  seg($('term-uarts'), String(i));
+  termState(!!T.ws);
+  if (reconnect && live && !T.ws) termOpen();
+  if (reconnect) T.el.focus();
+}
+// Runs `fn` against terminal `t`, whichever is shown.
+function termOn(t, fn) { const keep = T; T = t; try { fn(); } finally { T = keep; } }
+function termClose() {
+  T.want = false;
+  const ws = T.ws;
+  if (!ws) return;
+  T.ws = null;
+  ws.close();
+  termState(false);
+  termNote('disconnected');
+}
+
+function termCols() {
+  const probe = document.createElement('span');
+  probe.textContent = 'MMMMMMMMMM';
+  T.el.append(probe);
+  const cw = probe.getBoundingClientRect().width / 10;
+  probe.remove();
+  const room = T.el.clientWidth - 22;
+  T.cols = cw > 0 ? Math.max(20, Math.floor(room / cw)) : 80;
+}
+function termLine() {
+  T.line = document.createElement('div');
+  T.el.append(T.line);
+  T.cells = []; T.x = 0;
+  while (T.el.childElementCount > 2000) T.el.firstElementChild.remove();
+}
+function termRender() {
+  let h = '', run = '', rs = null;
+  const flush = () => { if (run) h += rs ? '<span style="' + rs + '">' + esc(run) + '</span>' : esc(run); run = ''; };
+  for (let i = 0; i < T.cells.length; i++) {
+    const cell = T.cells[i] || { c: ' ', s: '' };
+    if (cell.s !== rs) { flush(); rs = cell.s; }
+    run += cell.c;
+  }
+  flush();
+  T.line.innerHTML = h;
+}
+function termPut(ch) {
+  if (T.x >= T.cols) { termRender(); termLine(); }
+  T.cells[T.x++] = { c: ch, s: T.style };
+}
+// Plain text: the color and bold codes are read and dropped.
+let PLAIN = false;
+try { PLAIN = localStorage.getItem('backpack-term-plain') === '1'; } catch (e) { /* private mode */ }
+
+function termSgr(n) {
+  for (let i = 0; i < n.length; i++) {
+    const v = n[i];
+    if (v === 0) { T.fg = T.bg = null; T.bold = false; }
+    else if (v === 1) T.bold = true;
+    else if (v === 22) T.bold = false;
+    else if (v >= 30 && v <= 37) T.fg = v - 30;
+    else if (v === 39) T.fg = null;
+    else if (v >= 40 && v <= 47) T.bg = v - 40;
+    else if (v === 49) T.bg = null;
+    else if (v >= 90 && v <= 97) T.fg = v - 82;
+    else if (v >= 100 && v <= 107) T.bg = v - 92;
+    else if ((v === 38 || v === 48) && n[i + 1] === 5) { if (n[i + 2] < 16) { if (v === 38) T.fg = n[i + 2]; else T.bg = n[i + 2]; } i += 2; }
+    else if ((v === 38 || v === 48) && n[i + 1] === 2) i += 4;
+  }
+  if (PLAIN) { T.style = ''; return; }
+  T.style = (T.fg !== null ? 'color:' + PALETTE[T.fg] + ';' : '') + (T.bg !== null ? 'background:' + PALETTE[T.bg] + ';' : '')
+    + (T.bold ? 'font-weight:700;' : '');
+}
+function termCsi(params, f) {
+  const n = params.replace(/[?>]/g, '').split(';').map((v) => parseInt(v, 10) || 0);
+  const homing = f === 'H' && n.length <= 2 && (n[0] || 1) === 1 && (n[1] || 1) === 1;
+  if (f === 'm') termSgr(n);
+  else if (f === 'K') {
+    if (n[0] === 1) for (let i = 0; i <= T.x; i++) T.cells[i] = undefined;
+    else if (n[0] === 2) T.cells = [];
+    else T.cells.length = Math.min(T.cells.length, T.x);
+  } else if (f === 'J') {
+    if (n[0] >= 2 || T.homed) { T.el.textContent = ''; termLine(); }
+    else T.cells.length = Math.min(T.cells.length, T.x);
+  } else if (f === 'C') T.x = Math.min(T.cols - 1, T.x + (n[0] || 1));
+  else if (f === 'D') T.x = Math.max(0, T.x - (n[0] || 1));
+  else if (f === 'G') T.x = Math.min(T.cols - 1, Math.max(0, (n[0] || 1) - 1));
+  else if (f === 'H') T.x = Math.min(T.cols - 1, Math.max(0, (n[1] || 1) - 1));
+  else if (f === 'n' && n[0] === 6) termSend('\x1b[24;' + (T.x + 1) + 'R');
+  T.homed = homing;
+}
+function termFeed(text) {
+  const el = T.el;
+  const follow = el.scrollTop + el.clientHeight >= el.scrollHeight - 8;
+  for (const ch of text) {
+    if (T.esc !== null) {
+      if (T.esc === '') {
+        if (ch === '[' || ch === ']' || ch === '(' || ch === ')' || ch === '#') T.esc = ch; else T.esc = null;
+      } else if (T.esc[0] === '[') {
+        const c = ch.charCodeAt(0);
+        if (c >= 0x40 && c <= 0x7e) { termCsi(T.esc.slice(1), ch); T.esc = null; } else T.esc += ch;
+      } else if (T.esc[0] === ']') {
+        if (ch === '\x07' || ch === '\\') T.esc = null; else if (T.esc.length < 256) T.esc += ch;
+      } else T.esc = null;
+      continue;
+    }
+    if (ch === '\x1b') T.esc = '';
+    else if (ch === '\r') T.x = 0;
+    else if (ch === '\n') { termRender(); termLine(); }
+    else if (ch === '\b') { if (T.x > 0) T.x--; }
+    else if (ch === '\t') { do termPut(' '); while (T.x % 8 && T.x < T.cols); }
+    else if (ch >= ' ') termPut(ch);
+  }
+  termRender();
+  if (follow) el.scrollTop = el.scrollHeight;
+}
+function termNote(text) {
+  termRender();
+  if (T.cells.length) termLine();
+  T.line.className = 'note';
+  T.line.textContent = '[' + text + ']';
+  termLine();
+  T.el.scrollTop = T.el.scrollHeight;
+}
+function termSend(text) {
+  if (T.ws && T.ws.readyState === 1) T.ws.send(new TextEncoder().encode(text));
+}
+function termState(open) {
+  $('term-badge').textContent = open ? 'connected' : 'closed';
+  $('term-badge').className = 'badge ' + (open ? 'good' : '');
+  $('term-open').textContent = open ? 'Disconnect' : 'Connect';
+  $('term-open').className = open ? '' : 'primary';
+}
+function termOpen() {
+  termCols();
+  const t = T;
+  const host = info.console_host || location.host;
+  const ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + host + '/api/console' + (t.i ? '/' + t.i : ''));
+  ws.binaryType = 'arraybuffer';
+  t.dec = new TextDecoder();
+  t.ws = ws;
+  t.want = true;
+  let said = false, keep = null;
+  const name = U.uarts[t.i] ? U.uarts[t.i].name : 'camera';
+  // Text frames are for the unit, keys go as binary. The unit opens the console on `open`,
+  // and a frame every few seconds keeps the socket from being the one the unit closes when
+  // it needs room.
+  ws.onopen = () => termOn(t, () => {
+    ws.send('open');
+    keep = setInterval(() => { if (ws.readyState === 1) ws.send('ping'); }, 5000);
+    t.retries = 0;
+    if (t === T) termState(true);
+    termNote('connected to ' + name);
+    if (t === T) t.el.focus();
+  });
+  ws.onmessage = (e) => termOn(t, () => {
+    if (typeof e.data === 'string') { said = true; termNote(e.data); ws.close(); } else termFeed(t.dec.decode(e.data, { stream: true }));
+  });
+  ws.onclose = () => termOn(t, () => {
+    clearInterval(keep);
+    if (t.ws !== ws) return;
+    t.ws = null;
+    if (t === TS[t.i]) termState(false);
+    // Dropped, rather than closed by the console (taken over, say): try again a few times.
+    if (!said && t.want && (t.retries || 0) < 5) {
+      t.retries = (t.retries || 0) + 1;
+      termNote('connection lost; reconnecting');
+      setTimeout(() => termOn(t, () => { if (t.want && !t.ws) termOpen(); }), 1000 * t.retries);
+    } else {
+      t.want = false;
+      termNote('disconnected');
+    }
+  });
+}
+$('term-open').onclick = () => { if (T.ws) termClose(); else termOpen(); };
+/* ---------- boot log ---------- */
+// The capture shown, how much of it, and whether more is coming.
+const BL = { id: 0, at: 0, dec: new TextDecoder(), busy: false, recording: false, ended: 0 };
+// Why a capture stopped, for the status line and the line closing the log.
+function blWhy(b) {
+  if (b.stopped === 'full') return 'full after ' + b.stopped_after_s + ' s';
+  if (b.stopped === 'memory') return 'out of memory after ' + b.stopped_after_s + ' s';
+  return 'done after ' + b.window_s + ' s';
+}
+function blShow(b) {
+  $('bl-get').disabled = $('bl-copy').disabled = !b;
+  if (!b) return;
+  BL.recording = b.recording;
+  const ago = b.age_s < 120 ? b.age_s + ' s' : Math.round(b.age_s / 60) + ' min';
+  const kb = (b.bytes / 1024).toFixed(1);
+  $('bl-badge').textContent = b.recording ? 'recording' : { full: 'limit reached', memory: 'out of memory', time: 'done' }[b.stopped];
+  $('bl-badge').className = 'badge ' + (b.recording ? 'good' : (b.stopped === 'time' ? '' : 'warn'));
+  const from = b.reason === 'the backpack powered up' ? 'started at power-up' : 'started when the camera was switched on';
+  $('bl-state').textContent = (b.recording
+    ? ['Recording', kb + ' of ' + (b.limit / 1024) + ' KB', Math.min(b.age_s, b.window_s) + ' of ' + b.window_s + ' s']
+    : [(b.stopped === 'full' ? Math.round(b.bytes / 1024) : kb) + ' KB', blWhy(b),
+       from + ', ' + ago + ' ago' + (b.after_power_on_ms !== null ? ' (' + b.after_power_on_ms + ' ms in)' : '')]).join(' · ');
+  if (b.id !== BL.id || b.bytes > BL.at) blPoll().then(() => blEnd(b)); else blEnd(b);
+}
+// Once a capture has stopped and the view has all of it, a line says why.
+function blEnd(b) {
+  if (b.recording || BL.id !== b.id || BL.at < b.bytes || BL.ended === b.id) return;
+  BL.ended = b.id;
+  const line = document.createElement('div');
+  line.className = 'note';
+  line.textContent = '[stopped: ' + blWhy(b) + ']';
+  $('bl-text').append(line);
+}
+// Fetches what the view has not shown yet, as long as there is more.
+async function blPoll() {
+  if (BL.busy || !document.querySelector('.pane[data-pane="bootlog"]').classList.contains('on')) return;
+  BL.busy = true;
+  try {
+    for (;;) {
+      const r = await fetch('/api/bootlog?id=' + BL.id + '&from=' + BL.at, { cache: 'no-store' });
+      if (!r.ok) break;
+      const id = +r.headers.get('X-Bootlog-Id'), from = +r.headers.get('X-Bootlog-From');
+      const bytes = new Uint8Array(await r.arrayBuffer());
+      const el = $('bl-text');
+      if (id !== BL.id || from === 0 && BL.at !== 0) { BL.id = id; BL.at = 0; BL.ended = 0; BL.dec = new TextDecoder(); el.textContent = ''; }
+      if (!bytes.length) break;
+      const follow = el.scrollTop + el.clientHeight >= el.scrollHeight - 8;
+      // Colors and cursor moves are dropped, carriage returns too: a log reads as plain text.
+      el.append(BL.dec.decode(bytes, { stream: true }).replace(/\x1b\[[0-9;?]*[A-Za-z]/g, '').replace(/\r/g, ''));
+      BL.at = from + bytes.length;
+      if (follow) el.scrollTop = el.scrollHeight;
+    }
+  } catch (e) { /* the next camera poll tries again */ }
+  BL.busy = false;
+}
+$('bl-get').onclick = () => { location.href = '/api/bootlog?download'; };
+// The log as shown, colors gone, under the line on where it came from.
+$('bl-copy').onclick = () => {
+  const b = $('bl-copy');
+  copy('# boot log · ' + $('bl-state').textContent + '\n' + $('bl-text').textContent)
+    .then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1200); });
+};
+$('bl-window').onclick = async (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  seg($('bl-window'), b.dataset.v);
+  await act('/api/camera?bootlog_s=' + b.dataset.v);
+  pollCamera();
+};
+$('bl-cycle').onclick = async () => {
+  $('bl-cycle').disabled = true;
+  await act('/api/camera?action=power-cycle', 'Power cycle');
+  $('bl-cycle').disabled = false;
+  pollCamera();
+};
+seg($('term-colors'), PLAIN ? 'plain' : 'show');
+$('term-colors').onclick = (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  PLAIN = b.dataset.v === 'plain';
+  try { localStorage.setItem('backpack-term-plain', PLAIN ? '1' : '0'); } catch (err) { /* private mode */ }
+  seg($('term-colors'), b.dataset.v);
+  for (const t of TS) if (t) t.style = '';
+};
+$('term-clear').onclick = () => { T.el.textContent = ''; termLine(); T.el.focus(); };
+addEventListener('resize', () => { if (T) termCols(); });
+function termBind(el) {
+el.addEventListener('keydown', (e) => {
+  if (!T.ws || e.metaKey) return;
+  const k = e.key;
+  let s;
+  if (e.ctrlKey && !e.altKey && k.length === 1) {
+    // Ctrl-C over a selection copies it, as a terminal app does.
+    if ((k === 'c' || k === 'C') && String(getSelection())) return;
+    const c = k.toUpperCase().charCodeAt(0);
+    if (c >= 64 && c <= 95) s = String.fromCharCode(c - 64); else if (k === ' ') s = '\0';
+  } else if (k.length === 1) s = (e.altKey ? '\x1b' : '') + k;
+  else s = KEYS[k];
+  if (s === undefined) return;
+  e.preventDefault();
+  termSend(s);
+});
+el.addEventListener('paste', (e) => {
+  if (!T.ws) return;
+  e.preventDefault();
+  termSend(e.clipboardData.getData('text').replace(/\r?\n/g, '\r'));
+});
+}
+
+init();
+</script>
+</body>
+</html>

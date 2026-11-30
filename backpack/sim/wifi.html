@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Wi-Fi</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f2f2f6; font-family: system-ui, sans-serif; color: #111; }
+  header { padding: 28px 22px 10px; font-size: 32px; font-weight: 700; }
+  .sec { padding: 14px 22px 6px; color: #6d6d72; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; }
+  .list { background: #fff; margin: 0 14px; border-radius: 12px; overflow: hidden; }
+  .net { display: flex; align-items: center; gap: 12px; padding: 15px 16px; border-bottom: 1px solid #e5e5ea; font-size: 18px; }
+  .net:last-child { border-bottom: 0; }
+  .net .name { flex: 1; }
+  .net .meta { color: #8e8e93; font-size: 15px; }
+  .net.on .name { color: #0a7cff; font-weight: 600; }
+  .net .tick { color: #0a7cff; font-weight: 700; visibility: hidden; }
+  .net.on .tick { visibility: visible; }
+  #note { padding: 12px 22px; color: #6d6d72; font-size: 15px; }
+</style></head>
+<body>
+<header>Wi-Fi</header>
+<div class="sec">Networks</div>
+<div class="list" id="list">
+  <div class="net" data-n="THINGINO-BACKPACK-1a2b"><span class="tick">✓</span><span class="name">THINGINO-BACKPACK-1a2b</span><span class="meta">open</span></div>
+  <div class="net"><span class="tick">✓</span><span class="name">MyHomeWiFi</span><span class="meta">🔒</span></div>
+  <div class="net"><span class="tick">✓</span><span class="name">Neighbors-5G</span><span class="meta">🔒</span></div>
+</div>
+<p id="note"></p>
+<script>
+// A phone's Wi-Fi list: tapping the backpack's access point joins it.
+document.querySelector('[data-n]').onclick = (e) => {
+  const n = e.currentTarget;
+  n.querySelector('.meta').textContent = 'joining…';
+  setTimeout(() => { n.classList.add('on'); n.querySelector('.meta').textContent = 'connected'; document.getElementById('note').textContent = 'Opening the setup page…'; }, 1400);
+};
+</script></body></html>

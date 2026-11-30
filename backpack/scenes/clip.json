@@ -1,0 +1,99 @@
+{
+  "page": "Flash With a Clip",
+  "title": "Flash with a clip",
+  "sub": "for a camera that will not start at all",
+  "steps": [
+    {
+      "src": "sim/backpack.html#flash",
+      "actions": [
+        {
+          "caption": [
+            "Clip onto the camera’s flash chip.",
+            "The Flash chip tab draws the wiring for your board. The dot on the chip is pin 1: line the clip’s red wire up with it."
+          ]
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "hover": "#clip"
+        },
+        {
+          "wait": 4200
+        },
+        {
+          "caption": [
+            "VCC: who powers the chip?",
+            "From the backpack suits most boards: unplug the camera’s own power first. Reads come back all FF or 00? The chip shares the processor’s supply: choose From the camera."
+          ]
+        },
+        {
+          "hover": "[data-flash=vcc]"
+        },
+        {
+          "wait": 5500
+        },
+        {
+          "caption": [
+            "HOLD: driven high, or left alone?",
+            "Driven high suits most chips. Chips in quad mode use that pin for data: choose Left alone. No chip found? Try the other setting."
+          ]
+        },
+        {
+          "hover": "[data-flash=hold]"
+        },
+        {
+          "wait": 5500
+        },
+        {
+          "caption": [
+            "Copy the flashrom command.",
+            "It has this backpack’s address in it. flashrom 1.4.0 or later, on any computer on your network."
+          ]
+        },
+        {
+          "click": "#serprog-cmds button"
+        },
+        {
+          "wait": 2500
+        }
+      ]
+    },
+    {
+      "src": "sim/terminal.html?script=flashrom",
+      "actions": [
+        {
+          "caption": [
+            "Back up the chip first.",
+            "-r reads the whole chip into a file. Keep it: it is the way back to the original firmware."
+          ]
+        },
+        {
+          "wait": 800
+        },
+        {
+          "call": "run",
+          "arg": 0,
+          "est": 8500
+        },
+        {
+          "wait": 1800
+        },
+        {
+          "caption": [
+            "Then write thingino.",
+            "-w erases, writes and checks. VERIFIED means the chip now holds exactly your image."
+          ]
+        },
+        {
+          "call": "run",
+          "arg": 1,
+          "est": 13000
+        },
+        {
+          "wait": 3000
+        }
+      ]
+    }
+  ]
+}

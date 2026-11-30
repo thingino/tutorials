@@ -1,0 +1,45 @@
+{
+  "page": "Backpack First Setup",
+  "title": "Set up the backpack",
+  "sub": "from a new board to its page on your network",
+  "steps": [
+    {"frame": "screen", "src": "sim/espflash/index.html", "actions": [
+      {"caption": ["Install it once, from the browser.", "Plug the backpack into a computer. In Chrome or Edge, open Adafruit’s WebSerial ESPTool, click Connect and pick its port."]},
+      {"wait": 1400},
+      {"click": "#butConnect"},
+      {"wait": 700},
+      {"click": "#fake-port"},
+      {"wait": 500},
+      {"click": "#fake-connect"},
+      {"waitFor": "#butConnect", "match": "Disconnect", "est": 4500},
+      {"wait": 1200},
+      {"caption": ["Choose the image and click Program.", "thingino-backpack-<chip>.bin from the releases page, offset 0. When it is done, press the board’s reset. Later updates go over Wi-Fi."]},
+      {"file": ".upload .firmware", "name": "thingino-backpack-esp32s3.bin", "size": 1897616},
+      {"wait": 1000},
+      {"click": "#butProgram"},
+      {"waitFor": "#log", "match": "Leaving", "est": 9500},
+      {"wait": 2500}]},
+    {"frame": "phone", "src": "sim/wifi.html", "actions": [
+      {"caption": ["Join its Wi-Fi.", "With no network saved, it opens THINGINO-BACKPACK-xxxx. Join it from a phone or a laptop."]},
+      {"wait": 1200},
+      {"click": "[data-n]"},
+      {"wait": 3000}]},
+    {"frame": "phone", "src": "sim/portal.html", "actions": [
+      {"caption": ["Pick your network and enter its passphrase.", "The setup page opens by itself (or go to 172.16.0.1). Save, and the backpack restarts and joins your network."]},
+      {"wait": 1400},
+      {"choose": "#nets", "value": "MyHomeWiFi"},
+      {"wait": 600},
+      {"type": "#pass", "value": "correct-horse-battery"},
+      {"wait": 600},
+      {"click": "#save"},
+      {"waitFor": "#msg", "match": "Saved", "est": 900},
+      {"wait": 2800}]},
+    {"frame": "screen", "src": "sim/backpack.html#camera", "actions": [
+      {"caption": ["Then open it by name.", "http://thingino-backpack.local/: the camera’s power, boot pin and USB, and the commands to flash it and reach its console."]},
+      {"wait": 1800},
+      {"hover": "button[data-action=bootrom]"},
+      {"wait": 1600},
+      {"hover": ".cmd code"},
+      {"wait": 3000}]}
+  ]
+}

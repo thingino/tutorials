@@ -1,0 +1,407 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>DFU hookup</title>
+<style>
+  @font-face { font-family: Montserrat; src: url(../fonts/Montserrat.ttf); font-weight: 100 900; }
+  html, body { margin: 0; background: #0d1210; }
+  svg { display: block; width: 1920px; height: 1080px; font-family: Montserrat, sans-serif; }
+  .silk { fill: #d8dcd4; font-size: 15px; font-weight: 600; }
+  .label { fill: #e9ece6; font-size: 22px; font-weight: 600; }
+  .muted { fill: #8f9a92; font-size: 18px; font-weight: 500; }
+  .wire { fill: none; stroke-width: 6; stroke-linecap: round; }
+  .cap { fill: #f3f5f1; font-size: 34px; font-weight: 600; }
+</style>
+</head>
+<body>
+<svg id="s" viewBox="0 0 1920 1080"></svg>
+<script src="../lib/anim.js"></script>
+<script>
+// The USB wires in the standard's colours: D+ green, D− white, ground black (drawn grey
+// to show on the dark page). The console wires take colours USB does not use.
+const USBW = { 'D+': '#2fbf71', 'D−': '#f3f5f1', GND: '#8b949e' };
+const C = { uart: '#199e70', usb: '#3987e5', flash: '#d55181', gnd: '#8b949e', pad: '#c9a227', copper: '#c87533' };
+const svg = document.getElementById('s');
+const world = el('g', {}, svg);
+
+// ---------- the camera board ----------
+const cam = el('g', {}, world);
+el('rect', { x: 140, y: 150, width: 760, height: 740, rx: 40, fill: '#141816', stroke: '#2a322d', 'stroke-width': 3 }, cam);
+for (const [x, y] of [[190, 200], [850, 200], [190, 840], [850, 840]]) {
+  el('circle', { cx: x, cy: y, r: 22, fill: C.copper }, cam);
+  el('circle', { cx: x, cy: y, r: 11, fill: '#0d1210' }, cam);
+}
+// SD slot, connectors, the motor driver: scenery
+// The microSD slot, at the board's edge with its opening past it, as on real boards.
+el('rect', { x: 600, y: 772, width: 180, height: 140, rx: 5, fill: '#6f7478' }, cam);
+el('rect', { x: 610, y: 782, width: 160, height: 120, rx: 4, fill: 'none', stroke: '#8d9296', 'stroke-width': 2 }, cam);
+el('rect', { x: 618, y: 904, width: 144, height: 10, rx: 2, fill: '#3b3f42' }, cam);
+el('text', { x: 690, y: 850, 'text-anchor': 'middle', fill: '#4e5357', 'font-size': 15, 'font-weight': 700, 'letter-spacing': 1 }, cam).textContent = 'microSD';
+for (const [x, y] of [[480, 670], [540, 670], [600, 670], [480, 720], [570, 720]]) {
+  el('rect', { x, y, width: 34, height: 20, rx: 3, fill: '#3a3f3b' }, cam);
+}
+el('rect', { x: 150, y: 400, width: 46, height: 140, rx: 4, fill: '#e6dfcf' }, cam);
+el('rect', { x: 440, y: 492, width: 230, height: 110, rx: 4, fill: '#1e2220' }, cam);
+for (let i = 0; i < 9; i++) {
+  el('rect', { x: 452 + i * 24, y: 476, width: 10, height: 16, fill: '#b0b0b0' }, cam);
+  el('rect', { x: 452 + i * 24, y: 602, width: 10, height: 16, fill: '#b0b0b0' }, cam);
+}
+// The SoC, a QFN
+const soc = el('g', { transform: 'translate(-220,170)' }, cam);
+el('rect', { x: 470, y: 470, width: 150, height: 150, rx: 6, fill: '#1c1f1e' }, soc);
+for (let i = 0; i < 10; i++) {
+  const o = 482 + i * 13;
+  el('rect', { x: o, y: 462, width: 6, height: 8, fill: '#9a9a9a' }, soc);
+  el('rect', { x: o, y: 620, width: 6, height: 8, fill: '#9a9a9a' }, soc);
+  el('rect', { x: 462, y: o, width: 8, height: 6, fill: '#9a9a9a' }, soc);
+  el('rect', { x: 620, y: o, width: 8, height: 6, fill: '#9a9a9a' }, soc);
+}
+el('circle', { cx: 488, cy: 488, r: 5, fill: '#3a3f3b' }, soc);
+el('text', { x: 545, y: 538, 'text-anchor': 'middle', fill: '#c9cdc9', 'font-size': 20, 'font-weight': 700, 'letter-spacing': 1 }, soc).textContent = 'INGENIC';
+el('text', { x: 545, y: 566, 'text-anchor': 'middle', fill: '#c9cdc9', 'font-size': 22, 'font-weight': 600 }, soc).textContent = 'T31X';
+el('text', { x: 545, y: 590, 'text-anchor': 'middle', fill: '#7d837e', 'font-size': 13, 'font-weight': 500 }, soc).textContent = '2304';
+
+// The UART header: T, R, G
+const ttl = el('g', {}, cam);
+el('text', { x: 792, y: 222, class: 'silk', 'text-anchor': 'middle' }, ttl).textContent = 'UART';
+const ttlPads = { T: [822, 255], R: [822, 305], G: [822, 355] };
+for (const [name, [x, y]] of Object.entries(ttlPads)) {
+  el('circle', { cx: x, cy: y, r: 15, fill: C.pad }, ttl);
+  el('circle', { cx: x, cy: y, r: 6, fill: '#0d1210' }, ttl);
+  el('text', { x: x - 28, y: y + 6, class: 'silk', 'text-anchor': 'end', 'font-size': 20 }, ttl).textContent = name;
+}
+// V, the header's power: left unconnected.
+const vPad = el('g', { opacity: 0.45 }, ttl);
+el('circle', { cx: 822, cy: 405, r: 15, fill: C.pad }, vPad);
+el('circle', { cx: 822, cy: 405, r: 6, fill: '#0d1210' }, vPad);
+el('text', { x: 794, y: 411, class: 'silk', 'text-anchor': 'end', 'font-size': 20 }, vPad).textContent = 'V';
+const vTag = el('text', { x: 822, y: 446, 'text-anchor': 'middle', fill: '#aeb8b0', 'font-size': 15, 'font-weight': 600, opacity: 0 }, ttl);
+vTag.textContent = 'not connected';
+
+// The flash chip, SOIC-8: 1-4 down the left, 8-5 down the right; pin 1 at the dot.
+const flash = el('g', {}, cam);
+el('rect', { x: 560, y: 255, width: 120, height: 165, rx: 6, fill: '#262a28' }, flash);
+const pinY = (i) => 275 + i * 38;
+const flashPins = {};
+for (let i = 0; i < 4; i++) {
+  el('rect', { x: 532, y: pinY(i) - 7, width: 28, height: 14, fill: '#b8b8b8' }, flash);
+  el('rect', { x: 680, y: pinY(i) - 7, width: 28, height: 14, fill: '#b8b8b8' }, flash);
+  flashPins[i + 1] = [532, pinY(i)];
+  flashPins[8 - i] = [708, pinY(i)];
+}
+const dot = el('circle', { cx: 597, cy: 268, r: 6, fill: '#d9d9d9' }, flash);
+el('text', { x: 0, y: 0, transform: 'translate(626,338) rotate(90)', 'text-anchor': 'middle', fill: '#c9cdc9', 'font-size': 17, 'font-weight': 700, 'letter-spacing': 1 }, flash).textContent = 'W25Q128JV';
+el('text', { x: 620, y: 445, class: 'silk', 'text-anchor': 'middle' }, flash).textContent = 'flash';
+const pinNums = el('g', { opacity: 0 }, flash);
+for (let n = 1; n <= 8; n++) {
+  const [x, y] = flashPins[n];
+  el('text', { x: n <= 4 ? x + 34 : x - 34, y: y + 7, 'text-anchor': n <= 4 ? 'start' : 'end', fill: '#fff', 'font-size': 19, 'font-weight': 700 }, pinNums).textContent = n;
+}
+
+// The Wi-Fi module and its pads: GND, D+, D-, 3V3
+const wifi = el('g', {}, cam);
+el('rect', { x: 230, y: 190, width: 240, height: 210, rx: 6, fill: '#2f7d3a' }, wifi);
+el('rect', { x: 310, y: 280, width: 80, height: 80, rx: 4, fill: '#1b1f1d' }, wifi);
+el('rect', { x: 255, y: 300, width: 34, height: 26, rx: 3, fill: '#c9c9c9' }, wifi);
+el('circle', { cx: 262, cy: 372, r: 12, fill: '#d8c88a' }, wifi);
+el('text', { x: 350, y: 388, fill: '#cfe8cf', 'font-size': 14, 'text-anchor': 'middle', 'font-weight': 600 }, wifi).textContent = 'Wi-Fi module';
+const wifiNames = ['GND', 'D+', 'D−', '3V3'];
+const wifiPads = {};
+wifiNames.forEach((name, i) => {
+  const x = 268 + i * 55, y = 212;
+  wifiPads[name] = [x, y];
+  el('circle', { cx: x, cy: y, r: 13, fill: '#d0d0d0' }, wifi);
+  el('circle', { cx: x, cy: y, r: 5, fill: '#2f7d3a' }, wifi);
+});
+const wifiLabels = el('g', { opacity: 0 }, cam);
+wifiNames.forEach((name) => {
+  const [x, y] = wifiPads[name];
+  el('text', { x, y: y + 40, 'text-anchor': 'middle', 'font-size': 19, 'font-weight': 800, fill: name === '3V3' ? '#f85149' : USBW[name] }, wifiLabels).textContent = name;
+});
+el('text', { x: 520, y: 925, class: 'muted', 'text-anchor': 'middle' }, cam).textContent = 'camera board';
+
+// ---------- the backpack: ESP32-S3-DevKitC-1 ----------
+// Drawn with its two USB ports up. It has two because one cannot do both jobs: the port
+// marked USB is the camera's, the port marked UART powers the backpack.
+const bp = el('g', {}, world);
+el('rect', { x: 1290, y: 250, width: 300, height: 610, rx: 14, fill: '#1b2a1f', stroke: '#2f4a35', 'stroke-width': 3 }, bp);
+// The module, antenna end down
+el('rect', { x: 1378, y: 560, width: 124, height: 286, rx: 4, fill: '#16211a', stroke: '#2f4a35', 'stroke-width': 2 }, bp);
+el('rect', { x: 1386, y: 568, width: 108, height: 190, rx: 4, fill: '#9aa0a6' }, bp);
+el('text', { x: 1440, y: 668, fill: '#2b2f33', 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle' }, bp).textContent = 'ESP32-S3';
+el('path', { d: 'M1392,832 V780 H1410 V820 H1428 V780 H1446 V820 H1464 V780 H1488', fill: 'none', stroke: '#3d5a45', 'stroke-width': 5 }, bp);
+// The two ports
+const PORT = { usb: 1375, uart: 1505 };
+el('rect', { x: PORT.usb - 33, y: 226, width: 66, height: 40, rx: 10, fill: '#b8bcc2', stroke: C.usb, 'stroke-width': 3 }, bp);
+el('rect', { x: PORT.uart - 33, y: 226, width: 66, height: 40, rx: 10, fill: '#b8bcc2', stroke: '#8a9299', 'stroke-width': 3 }, bp);
+el('text', { x: PORT.usb, y: 286, class: 'silk', 'font-size': 13, 'text-anchor': 'middle' }, bp).textContent = 'USB';
+el('text', { x: PORT.uart, y: 286, class: 'silk', 'font-size': 13, 'text-anchor': 'middle' }, bp).textContent = 'UART';
+// Power: any USB charger into the UART port.
+el('path', { d: `M${PORT.uart},226 C${PORT.uart},170 1600,196 1668,196`, fill: 'none', stroke: '#8a9299', 'stroke-width': 9, 'stroke-linecap': 'round' }, bp);
+el('rect', { x: 1668, y: 172, width: 64, height: 48, rx: 8, fill: '#d9dcd6' }, bp);
+el('text', { x: 1700, y: 246, class: 'muted', 'font-size': 16, 'text-anchor': 'middle' }, bp).textContent = 'USB power';
+// Its pins, as they sit with the ports up.
+const colL = ['GND', 'GND', 19, 20, 21, 47, 48, 45, 0, 35, 36, 37, 38, 39, 40, 41, 42, 2, 1, 44, 43, 'GND'];
+const colR = ['GND', '5V', 14, 13, 12, 11, 10, 9, 46, 3, 8, 18, 17, 16, 15, 7, 6, 5, 4, 'RST', '3V3', '3V3'];
+const silkName = { 43: 'TX', 44: 'RX' };
+const rowY = (i) => 312 + i * 24.5;
+const pinAt = (col, p) => [col === 'L' ? 1325 : 1555, rowY((col === 'L' ? colL : colR).lastIndexOf(p))];
+[['L', colL], ['R', colR]].forEach(([side, col]) => col.forEach((p, i) => {
+  const x = side === 'L' ? 1325 : 1555, y = rowY(i), left = side === 'L';
+  el('circle', { cx: x, cy: y, r: 8, fill: C.pad, opacity: 0.6 }, bp);
+  el('circle', { cx: x, cy: y, r: 3.5, fill: '#111' }, bp);
+  el('text', { x: left ? x + 15 : x - 15, y: y + 4, 'text-anchor': left ? 'start' : 'end', class: 'silk', 'font-size': 11 }, bp).textContent = silkName[p] || p;
+}));
+el('text', { x: 1440, y: 935, class: 'muted', 'text-anchor': 'middle' }, bp).textContent = 'backpack · ESP32-S3-DevKitC-1';
+
+// The USB-C breakout on the backpack's USB port
+const brk = el('g', { opacity: 0 }, world);
+el('rect', { x: 1358, y: 170, width: 34, height: 60, fill: '#2a2a2a' }, brk);
+el('rect', { x: 1300, y: 132, width: 150, height: 44, rx: 6, fill: '#20324a', stroke: '#3d5a80', 'stroke-width': 2 }, brk);
+const brkPads = { GND: [1330, 155], 'D+': [1375, 155], 'D−': [1420, 155] };
+for (const [name, [x, y]] of Object.entries(brkPads)) {
+  el('circle', { cx: x, cy: y, r: 11, fill: C.pad }, brk);
+  el('text', { x: x + (name === 'GND' ? -4 : 0), y: y + 42, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: USBW[name] }, brk).textContent = name;
+}
+el('text', { x: 1284, y: 160, class: 'muted', 'font-size': 17, 'text-anchor': 'end' }, brk).textContent = 'USB-C breakout';
+el('text', { x: 1284, y: 182, class: 'muted', 'font-size': 15, 'text-anchor': 'end' }, brk).textContent = '(or a cut cable)';
+
+// ---------- wires ----------
+const wires = el('g', {}, world);
+function wire(color, d) { return drawable(el('path', { d, class: 'wire', stroke: color }, wires)); }
+// The three console wires: T yellow, R blue, G black like the USB ground.
+const TRG = { t: '#f2c230', r: '#3987e5', g: USBW.GND };
+const W = {
+  bootShown: (t) => (t >= 26.6 ? 1 : 0),
+  t: wire(TRG.t, `M822,255 C1080,255 1060,${pinAt('L', 2)[1]} 1325,${pinAt('L', 2)[1]}`),
+  r: wire(TRG.r, `M822,305 C1050,305 1030,${pinAt('L', 1)[1]} 1325,${pinAt('L', 1)[1]}`),
+  g: wire(TRG.g, `M822,355 C1010,355 1000,${pinAt('L', 'GND')[1]} 1325,${pinAt('L', 'GND')[1]}`),
+  usbGnd: wire(USBW.GND, 'M268,212 C268,105 600,95 900,95 L1330,95 L1330,155'),
+  dp: wire(USBW['D+'], 'M323,212 C323,118 620,110 900,110 L1375,110 L1375,155'),
+  dm: wire(USBW['D−'], 'M378,212 C378,130 640,125 900,125 L1420,125 L1420,155'),
+  boot: wire(C.flash, `M700,396 C700,560 990,892 1290,892 L1615,892 C1665,892 1665,${pinAt('R', 9)[1]} 1555,${pinAt('R', 9)[1]}`),
+};
+// Labels where the wires land
+const pills = [];
+function tag(x, y, text, color, anchor = 'end') {
+  const g = el('g', { opacity: 0 }, world);
+  const bg = el('rect', { rx: 14, fill: '#0d1210', stroke: color, 'stroke-width': 2 }, g);
+  const tx = el('text', { x, y, 'text-anchor': anchor, 'font-size': 18, 'font-weight': 700, fill: color }, g);
+  tx.textContent = text;
+  pills.push([bg, tx]);
+  return g;
+}
+// Pills are sized to their text once the font is in.
+function sizePills() {
+  for (const [bg, tx] of pills) {
+    const b = tx.getBBox();
+    Object.entries({ x: b.x - 12, y: b.y - 5, width: b.width + 24, height: b.height + 10 }).forEach(([k, v]) => bg.setAttribute(k, v));
+  }
+}
+const tags = {
+  rx: tag(1282, pinAt('L', 2)[1] - 16, 'GPIO2 · RX', TRG.t),
+  tx: tag(1282, pinAt('L', 1)[1] + 26, 'GPIO1 · TX', TRG.r),
+  gnd: tag(1282, pinAt('L', 'GND')[1] + 28, 'GND', TRG.g),
+  boot: tag(1598, pinAt('R', 9)[1] + 6, 'GPIO9 · boot pin', C.flash, 'start'),
+};
+const cross = el('g', { opacity: 0 }, world);
+el('rect', { x: 905, y: 452, width: 330, height: 56, rx: 28, fill: '#0d1210', stroke: '#aeb8b0', 'stroke-width': 2 }, cross);
+el('text', { x: 1070, y: 489, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: '#f3f5f1' }, cross).textContent = 'T → RX,  R → TX';
+
+// ---------- highlights ----------
+const rings = el('g', {}, world);
+function ring(x, y, color) { return el('circle', { cx: x, cy: y, r: 20, fill: 'none', stroke: color, 'stroke-width': 4, opacity: 0 }, rings); }
+const ringSets = {
+  ttl: Object.values(ttlPads).map(([x, y]) => ring(x, y, '#ff3b30')),
+  wifi: [wifiPads.GND, wifiPads['D+'], wifiPads['D−']].map(([x, y]) => ring(x, y, C.usb)),
+  dot: [ring(597, 268, '#ffffff')],
+  pin5: [ring(...flashPins[5], C.flash)],
+  pins56: [ring(...flashPins[5], '#ffd166'), ring(...flashPins[6], '#ffd166')],
+};
+function showRings(set, t, start, end) {
+  const p = pulse(t, start, end);
+  for (const r of ringSets[set]) {
+    r.setAttribute('r', 16 + 30 * Math.max(p, 0));
+    r.setAttribute('opacity', p < 0 ? 0 : 1 - p);
+  }
+}
+
+// The tweezers, across pins 5 and 6
+const tw = el('g', { opacity: 0 }, world);
+const [p5x, p5y] = flashPins[5], [p6x, p6y] = flashPins[6];
+el('path', { d: `M${p6x + 2},${p6y} L${p6x + 250},${p6y + 170}`, stroke: '#d0d4d8', 'stroke-width': 9, 'stroke-linecap': 'round' }, tw);
+el('path', { d: `M${p5x + 2},${p5y} L${p5x + 225},${p5y + 190}`, stroke: '#aeb3b8', 'stroke-width': 9, 'stroke-linecap': 'round' }, tw);
+const spark = el('circle', { cx: p5x + 10, cy: (p5y + p6y) / 2, r: 10, fill: '#ffd166', opacity: 0 }, tw);
+
+// ---------- the camera's console, while step 1 says what it is for ----------
+// Lines from a real thingino boot, captured through a backpack.
+const CONSOLE_LINES = ["U-Boot SPL 2026.10-rc1 (Aug 25 2026 - 08:21:59 +0000)", "U-Boot 2026.10-rc1 (Aug 25 2026 - 08:21:59 +0000)", "MMC:   MSC: 0", "checking for update file", "MMC: no card present", "device 0 offset 0x70000, size 0x190000", "   Verifying Checksum ... OK", "Starting kernel ...", "[    0.000000] Linux version 3.10.14__isvp_pike_1.0__ (root@7f58", "[    0.000000] CPU0 revision is: 00d00100 (Ingenic Xburst)", "[    0.000000] Zone ranges:", "[    0.000000] MIPS secondary cache 64kB, 8-way, linesize 32 byt", "[    0.000000] Preemptible hierarchical RCU implementation.", "[    0.092689] devtmpfs: initialized", "[    0.133418]  (null): set:249  hold:250 dev=100000000 h=500 l=", "[    0.143860] dwc2 dwc2: DesignWare USB2.0 High-Speed Host Cont", "[    0.146237] TCP: Hash tables configured (established 512 bind", "[    0.146915] RPC: Registered tcp NFSv4.1 backchannel transport", "[    0.147680] 300000\t 1496694\t 1496694", "[    0.168284] io scheduler noop registered", "[    0.678626] cgu_ssi can not set to 50000000, will change!!!", "[    0.727475] 0x000000060000-0x000000070000 : \"backup\"", "[    0.774633] TCP: cubic registered", "[    0.810446] VFS: Mounted root (squashfs filesystem) readonly ", "[    1.419286] jffs2: notice: (404) jffs2_build_xattr_subsystem:", "- Sysctl settings applied", "mbedtls-certgen -h thingino.local -c /etc/ssl/certs/uh", "- Setting hostname to thingino (auto-generated)", "Setting GPIOs", "- Loading gpio-userkeys gpio_config=\"28,38,1\"", "Generating 256 bit ed25519 key, this may take a while...", "Set GPIO 47 to 1", "Wireless interface wlan0 not found", "ip addr add 127.0.0.1/8 dev lo", "Starting WireGuard", "- Sync time", "Move to 2050,900", "Disabled", "Starting ONVIF discovery", "Welcome to Thingino!", "thingino login:"];
+const con = el('g', { opacity: 0 }, svg);
+el('rect', { x: 160, y: 330, width: 620, height: 430, rx: 12, fill: '#05080a', stroke: C.uart, 'stroke-width': 3 }, con);
+el('rect', { x: 160, y: 330, width: 620, height: 44, rx: 12, fill: '#10241c' }, con);
+el('rect', { x: 160, y: 360, width: 620, height: 14, fill: '#10241c' }, con);
+el('text', { x: 184, y: 360, fill: C.uart, 'font-size': 20, 'font-weight': 700 }, con).textContent = 'camera console · UART';
+const conRows = [];
+for (let k = 0; k < 15; k++) {
+  conRows.push(el('text', { x: 182, y: 404 + k * 23, fill: '#cfe3d6', 'font-size': 16, 'font-family': 'DejaVu Sans Mono, monospace' }, con));
+}
+function showConsole(t) {
+  con.setAttribute('opacity', window_(t, 3.2, 6.1, 0.35));
+  const n = Math.max(0, Math.min(CONSOLE_LINES.length, Math.floor((t - 3.4) / 2.3 * CONSOLE_LINES.length)));
+  const shown = CONSOLE_LINES.slice(Math.max(0, n - conRows.length), n);
+  conRows.forEach((row, k) => { row.textContent = shown[k] ?? ''; });
+}
+
+// ---------- title and captions ----------
+const title = el('g', { opacity: 0 }, svg);
+const titleText = el('text', { x: 960, y: 540, 'text-anchor': 'middle', fill: '#f3f5f1', 'font-size': 64, 'font-weight': 700 }, title);
+titleText.textContent = 'DFU over USB · the hookup';
+const capBox = el('g', { opacity: 0 }, svg);
+el('rect', { x: 0, y: 950, width: 1920, height: 130, fill: '#0d1210', opacity: 0.92 }, capBox);
+const capStep = el('circle', { cx: 120, cy: 1012, r: 34, fill: C.uart }, capBox);
+const capNum = el('text', { x: 120, y: 1024, 'text-anchor': 'middle', fill: '#0d1210', 'font-size': 34, 'font-weight': 800 }, capBox);
+const capText = el('text', { x: 180, y: 1000, class: 'cap' }, capBox);
+const capSub = el('text', { x: 180, y: 1043, fill: '#aeb8b0', 'font-size': 26, 'font-weight': 500 }, capBox);
+
+const CAPTIONS = [
+  [3, 12, '1', C.uart, 'The console: find the UART header. T, R and G.', 'Camera T to the backpack’s RX, R to its TX: they cross. G to GND. Leave V unconnected.'],
+  [12, 22, '2', C.usb, 'USB: the Wi-Fi module’s pads. GND, D+, D−, 3V3.', 'D+ is the one next to GND. Nothing shows up later? Swap D+ and D−: it does no harm.'],
+  [22, 32, '3', C.flash, 'The boot pin: flash pin 5 to GPIO9.', 'Pin 1 is at the dot. The backpack pulls pin 5 low to put the camera in its bootrom.'],
+  [32, 39, '!', '#ffd166', 'No boot wire? Short pins 5 and 6 with tweezers.', 'Hold them there while you power the camera on: it lands in its bootrom.'],
+  [39, 44, '✓', C.uart, 'That’s the hookup.', 'Next: Enter bootrom on the backpack’s page, then flash with thingino-dfu.'],
+];
+
+// ---------- or: a camera with its own USB cable ----------
+// Between steps 2 and 3, over the board, dimmed: one data cable from the camera's USB
+// pigtail to the backpack's USB-C replaces the wires to the Wi-Fi module.
+const ALT = [22, 30];
+const alt = el('g', { opacity: 0 }, svg);
+el('rect', { x: 0, y: 0, width: 1920, height: 950, fill: '#0d1210', opacity: 0.9 }, alt);
+el('text', { x: 960, y: 150, 'text-anchor': 'middle', fill: '#f3f5f1', 'font-size': 40, 'font-weight': 700 }, alt).textContent = 'Or: a camera with its own USB cable';
+// The camera: a white cube on its base, lens to the front.
+const cam3 = el('g', { transform: 'translate(330,300)' }, alt);
+el('rect', { x: 20, y: 300, width: 220, height: 50, rx: 10, fill: '#dcdcd8' }, cam3);
+el('rect', { x: 0, y: 40, width: 260, height: 260, rx: 34, fill: '#f2f2ef' }, cam3);
+el('rect', { x: 40, y: 80, width: 180, height: 180, rx: 22, fill: '#1c1f22' }, cam3);
+el('circle', { cx: 130, cy: 170, r: 34, fill: '#2b3036', stroke: '#3c434b', 'stroke-width': 6 }, cam3);
+el('circle', { cx: 130, cy: 170, r: 12, fill: '#0b0d10' }, cam3);
+// Its pigtail, ending in a USB-C socket.
+const pig = el('path', { d: 'M590,560 C700,560 690,690 790,700', fill: 'none', stroke: '#eeeeea', 'stroke-width': 14, 'stroke-linecap': 'round' }, alt);
+el('rect', { x: 788, y: 682, width: 70, height: 38, rx: 12, fill: '#f2f2ef' }, alt);
+el('rect', { x: 838, y: 693, width: 16, height: 16, rx: 4, fill: '#2a2d30' }, alt);
+el('text', { x: 823, y: 760, 'text-anchor': 'middle', fill: '#aeb8b0', 'font-size': 20, 'font-weight': 600 }, alt).textContent = 'its USB pigtail';
+// The backpack, small: the camera's cable goes to the port marked USB, power to the other.
+const bp3 = el('g', { transform: 'translate(1360,330)' }, alt);
+el('rect', { x: 0, y: 30, width: 200, height: 380, rx: 14, fill: '#1b2a1f', stroke: '#2f4a35', 'stroke-width': 3 }, bp3);
+el('rect', { x: 28, y: 10, width: 60, height: 34, rx: 9, fill: '#b8bcc2', stroke: C.usb, 'stroke-width': 3 }, bp3);
+el('rect', { x: 112, y: 10, width: 60, height: 34, rx: 9, fill: '#b8bcc2', stroke: '#8a9299', 'stroke-width': 3 }, bp3);
+el('text', { x: 58, y: 66, 'text-anchor': 'middle', fill: C.usb, 'font-size': 15, 'font-weight': 700 }, bp3).textContent = 'USB';
+el('text', { x: 142, y: 66, 'text-anchor': 'middle', fill: '#aeb8b0', 'font-size': 15, 'font-weight': 700 }, bp3).textContent = 'UART';
+el('path', { d: 'M142,10 C142,-50 230,-30 300,-30', fill: 'none', stroke: '#8a9299', 'stroke-width': 9, 'stroke-linecap': 'round' }, bp3);
+el('rect', { x: 300, y: -54, width: 64, height: 48, rx: 8, fill: '#d9dcd6' }, bp3);
+el('text', { x: 332, y: 22, 'text-anchor': 'middle', fill: '#aeb8b0', 'font-size': 17, 'font-weight': 600 }, bp3).textContent = 'USB power';
+for (let k = 0; k < 7; k++) {
+  el('circle', { cx: 28, cy: 110 + k * 42, r: 9, fill: C.pad, opacity: 0.6 }, bp3);
+  el('circle', { cx: 172, cy: 110 + k * 42, r: 9, fill: C.pad, opacity: 0.6 }, bp3);
+}
+el('text', { x: 100, y: 450, 'text-anchor': 'middle', fill: '#aeb8b0', 'font-size': 20, 'font-weight': 600 }, bp3).textContent = 'backpack';
+el('text', { x: 100, y: 476, 'text-anchor': 'middle', fill: C.usb, 'font-size': 18, 'font-weight': 600 }, bp3).textContent = 'camera into USB, power into UART';
+// The cable between them, which draws itself.
+const usbCable = drawable(el('path', { d: 'M858,701 C1080,701 1140,250 1300,260 C1370,264 1418,250 1418,340', fill: 'none', stroke: C.usb, 'stroke-width': 10, 'stroke-linecap': 'round' }, alt));
+const cableTag = el('g', { opacity: 0 }, alt);
+el('rect', { x: 960, y: 330, width: 300, height: 52, rx: 26, fill: '#0d1210', stroke: C.usb, 'stroke-width': 2 }, cableTag);
+el('text', { x: 1110, y: 364, 'text-anchor': 'middle', fill: C.usb, 'font-size': 21, 'font-weight': 700 }, cableTag).textContent = 'a USB-C cable with data';
+function showAlt(u) {
+  alt.setAttribute('opacity', window_(u, ALT[0], ALT[1], 0.6));
+  usbCable(tween(u, ALT[0] + 1.6, 2.6));
+  cableTag.setAttribute('opacity', tween(u, ALT[0] + 3.6, 0.6));
+}
+const ALT_CAPTION = ['or', C.usb, 'Or: a camera with its own USB cable.',
+  'One data cable from its pigtail to the backpack’s USB port replaces the D+ and D− wires. It powers the camera too.'];
+
+// The view: zoomed on the flash chip for its close-ups.
+function view(t) {
+  const z = Math.max(tween(t, 22.4, 1.2) - tween(t, 25.4, 1), tween(t, 32, 1.2) - tween(t, 38, 1));
+  const s = 1 + 0.9 * z, fx = 640, fy = 340;
+  world.setAttribute('transform', `translate(${fx * (1 - s) + z * (960 - fx)},${fy * (1 - s) + z * (470 - fy)}) scale(${s})`);
+}
+
+// The steps' bounds, as animated. A narrated render stretches each step to its line
+// (setTiming), and the animation with it.
+// The USB-cable step (ALT) sits between steps 2 and 3; the animation around it is
+// written in the times it had without it, so the steps after it run 8 s later.
+const STEPS = [0, 3, 12, 22, 30, 40, 47, 52];
+let REAL = STEPS.slice();
+window.DURATION = 52;
+window.setTiming = (lengths) => {
+  REAL = [0];
+  lengths.forEach((len, i) => REAL.push(REAL[i] + Math.max(STEPS[i + 1] - STEPS[i], len)));
+  window.DURATION = REAL[REAL.length - 1];
+  return REAL;
+};
+// Real time to animation time.
+function sceneTime(t) {
+  const i = Math.max(0, REAL.findIndex((end, k) => k > 0 && t < end) - 1);
+  if (i < 0 || t >= REAL[REAL.length - 1]) return Math.min(t, STEPS[STEPS.length - 1]);
+  return STEPS[i] + (t - REAL[i]) * (STEPS[i + 1] - STEPS[i]) / (REAL[i + 1] - REAL[i]);
+}
+window.render = (real) => {
+  const u = sceneTime(real);
+  const shift = ALT[1] - ALT[0];
+  const t = u < ALT[0] ? u : u < ALT[1] ? ALT[0] - 0.001 : u - shift;
+  showAlt(u);
+  if (!pills.sized && document.fonts.status === 'loaded') { sizePills(); pills.sized = true; }
+  // The title: large on its own, then small in the corner as the boards come in.
+  const m = tween(t, 2, 1.2);
+  title.setAttribute('opacity', tween(t, 0.2, 0.8));
+  titleText.setAttribute('x', 960 + m * (40 - 960));
+  titleText.setAttribute('y', 540 + m * (60 - 540));
+  titleText.setAttribute('font-size', 64 - m * 34);
+  titleText.setAttribute('text-anchor', m < 0.5 ? 'middle' : 'start');
+  titleText.setAttribute('opacity', m < 0.45 || m > 0.55 ? 1 : 0);
+  world.setAttribute('opacity', tween(t, 2.2, 1.2));
+  view(t);
+  // step 1: the console
+  showConsole(t);
+  showRings('ttl', t, 3.5, 6.5);
+  W.t(tween(t, 6, 2)); W.r(tween(t, 6.6, 2)); W.g(tween(t, 9.2, 2.2));
+  tags.rx.setAttribute('opacity', tween(t, 7.8, 0.5)); tags.tx.setAttribute('opacity', tween(t, 8.4, 0.5));
+  tags.gnd.setAttribute('opacity', tween(t, 11.2, 0.5));
+  vTag.setAttribute('opacity', tween(t, 11.3, 0.5));
+  cross.setAttribute('opacity', window_(t, 8.4, 12.5, 0.5));
+  // step 2: USB
+  wifiLabels.setAttribute('opacity', tween(t, 12.4, 0.8));
+  showRings('wifi', t, 13, 16);
+  brk.setAttribute('opacity', tween(t, 15.2, 0.8));
+  W.usbGnd(tween(t, 16, 2)); W.dp(tween(t, 16.6, 2)); W.dm(tween(t, 17.2, 2));
+  // step 3: the boot pin
+  pinNums.setAttribute('opacity', window_(t, 22.8, 39, 0.6));
+  showRings('dot', t, 23, 24.9);
+  showRings('pin5', t, 24.4, 26.4);
+  W.boot(tween(t, 26.6, 2.6));
+  const aside = 1 - window_(t, 32.2, 39, 0.6);
+  wires.lastChild.style.opacity = W.bootShown(t) * aside;
+  tags.boot.setAttribute('opacity', tween(t, 29.1, 0.5) * aside);
+  // the tweezers
+  tw.setAttribute('opacity', window_(t, 33.2, 38.2, 0.5));
+  tw.setAttribute('transform', `translate(${40 * (1 - tween(t, 33.2, 0.9))},${40 * (1 - tween(t, 33.2, 0.9))})`);
+  showRings('pins56', t, 34.2, 37.5);
+  spark.setAttribute('opacity', t > 34.2 && t < 37.8 ? 0.4 + 0.6 * Math.abs(Math.sin(t * 9)) : 0);
+  // captions
+  const inAlt = u >= ALT[0] && u < ALT[1];
+  const cap = inAlt ? [ALT[0], ALT[1], ...ALT_CAPTION] : CAPTIONS.find(([a, b]) => t >= a && t < b);
+  capBox.setAttribute('opacity', cap ? window_(inAlt ? u : t, cap[0], cap[1], 0.35) : 0);
+  capNum.setAttribute('font-size', cap && cap[2].length > 1 ? 24 : 34);
+  if (cap) {
+    capNum.textContent = cap[2];
+    capStep.setAttribute('fill', cap[3]);
+    capText.textContent = cap[4];
+    capSub.textContent = cap[5];
+  }
+};
+window.render(0);
+</script>
+<script src="../lib/player.js"></script>
+</body>
+</html>

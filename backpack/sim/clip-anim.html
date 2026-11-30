@@ -14,8 +14,9 @@
 </head>
 <body>
 <svg id="s" viewBox="0 0 1280 720"></svg>
+<script src="motion.js"></script>
 <script>
-// A drawn animation in two views, three parts. window.run(0): the clip's adapter wired to the
+// A drawn animation in two views, four parts. window.run(0): the clip's adapter wired to the
 // backpack, every wire to its pin. run(1): the flash chip on a camera board, and how to be
 // sure of it. run(2): its pin 1. run(3): the clip going onto the chip. Each returns a promise for when it is done; with
 // window.SIM_FAST set (the player is seeking) a part lands on its last frame at once.
@@ -95,23 +96,27 @@ PINS.forEach(([name, gpio, color], i) => {
       ? `M${ax},${ay} C${ax},${out} ${pad.x + 150},${pad.y} ${pad.x + 7},${pad.y}`
       : `M${ax},${ay} C${ax},${ay + 190} 930,712 790,712 L530,712 C478,712 478,${pad.y} ${pad.x - 7},${pad.y}`;
     wire = el('path', { d, fill: 'none', stroke: color, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, wiring);
-    wire.len = wire.getTotalLength();
-    wire.setAttribute('stroke-dasharray', wire.len);
   }
   rows.push({ row, wire, pad, color });
 });
-function part0(k) {            // 8.5 s
-  wiring.setAttribute('opacity', ease(k / 0.08));
-  rows.forEach(({ row, wire, pad, color }, i) => {
-    const q = ease((k - 0.1 - i * 0.105) / 0.1);
-    row.setAttribute('opacity', 0.25 + 0.75 * q);
-    if (!wire) return;
-    wire.setAttribute('stroke-dashoffset', wire.len * (1 - q));
-    pad.c.setAttribute('opacity', 0.55 + 0.45 * q);
-    pad.c.setAttribute('fill', q > 0.95 ? color : '#c9a227');
-    pad.t.setAttribute('fill', q > 0.95 ? color : '#8f9a92');
-  });
-}
+// This part is a Motion sequence (a trial of the library): one list of what moves, when,
+// with a playhead that can be put anywhere. The other parts are drawn by hand, below.
+const steps = [[wiring, { opacity: [0, 1] }, { duration: 0.6, at: 0 }]];
+rows.forEach(({ row, wire, pad, color }, i) => {
+  const at = 0.9 + i * 0.9;
+  steps.push([row, { opacity: [0.25, 1] }, { duration: 0.8, at }]);
+  if (!wire) return;
+  // An undrawn wire is hidden: its round ends would show as dots.
+  wire.style.opacity = 0;
+  steps.push([wire, { opacity: [0, 1] }, { duration: 0.05, at }]);
+  steps.push([wire, { pathLength: [0, 1] }, { duration: 0.8, at, ease: 'easeInOut' }]);
+  steps.push([pad.c, { opacity: [0.55, 1], fill: ['#c9a227', color] }, { duration: 0.25, at: at + 0.7 }]);
+  steps.push([pad.t, { fill: ['#8f9a92', color] }, { duration: 0.25, at: at + 0.7 }]);
+});
+const seq0 = window.seq0 = Motion.animate(steps);
+seq0.pause();
+seq0.time = 0;
+const SEQ0_MS = Math.ceil(seq0.duration * 1000) + 100;
 
 // =================== view 2: the chip on the camera, and the clip ===================
 const camera = el('g', { opacity: 0 });
@@ -237,7 +242,7 @@ const toAdapter = el('text', { x: 600, y: 150, 'text-anchor': 'middle', class: '
 toAdapter.textContent = 'to the adapter';
 
 function part1(k) {            // 6 s: the board, the chip, how to be sure of it
-  wiring.setAttribute('opacity', 1 - ease(k / 0.1));
+  wiring.style.opacity = 1 - ease(k / 0.1);
   camera.setAttribute('opacity', ease((k - 0.06) / 0.1));
   clipAll.forEach((g) => g.setAttribute('opacity', 0));
   const p = (k - 0.2) / 0.25, beat = p > 0 && p < 1 ? (p * 2) % 1 : 0;
@@ -263,18 +268,37 @@ function part2(k) {            // 5 s
   redNote.setAttribute('opacity', ease((k - 0.8) / 0.12));
 }
 setClip(CLIP_UP, 1);
-part0(0);
 
-const PARTS = [[part0, 8500], [part1, 6000], [partDot, 3000], [part2, 5000]];
-window.run = (n) => new Promise((done) => {
-  // A part starts from the parts before it, finished.
-  for (let i = 0; i < n; i++) PARTS[i][0](1);
+// run(n, from): part n, from `from` ms into it (a seek that lands inside it). A part starts
+// from the parts before it, finished. setPaused holds a part where it is.
+const PARTS = [[null, SEQ0_MS], [part1, 6000], [partDot, 3000], [part2, 5000]];
+window.SEEKS = true;                        // run() takes a time to start from
+let paused = false, playing0 = false;
+window.setPaused = (p) => {
+  paused = p;
+  if (playing0) (p ? seq0.pause() : seq0.play());
+};
+function finish(i) {
+  if (i === 0) { playing0 = false; seq0.pause(); seq0.time = seq0.duration; } else PARTS[i][0](1);
+}
+window.run = (n, from = 0) => new Promise((done) => {
+  for (let i = 0; i < n; i++) finish(i);
   const [draw, ms] = PARTS[n];
-  const t0 = performance.now();
+  if (n === 0) {
+    seq0.time = Math.min(from, ms) / 1000;
+    playing0 = true;
+    if (!paused && !window.SIM_FAST) seq0.play();
+  }
+  let acc = from, last = performance.now();
   (function frame() {
-    const k = window.SIM_FAST ? 1 : Math.min(1, (performance.now() - t0) / ms);
-    draw(k);
-    if (k < 1) requestAnimationFrame(frame); else done();
+    const now = performance.now();
+    if (!paused) acc += now - last;
+    last = now;
+    const k = window.SIM_FAST ? 1 : Math.min(1, acc / ms);
+    if (draw) draw(k);
+    if (k < 1) return requestAnimationFrame(frame);
+    if (n === 0) finish(0);
+    done();
   })();
 });
 </script>

@@ -63,6 +63,7 @@ for f in os.listdir(os.path.join(here, "vendor/espflash/css")):
     copy("vendor/espflash/css/" + f, "sim/espflash/css/" + f)
 copy("sim/esptool-fake.js", "sim/espflash/esptool-fake.js")
 copy("sim/serial-fake.js", "sim/espflash/serial-fake.js")
+copy("vendor/motion/motion.js", "sim/motion.js")
 
 for f in ("live.js", "anim.js", "player.js"):
     shutil.copy(os.path.join(root, "lib", f), os.path.join(out, "lib", f))

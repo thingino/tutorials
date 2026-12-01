@@ -53,3 +53,20 @@ backpack firmware whose pages it runs.
 - Animations use [Motion](https://motion.dev), MIT licence (`backpack/vendor/motion/LICENSE.md`).
 - Montserrat is under the SIL Open Font License 1.1 (`backpack/vendor/backpack-ui/fonts/OFL.txt`).
 - The narration is voiced with [ElevenLabs](https://elevenlabs.io/).
+
+## Narration
+
+What a tutorial says is plain text, one file a scene: `<set>/narration/<scene>.json`. Edit a
+line there like any other text. Write words as they are spelled (`thingino`, `UART`,
+`bootrom`); `voice.json` holds the voice, the model, and how to spell for the voice the
+words it gets wrong.
+
+The audio of every line is committed in `<set>/narration/audio/`, so building the site
+needs no key. After changing a line, its audio has to be made again:
+
+    python3 tools/voice.py --check     # what would be voiced, and how many characters
+    python3 tools/voice.py             # voice it (needs ffmpeg and ELEVENLABS_API_KEY)
+    python3 tools/voice.py --prune     # and drop audio no line uses any more
+
+Only changed lines are voiced, and a change re-voices its whole line. Without a key, send
+the text change alone: a maintainer voices it.

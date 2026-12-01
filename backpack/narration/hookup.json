@@ -1,0 +1,23 @@
+{
+ "track": {
+  "out": "hookup/hookup",
+  "min_seconds": [
+   3,
+   9,
+   10,
+   8,
+   10,
+   7,
+   5
+  ]
+ },
+ "lines": [
+  "DFU over USB: the hookup.",
+  "First, the UART console. The console will let us see what the camera is doing, so we don't work blind. Find the UART header, with pins T, R and G. The camera's T goes to the backpack's RX, and R goes to its TX, so the two wires cross. G goes to ground. Some headers also have a V pad, for power. Leave it unconnected: the backpack doesn't need it.",
+  "Next, USB. The Wi-Fi module has four pads: ground, D plus, D minus, and three point three volts. D plus is the one next to ground. If nothing shows up later, swap D plus and D minus. It does no harm.",
+  "Some cameras bring USB out on their own power cable. If yours does, skip the Wi-Fi module: plug one USB-C cable from the camera's cable into the backpack's port marked USB. It has to be a data cable: a charge-only cable won't work. The same cable powers the camera, too.",
+  "Now the boot pin. Pin one of the flash chip is at the dot. Wire pin five to the backpack's GPIO nine. The backpack pulls it low to put the camera in its bootrom.",
+  "No boot wire? Short pins five and six with tweezers, and hold them there while you power the camera on. It lands in its bootrom.",
+  "That's the hookup. Next, press Enter bootrom on the backpack's page, and flash with thingino-dfu."
+ ]
+}

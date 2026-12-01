@@ -1,0 +1,15 @@
+{
+ "draft": true,
+ "lines": [
+  "When a camera won't start at all, you can rewrite its flash chip directly, with a clip. First, wire the clip's adapter to the backpack: seven wires, one for each pin of the chip. Pin three, write protect, stays unconnected.",
+  "Now find the camera's flash chip. It's a small chip with eight legs, often near the processor, and sometimes on the underside of the board. Take your time: other chips have eight legs too. Read the marking. A flash chip's usually has twenty-five in it.",
+  "Unplug the camera before you clip on: it must have no power. The backpack can stay on, since it leaves the clip's pins alone until flashrom runs. Then find pin one: a dot in one corner of the chip marks it.",
+  "Squeeze the clip open, seat it straight down over the chip, and let go, with the red wire on pin one. Check it twice: a clip on backwards shorts the backpack's power when flashing starts.",
+  "The backpack's Flash chip tab shows the same wiring, drawn for your board. Check your wires against it.",
+  "Next, who powers the chip. From the backpack is the usual choice, with the camera unplugged. If a read comes back as all F F, or all zeros, choose From the camera instead. Then the camera is powered, and the backpack holds it in its bootrom, so it leaves the chip alone.",
+  "Then the hold pin. Driven high suits most chips. A chip in quad mode uses that pin for data, so choose Left alone. If no chip is found, try the other setting.",
+  "Copy the flashrom command. It already has this backpack's address in it. Run it on any computer on your network, with flashrom version one point four or later.",
+  "Before you write anything, back up the chip. Read it into a file, then read it again into a second file, and compare the two with sha256sum. If the two hashes match, the backup is good, and the clip is gripping every leg.",
+  "Now write thingino. Flashrom erases the chip, writes the image, and reads it back to check it. When it says verified, the chip holds exactly your image."
+ ]
+}

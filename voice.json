@@ -7,6 +7,8 @@
     "thingino-dfu": "thin-jee-no D F U",
     "thingino": "thin-jee-no",
     "UART": "you-art",
-    "bootrom": "boot-rom"
+    "bootrom": "boot-rom",
+    "flashrom": "flash-rom",
+    "sha256sum": "shah two fifty-six sum"
   }
 }

@@ -1,0 +1,11 @@
+{
+ "draft": true,
+ "lines": [
+  "The Camera tab is where you control the camera itself. Switch its power, hold its boot pin, or click Enter bootrom to do both in the right order. The page also gives you the command that flashes the camera through this backpack.",
+  "The Terminal tab is the camera's console, right in the browser. Click Connect and you see everything the camera prints as it boots. Click inside the terminal to type.",
+  "The Boot log tab records the console from the very first moment the camera gets power, so you never miss the start of a boot. Choose how long it records, then copy or download the log.",
+  "The Flash chip tab is for a camera that won't start at all. With a clip on the camera's flash chip, you can read and write it directly over the network. The drawing shows which clip wire goes to which pin.",
+  "The Wiring tab shows every connection for your backpack board. If you use a different board, pick it at the top and the drawing changes to match.",
+  "Settings is for everything else: name the consoles, choose whether the camera boots normally or goes to its bootrom when the backpack starts, check the Wi-Fi signal, and update the backpack itself."
+ ]
+}

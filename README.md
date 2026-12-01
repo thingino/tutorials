@@ -15,10 +15,12 @@ drawn animation. Pause a live scene and the page in the frame is yours to click 
 
 ```sh
 python3 build.py        # into _site/
-python3 -m http.server -d _site
+npx http-server _site   # or any server that answers range requests
 ```
 
-Python 3 and nothing else. A push to `main` builds and publishes the site
+Building needs Python 3 and nothing else. To preview, use a server that serves part of a
+file when asked, as GitHub Pages does: narration seeks within its audio, and
+`python3 -m http.server` restarts a line from the top instead. A push to `main` builds and publishes the site
 (`.github/workflows/pages.yml`).
 
 ## How a set is made

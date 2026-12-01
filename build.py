@@ -87,6 +87,16 @@ HEAD = """<!doctype html>
 # The scenes on live pages.
 for name in sorted(os.listdir(os.path.join(here, "scenes"))):
     scene = json.loads(read(here, "scenes", name))
+    # Its narration, once voiced (tools/voice.py): one line a caption.
+    base = os.path.join(here, "narration", name[:-5])
+    if os.path.exists(base + ".audio.json") and not json.loads(read(base + ".json")).get("draft"):
+        clips = json.loads(read(base + ".audio.json"))
+        captions = sum(1 for st in scene["steps"] for a in st["actions"] if "caption" in a)
+        assert len(clips) == captions, f"{name}: {len(clips)} narration lines for {captions} captions"
+        os.makedirs(os.path.join(out, "narration", "audio"), exist_ok=True)
+        for c in clips:
+            copy("narration/" + c["file"], "narration/" + c["file"])
+        scene["narration"] = [{"file": "narration/" + c["file"], "seconds": c["seconds"]} for c in clips]
     write(name.replace(".json", ".html"), HEAD.replace("TITLE", scene["page"]) + f"""</head>
 <body>
 <a class="back" href="./">&larr; backpack tutorials</a>

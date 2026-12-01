@@ -53,7 +53,7 @@ page = re.sub(r"<script>\s*// Redirect to HTTPS.*?</script>", "", page, flags=re
 page = re.sub(r'<script src="https://cdn\.jsdelivr\.net[^"]*"></script>', "", page)
 page = re.sub(r'<link rel="stylesheet" href="https://use\.typekit\.net[^"]*" />', "", page)
 page = re.sub(r'<img src="assets/adafruit-logo\.svg"[^>]*>', "", page)
-page = page.replace('<script type="module"', '<style>header.header, footer.footer { display: none; } body { font-family: system-ui, sans-serif; }</style>\n    <script src="serial-fake.js"></script>\n    <script type="module"', 1)
+page = page.replace('<script type="module"', '<link rel="stylesheet" href="narrow.css" />\n    <script src="serial-fake.js"></script>\n    <script type="module"', 1)
 assert "typekit" not in page and "jsdelivr" not in page and "serial-fake" in page
 write("sim/espflash/index.html", page)
 js, n = re.subn(r'from "https://unpkg\.com/esptool-js@[^"]+"', 'from "../esptool-fake.js"', read(here, "vendor/espflash/js/script.js"))
@@ -62,6 +62,7 @@ write("sim/espflash/js/script.js", js)
 for f in os.listdir(os.path.join(here, "vendor/espflash/css")):
     copy("vendor/espflash/css/" + f, "sim/espflash/css/" + f)
 copy("sim/esptool-fake.js", "sim/espflash/esptool-fake.js")
+copy("sim/espflash-narrow.css", "sim/espflash/narrow.css")
 copy("sim/serial-fake.js", "sim/espflash/serial-fake.js")
 copy("vendor/motion/motion.js", "sim/motion.js")
 

@@ -63,8 +63,7 @@
         {
           "wait": 2500
         }
-      ],
-      "minWidth": 860
+      ]
     },
     {
       "frame": "phone",

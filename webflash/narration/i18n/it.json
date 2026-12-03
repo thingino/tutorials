@@ -1,0 +1,208 @@
+{
+ "flash": {
+  "captions": [
+   [
+    "Metti la telecamera nel suo bootrom e collegala.",
+    "La maggior parte ci arriva con un pin della flash in corto all'accensione: guarda il collegamento del backpack. Poi apri webflash.thingino.com in Chrome o Edge."
+   ],
+   [
+    "Connect Device, e scegli la telecamera.",
+    "Il browser la elenca come Ingenic USB Boot Device. Poi il flasher scopre che chip ha."
+   ],
+   [
+    "Bootstrap.",
+    "Carica U-Boot nella memoria della telecamera; per ora non viene scritto nulla. Poi la telecamera ricompare come un nuovo dispositivo USB."
+   ],
+   [
+    "Collega ancora una volta e scegli USB download gadget.",
+    "Solo la prima volta. Dopo, il flasher lo trova da solo."
+   ],
+   [
+    "Prima, fai il backup della flash della telecamera.",
+    "Read Firmware salva tutta la flash in un file. Conservalo: è la strada per tornare al firmware originale."
+   ],
+   [
+    "Scrivi thingino.",
+    "Write Firmware, poi scegli l'immagine per la tua telecamera. Non scollegare nulla finché non ha finito."
+   ],
+   [
+    "Fatto. Scollega la telecamera e accendila.",
+    "Avvia thingino. In Settings, il flasher può anche controllare la scrittura e riavviare la telecamera per te."
+   ]
+  ],
+  "lines": [
+   "Per fare il flash di una telecamera dal browser, prima mettila nel suo bootrom e collegala al computer. La maggior parte ci arriva con un pin del chip flash in corto mentre si accende: il tutorial sul collegamento del backpack ti mostra come. Poi apri webflash.thingino.com in Chrome o Edge.",
+   "Clicca su Connect Device e scegli la telecamera dall'elenco. Il browser la chiama Ingenic USB Boot Device. Poi il flasher scopre che chip ha la telecamera: qui, un T31X.",
+   "Clicca su Bootstrap. Questo carica U-Boot nella memoria della telecamera, e per ora non viene scritto nulla. Poi la telecamera si scollega e ricompare come un nuovo dispositivo USB.",
+   "Quindi clicca ancora su Connect e scegli USB download gadget. Lo fai solo la prima volta: dopo, il flasher lo trova da solo.",
+   "Prima di scrivere qualsiasi cosa, fai il backup della flash della telecamera. Read Firmware salva tutta la flash in un file. Tienilo al sicuro: è la tua strada per tornare al firmware originale.",
+   "Ora clicca su Write Firmware e scegli l'immagine di thingino per la tua telecamera. Non scollegare nulla finché il log non dice che ha finito.",
+   "Ecco fatto. Scollega la telecamera e accendila, e avvia thingino. In Settings, il flasher può anche controllare la scrittura e riavviare la telecamera per te."
+  ]
+ },
+ "release": {
+  "captions": [
+   [
+    "Ancora nessun file immagine? Fai il flash di una release.",
+    "Attiva il selettore delle release in Settings. Poi collega la telecamera come al solito: il selettore usa il suo chip."
+   ],
+   [
+    "Apri Flash a prebuilt thingino release.",
+    "Elenca le release più recenti di thingino."
+   ],
+   [
+    "Scegli la release, poi la tua telecamera.",
+    "Vengono elencate solo le immagini per il chip trovato. Show all devices le elenca tutte."
+   ],
+   [
+    "Flash.",
+    "Scarica l'immagine, la controlla con il suo checksum pubblicato, fa il bootstrap della telecamera e la scrive. Nessun file da gestire."
+   ],
+   [
+    "Controllato e riavviato.",
+    "Con Verify e Reboot attivi in Settings, rilegge la flash per confrontarla, poi riavvia la telecamera in thingino."
+   ]
+  ],
+  "lines": [
+   "Ancora nessun file immagine? Il flasher può prenderne uno per te. Attiva il selettore delle release in Settings, poi collega la telecamera come al solito: il selettore usa il chip che trova.",
+   "Apri Flash a prebuilt thingino release. Elenca le release più recenti di thingino.",
+   "Scegli una release, poi la tua telecamera. Vengono elencate solo le immagini per il chip della telecamera. Spunta Show all devices per vederle tutte.",
+   "Clicca su Flash. Il flasher scarica l'immagine, la controlla con il suo checksum pubblicato, fa il bootstrap della telecamera e la scrive, tutto in un colpo solo.",
+   "Con Verify e Reboot attivi in Settings, poi rilegge la flash per confrontarla e riavvia la telecamera in thingino."
+  ]
+ },
+ "preconfigure": {
+  "captions": [
+   [
+    "Imposta Wi-Fi e SSH prima del flash.",
+    "Attiva Pre-configure in Settings. Quello che inserisci finisce nell'immagine, nel tuo browser: non viene caricato nulla."
+   ],
+   [
+    "La tua rete Wi-Fi e la sua password.",
+    "La telecamera vi si collega al primo avvio."
+   ],
+   [
+    "La tua chiave SSH, per entrare come root.",
+    "Incolla la tua chiave pubblica. + Add a file mette nell'immagine qualsiasi altro file allo stesso modo."
+   ],
+   [
+    "Poi fai il flash come al solito.",
+    "Qui da una release. Subito prima di scrivere, il flasher aggiunge le tue impostazioni all'overlay dell'immagine."
+   ],
+   [
+    "Fatto.",
+    "Accendi la telecamera: si collega al tuo Wi-Fi, e la tua chiave ti fa entrare."
+   ]
+  ],
+  "lines": [
+   "Puoi impostare il Wi-Fi e l'SSH della telecamera ancora prima di fare il flash. Attiva Pre-configure in Settings. Tutto quello che inserisci viene scritto nell'immagine direttamente nel tuo browser: non viene caricato nulla.",
+   "Inserisci la tua rete Wi-Fi e la sua password. La telecamera vi si collega la prima volta che si avvia.",
+   "Poi incolla la tua chiave pubblica SSH, per entrare come root. + Add a file mette nell'immagine qualsiasi altro file allo stesso modo.",
+   "Ora fai il flash come al solito, qui da una release. Subito prima di scrivere, il flasher aggiunge le tue impostazioni all'immagine.",
+   "Accendi la telecamera, e si collega al tuo Wi-Fi, pronta perché tu entri con la tua chiave."
+  ]
+ },
+ "backpack": {
+  "captions": [
+   [
+    "Fai il flash tramite un backpack.",
+    "Il backpack gestisce l'USB e l'alimentazione della telecamera, così il flasher lo raggiunge sulla tua rete. Prima, nella pagina del backpack, premi Enter bootrom."
+   ],
+   [
+    "Settings: Remote daemon e l'indirizzo del backpack.",
+    "Il suo nome con la porta 5050. Chrome chiede una volta di consentire l'accesso alla rete locale: consentilo."
+   ],
+   [
+    "Connect Daemon.",
+    "Il backpack segnala la telecamera sulla sua porta USB: un T31X, nel suo bootrom."
+   ],
+   [
+    "Bootstrap.",
+    "Lo fa il backpack, e ritrova la telecamera da solo: niente da scegliere."
+   ],
+   [
+    "Backup, poi scrittura.",
+    "Gli stessi pulsanti che con l'USB. Il backup viene comunque scaricato sul tuo computer."
+   ],
+   [
+    "Fatto.",
+    "Riavvia l'alimentazione della telecamera dalla pagina del backpack e guarda thingino partire nel suo Terminal."
+   ]
+  ],
+  "lines": [
+   "Con un backpack puoi fare il flash di una telecamera sulla rete, senza cavo USB verso il computer. Il backpack gestisce l'USB e l'alimentazione della telecamera. Prima, nella pagina del backpack, premi Enter bootrom.",
+   "In Settings del flasher, scegli Remote daemon e inserisci l'indirizzo del backpack, con la porta 5050. La prima volta, Chrome chiede di consentire l'accesso alla tua rete locale: consentilo.",
+   "Clicca su Connect Daemon. Il backpack segnala la telecamera sulla sua porta USB: un T31X, nel suo bootrom.",
+   "Clicca su Bootstrap. Il backpack fa il lavoro e ritrova la telecamera da solo, quindi non c'è niente da scegliere.",
+   "Poi fai il backup e scrivi, con gli stessi pulsanti che con l'USB. Il backup viene comunque scaricato sul tuo computer.",
+   "Quando ha finito, riavvia l'alimentazione della telecamera dalla pagina del backpack e guarda thingino partire nel suo Terminal."
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "Settings: l'ingranaggio in alto.",
+    "La lingua, come fare il flash, cosa fare dopo una scrittura e cosa mostra la vista principale."
+   ],
+   [
+    "Lingua.",
+    "La pagina parte nella lingua del tuo browser. Scegline un'altra e cambia subito."
+   ],
+   [
+    "Backend di flash.",
+    "DFU, quello predefinito, fa il flash di una telecamera collegata a questo computer. Remote daemon lo fa tramite un backpack, o dfu-remote su un'altra macchina."
+   ],
+   [
+    "Opzioni di flash.",
+    "Verify rilegge la flash dopo una scrittura e la confronta. Reboot riavvia la telecamera in thingino alla fine."
+   ],
+   [
+    "Cosa mostra la vista principale.",
+    "Il selettore delle release, Pre-configure e Advanced: i tuoi SPL e U-Boot per il bootstrap."
+   ],
+   [
+    "Suggerimenti e log di debug.",
+    "I suggerimenti spiegano qualsiasi controllo che indichi. Il log di debug aggiunge al log i dettagli del flasher, per una segnalazione di bug."
+   ],
+   [
+    "Save.",
+    "I pannelli che hai attivato ora compaiono e, con i suggerimenti attivi, indicare un controllo lo spiega."
+   ]
+  ],
+  "lines": [
+   "Le impostazioni del flasher sono dietro l'ingranaggio in alto. Riguardano la lingua, come fare il flash, cosa succede dopo una scrittura e cosa mostra la vista principale.",
+   "La pagina parte nella lingua del tuo browser. Scegline un'altra e cambia subito.",
+   "Poi il backend di flash. DFU, quello predefinito, fa il flash di una telecamera collegata a questo computer. Remote daemon lo fa tramite un backpack, o tramite dfu-remote su un'altra macchina.",
+   "Poi le opzioni di flash. Verify rilegge la flash dopo una scrittura e la confronta. Reboot riavvia la telecamera in thingino quando ha finito.",
+   "Questi interruttori scelgono cosa mostra la vista principale: il selettore delle release, Pre-configure e Advanced, per i tuoi SPL e U-Boot.",
+   "I suggerimenti spiegano qualsiasi controllo che indichi. Il log di debug aggiunge i dettagli del flasher al log, e aiuta per una segnalazione di bug.",
+   "Clicca su Save. I pannelli che hai attivato compaiono e, con i suggerimenti attivi, indicare un controllo lo spiega."
+  ]
+ },
+ "windows": {
+  "captions": [
+   [
+    "Su Windows, prima un driver.",
+    "Windows non ha nessun driver che il browser possa usare per la telecamera. Su Windows, il flasher mostra un link alla sua guida."
+   ],
+   [
+    "Installa WinUSB con Zadig.",
+    "Con la telecamera nel bootrom, scegli Ingenic USB Boot Device in Zadig e installa WinUSB."
+   ],
+   [
+    "Poi ancora una volta, dopo il primo bootstrap.",
+    "La telecamera ricompare come un nuovo dispositivo, USB download gadget. Esegui di nuovo Zadig per questo e installa WinUSB. Entrambi si fanno una volta sola."
+   ],
+   [
+    "È tutto.",
+    "Da lì in poi, Windows funziona come qualsiasi altro sistema."
+   ]
+  ],
+  "lines": [
+   "Su Windows, la telecamera ha prima bisogno di un driver, perché Windows non ne ha nessuno che il browser possa usare. Quando sei su Windows, il flasher mostra un link alla sua guida.",
+   "Con la telecamera nel bootrom, esegui Zadig, scegli Ingenic USB Boot Device e installa WinUSB.",
+   "Poi, dopo il primo bootstrap, la telecamera ricompare come un nuovo dispositivo: USB download gadget. Esegui di nuovo Zadig per questo e installa WinUSB ancora una volta. Sono entrambi passaggi da fare una volta sola.",
+   "È tutto. Da lì in poi, fare il flash su Windows funziona come ovunque."
+  ]
+ }
+}

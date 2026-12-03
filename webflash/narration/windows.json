@@ -1,5 +1,4 @@
 {
- "draft": true,
  "lines": [
   "On Windows, the camera needs a driver first, because Windows has none that the browser can use. When you're on Windows, the flasher shows a link to its help.",
   "With the camera in its bootrom, run Zadig, pick Ingenic USB Boot Device, and install Win U S B.",

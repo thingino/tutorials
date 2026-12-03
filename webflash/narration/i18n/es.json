@@ -1,0 +1,208 @@
+{
+ "flash": {
+  "captions": [
+   [
+    "Pon la cámara en su bootrom y conéctala.",
+    "La mayoría llega ahí con un pin del flash en corto al encender: mira el conexionado del backpack. Luego abre webflash.thingino.com en Chrome o Edge."
+   ],
+   [
+    "Connect Device, y elige la cámara.",
+    "El navegador la lista como Ingenic USB Boot Device. Después el flasher averigua qué chip tiene."
+   ],
+   [
+    "Bootstrap.",
+    "Carga U-Boot en la memoria de la cámara; todavía no se escribe nada. Luego la cámara vuelve como un dispositivo USB nuevo."
+   ],
+   [
+    "Conecta otra vez y elige USB download gadget.",
+    "Solo la primera vez. Después, el flasher lo encuentra solo."
+   ],
+   [
+    "Primero, haz una copia de seguridad del flash de la cámara.",
+    "Read Firmware guarda todo el flash en un archivo. Guárdalo: es tu camino de vuelta al firmware original."
+   ],
+   [
+    "Escribe thingino.",
+    "Write Firmware, y elige la imagen para tu cámara. No desconectes nada hasta que termine."
+   ],
+   [
+    "Listo. Desconecta la cámara y enciéndela.",
+    "Arranca thingino. En Settings, el flasher también puede verificar la escritura y reiniciar la cámara por ti."
+   ]
+  ],
+  "lines": [
+   "Para flashear una cámara desde tu navegador, primero ponla en su bootrom y conéctala a tu computador. La mayoría llega ahí con un pin del chip de flash en corto mientras se enciende: el tutorial de conexionado del backpack te lo muestra. Luego abre webflash.thingino.com en Chrome o Edge.",
+   "Haz clic en Connect Device y elige la cámara de la lista. El navegador la llama Ingenic USB Boot Device. Después el flasher averigua qué chip tiene la cámara: aquí, un T31X.",
+   "Haz clic en Bootstrap. Esto carga U-Boot en la memoria de la cámara, y todavía no se escribe nada. Después la cámara se desconecta y vuelve como un dispositivo USB nuevo.",
+   "Así que haz clic en Connect otra vez y elige USB download gadget. Esto solo lo haces la primera vez: después, el flasher lo encuentra solo.",
+   "Antes de escribir nada, haz una copia de seguridad del flash de la cámara. Read Firmware guarda todo el flash en un archivo. Guárdalo bien: es tu camino de vuelta al firmware original.",
+   "Ahora haz clic en Write Firmware y elige la imagen de thingino para tu cámara. No desconectes nada hasta que el registro diga que terminó.",
+   "Eso es todo. Desconecta la cámara y enciéndela, y arranca thingino. En Settings, el flasher también puede verificar la escritura y reiniciar la cámara por ti."
+  ]
+ },
+ "release": {
+  "captions": [
+   [
+    "¿Todavía no tienes un archivo de imagen? Flashea un release.",
+    "Activa el selector de releases en Settings. Luego conecta la cámara como siempre: el selector usa su chip."
+   ],
+   [
+    "Abre Flash a prebuilt thingino release.",
+    "Lista los releases más recientes de thingino."
+   ],
+   [
+    "Elige el release y luego tu cámara.",
+    "Solo se listan las imágenes del chip que encontró. Show all devices las lista todas."
+   ],
+   [
+    "Flash.",
+    "Descarga la imagen, la comprueba con su checksum publicado, hace el bootstrap de la cámara y la escribe. Sin archivos que controlar."
+   ],
+   [
+    "Verificado y reiniciado.",
+    "Con Verify y Reboot activados en Settings, lee el flash de vuelta para compararlo y reinicia la cámara en thingino."
+   ]
+  ],
+  "lines": [
+   "¿Todavía no tienes un archivo de imagen? El flasher puede traerte uno. Activa el selector de releases en Settings y conecta la cámara como siempre: el selector usa el chip que encuentra.",
+   "Abre Flash a prebuilt thingino release. Lista los releases más recientes de thingino.",
+   "Elige un release y luego tu cámara. Solo se listan las imágenes para el chip de la cámara. Marca Show all devices para verlas todas.",
+   "Haz clic en Flash. El flasher descarga la imagen, la comprueba con su checksum publicado, hace el bootstrap de la cámara y la escribe, todo de una vez.",
+   "Con Verify y Reboot activados en Settings, después lee el flash de vuelta para compararlo y reinicia la cámara en thingino."
+  ]
+ },
+ "preconfigure": {
+  "captions": [
+   [
+    "Configura Wi-Fi y SSH antes de flashear.",
+    "Activa Pre-configure en Settings. Lo que escribas va a la imagen, en tu navegador: no se sube nada."
+   ],
+   [
+    "Tu red Wi-Fi y su contraseña.",
+    "La cámara se conecta a ella en su primer arranque."
+   ],
+   [
+    "Tu clave SSH, para entrar como root.",
+    "Pega tu clave pública. + Add a file pone cualquier otro archivo en la imagen de la misma forma."
+   ],
+   [
+    "Luego flashea como siempre.",
+    "Aquí desde un release. Justo antes de escribir, el flasher añade tus ajustes al overlay de la imagen."
+   ],
+   [
+    "Listo.",
+    "Enciende la cámara: se conecta a tu Wi-Fi y tu clave te deja entrar."
+   ]
+  ],
+  "lines": [
+   "Puedes configurar el Wi-Fi y el SSH de la cámara antes incluso de flashearla. Activa Pre-configure en Settings. Todo lo que escribas se graba en la imagen, ahí mismo en tu navegador: no se sube nada.",
+   "Escribe tu red Wi-Fi y su contraseña. La cámara se conecta a ella la primera vez que arranca.",
+   "Luego pega tu clave pública SSH, para entrar como root. + Add a file pone cualquier otro archivo en la imagen de la misma forma.",
+   "Ahora flashea como siempre, aquí desde un release. Justo antes de escribir, el flasher añade tus ajustes a la imagen.",
+   "Enciende la cámara, y se conecta a tu Wi-Fi, lista para que entres con tu clave."
+  ]
+ },
+ "backpack": {
+  "captions": [
+   [
+    "Flashea a través de un backpack.",
+    "El backpack tiene el USB y la alimentación de la cámara, así que el flasher llega a él por tu red. Primero, en la página del backpack, pulsa Enter bootrom."
+   ],
+   [
+    "Settings: Remote daemon y la dirección del backpack.",
+    "Su nombre con el puerto 5050. Chrome pregunta una vez si permites el acceso a la red local: permítelo."
+   ],
+   [
+    "Connect Daemon.",
+    "El backpack informa de la cámara en su puerto USB: una T31X, en su bootrom."
+   ],
+   [
+    "Bootstrap.",
+    "Lo hace el backpack, y vuelve a encontrar la cámara solo: no hay nada que elegir."
+   ],
+   [
+    "Copia de seguridad y luego escritura.",
+    "Los mismos botones que por USB. La copia de seguridad se sigue descargando a tu computador."
+   ],
+   [
+    "Listo.",
+    "Reinicia la alimentación de la cámara desde la página del backpack y mira cómo arranca thingino en su Terminal."
+   ]
+  ],
+  "lines": [
+   "Con un backpack puedes flashear una cámara por tu red, sin cable USB a tu computador. El backpack tiene el USB y la alimentación de la cámara. Primero, en la página del backpack, pulsa Enter bootrom.",
+   "En Settings del flasher, elige Remote daemon e introduce la dirección del backpack, con el puerto 5050. La primera vez, Chrome pide permiso para acceder a tu red local: permítelo.",
+   "Haz clic en Connect Daemon. El backpack informa de la cámara en su puerto USB: una T31X, en su bootrom.",
+   "Haz clic en Bootstrap. El backpack hace el trabajo y vuelve a encontrar la cámara solo, así que no hay nada que elegir.",
+   "Luego haz la copia de seguridad y escribe, con los mismos botones que por USB. La copia de seguridad se sigue descargando a tu computador.",
+   "Cuando termine, reinicia la alimentación de la cámara desde la página del backpack y mira cómo arranca thingino en su Terminal."
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "Settings: el engranaje de arriba.",
+    "El idioma, cómo flashear, qué hacer después de escribir y qué muestra la vista principal."
+   ],
+   [
+    "Idioma.",
+    "La página elige el idioma de tu navegador. Elige otro y cambia al instante."
+   ],
+   [
+    "Backend de flasheo.",
+    "DFU, el predeterminado, flashea una cámara conectada a este computador. Remote daemon flashea a través de un backpack, o de dfu-remote en otra máquina."
+   ],
+   [
+    "Opciones de flasheo.",
+    "Verify lee el flash tras escribir y lo compara. Reboot reinicia la cámara en thingino al terminar."
+   ],
+   [
+    "Qué muestra la vista principal.",
+    "El selector de releases, Pre-configure y Advanced: tu propio SPL y U-Boot para el bootstrap."
+   ],
+   [
+    "Ayudas y registro de depuración.",
+    "Las ayudas explican cualquier control que señales. El registro de depuración añade al registro los detalles del flasher, para un informe de error."
+   ],
+   [
+    "Save.",
+    "Los paneles que activaste ya se ven y, con las ayudas activadas, al señalar un control se explica."
+   ]
+  ],
+  "lines": [
+   "Los ajustes del flasher están tras el engranaje de arriba. Cubren el idioma, cómo flashear, qué pasa después de escribir y qué muestra la vista principal.",
+   "La página empieza en el idioma de tu navegador. Elige otro y cambia enseguida.",
+   "Luego, el backend de flasheo. DFU, el predeterminado, flashea una cámara conectada a este computador. Remote daemon flashea a través de un backpack, o de dfu-remote en otra máquina.",
+   "Después, las opciones de flasheo. Verify lee el flash tras escribir y lo compara. Reboot reinicia la cámara en thingino cuando termina.",
+   "Estos interruptores eligen qué muestra la vista principal: el selector de releases, Pre-configure y Advanced, para tu propio SPL y U-Boot.",
+   "Las ayudas explican cualquier control que señales. El registro de depuración añade los detalles del flasher al registro, lo que ayuda con un informe de error.",
+   "Haz clic en Save. Los paneles que activaste aparecen y, con las ayudas activadas, al señalar un control se explica."
+  ]
+ },
+ "windows": {
+  "captions": [
+   [
+    "En Windows, primero un driver.",
+    "Windows no tiene ningún driver que el navegador pueda usar para la cámara. En Windows, el flasher muestra un enlace a su ayuda."
+   ],
+   [
+    "Instala WinUSB con Zadig.",
+    "Con la cámara en su bootrom, elige Ingenic USB Boot Device en Zadig e instala WinUSB."
+   ],
+   [
+    "Y otra vez después del primer bootstrap.",
+    "La cámara vuelve como un dispositivo nuevo, USB download gadget. Ejecuta Zadig de nuevo para él e instala WinUSB. Ambos se hacen una sola vez."
+   ],
+   [
+    "Eso es todo.",
+    "Desde entonces, Windows funciona como cualquier otro sistema."
+   ]
+  ],
+  "lines": [
+   "En Windows, la cámara necesita primero un driver, porque Windows no tiene ninguno que el navegador pueda usar. Cuando estás en Windows, el flasher muestra un enlace a su ayuda.",
+   "Con la cámara en su bootrom, ejecuta Zadig, elige Ingenic USB Boot Device e instala WinUSB.",
+   "Luego, después de tu primer bootstrap, la cámara vuelve como un dispositivo nuevo: USB download gadget. Ejecuta Zadig de nuevo para él e instala WinUSB otra vez. Ambos son pasos de una sola vez.",
+   "Eso es todo. Desde entonces, flashear en Windows funciona igual que en cualquier otro sitio."
+  ]
+ }
+}

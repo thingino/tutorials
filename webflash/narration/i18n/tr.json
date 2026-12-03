@@ -1,0 +1,208 @@
+{
+ "flash": {
+  "captions": [
+   [
+    "Kamerayı bootrom’a al ve tak.",
+    "Çoğu kamera, açılırken bir flaş pini kısa devre edilince oraya düşer: backpack’in bağlantısına bak. Sonra Chrome veya Edge’de webflash.thingino.com’u aç."
+   ],
+   [
+    "\"Connect Device\", sonra kamerayı seç.",
+    "Tarayıcı onu \"Ingenic USB Boot Device\" olarak listeler. Flasher sonra kameranın hangi çipe sahip olduğunu bulur."
+   ],
+   [
+    "\"Bootstrap\".",
+    "U-Boot’u kameranın belleğine yükler; henüz hiçbir şey yazılmaz. Kamera sonra yeni bir USB cihazı olarak geri gelir."
+   ],
+   [
+    "Bir kez daha bağlan ve \"USB download gadget\"i seç.",
+    "Sadece ilk seferde. Sonrasında flasher onu kendisi bulur."
+   ],
+   [
+    "Önce kameranın flaşını yedekle.",
+    "\"Read Firmware\" tüm flaşı bir dosyaya kaydeder. Sakla: orijinal firmware’e dönüş yolun o."
+   ],
+   [
+    "thingino’yu yaz.",
+    "\"Write Firmware\", sonra kameran için imajı seç. Bitene kadar hiçbir şeyi çıkarma."
+   ],
+   [
+    "Bitti. Kamerayı çıkar ve çalıştır.",
+    "thingino başlar. \"Settings\" içinde flasher yazmayı kontrol edebilir ve kamerayı senin için yeniden başlatabilir."
+   ]
+  ],
+  "lines": [
+   "Bir kamerayı tarayıcıdan flaşlamak için önce onu bootrom’a al ve bilgisayarına tak. Çoğu kamera, açılırken flaş çipinin bir pini kısa devre edilince oraya düşer: backpack’in bağlantı eğitimi nasıl yapılacağını gösteriyor. Sonra Chrome veya Edge’de webflash.thingino.com’u aç.",
+   "\"Connect Device\" düğmesine tıkla ve listeden kamerayı seç. Tarayıcı ona \"Ingenic USB Boot Device\" diyor. Flasher sonra kameranın hangi çipe sahip olduğunu bulur: burada bir T31X.",
+   "\"Bootstrap\" düğmesine tıkla. Bu, U-Boot’u kameranın belleğine yükler ve henüz hiçbir şey yazılmaz. Kamera sonra bağlantıyı keser ve yeni bir USB cihazı olarak geri gelir.",
+   "O yüzden bir kez daha \"Connect\" düğmesine tıkla ve \"USB download gadget\"i seç. Bunu sadece ilk seferde yaparsın: sonrasında flasher onu kendisi bulur.",
+   "Bir şey yazmadan önce kameranın flaşını yedekle. \"Read Firmware\" tüm flaşı bir dosyaya kaydeder. Güvenli bir yerde sakla: orijinal firmware’e dönüş yolun o.",
+   "Şimdi \"Write Firmware\" düğmesine tıkla ve kameran için thingino imajını seç. Log bittiğini söyleyene kadar hiçbir şeyi çıkarma.",
+   "Hepsi bu kadar. Kamerayı çıkar ve çalıştır, thingino başlar. \"Settings\" içinde flasher yazmayı kontrol edebilir ve kamerayı senin için yeniden başlatabilir."
+  ]
+ },
+ "release": {
+  "captions": [
+   [
+    "Henüz imaj dosyan yok mu? Bir release flaşla.",
+    "\"Settings\" içinde release seçiciyi aç. Sonra kamerayı her zamanki gibi bağla: seçici onun çipini kullanır."
+   ],
+   [
+    "\"Flash a prebuilt thingino release\"i aç.",
+    "thingino’nun en yeni release’lerini listeler."
+   ],
+   [
+    "Release’i seç, sonra kameranı.",
+    "Yalnızca bulunan çipin imajları listelenir. \"Show all devices\" hepsini gösterir."
+   ],
+   [
+    "\"Flash\".",
+    "İmajı indirir, yayımlanmış sağlama toplamıyla denetler, kamerayı bootstrap’ler ve yazar. Takip edilecek dosya yok."
+   ],
+   [
+    "Denetlendi ve yeniden başlatıldı.",
+    "\"Settings\" içinde \"Verify\" ve \"Reboot\" açıkken flaşı karşılaştırmak için geri okur, sonra kamerayı thingino’ya yeniden başlatır."
+   ]
+  ],
+  "lines": [
+   "Henüz imaj dosyan yok mu? Flasher senin için bir tane getirebilir. \"Settings\" içinde release seçiciyi aç, sonra kamerayı her zamanki gibi bağla: seçici bulduğu çipi kullanır.",
+   "\"Flash a prebuilt thingino release\" bölümünü aç. thingino’nun en yeni release’lerini listeler.",
+   "Bir release seç, sonra kameranı. Yalnızca kameranın çipine uygun imajlar listelenir. Hepsini görmek için \"Show all devices\" kutusunu işaretle.",
+   "\"Flash\" düğmesine tıkla. Flasher imajı indirir, yayımlanmış sağlama toplamıyla denetler, kamerayı bootstrap’ler ve yazar, hepsi tek seferde.",
+   "\"Settings\" içinde \"Verify\" ve \"Reboot\" açıksa, sonra karşılaştırmak için flaşı geri okur ve kamerayı thingino’ya yeniden başlatır."
+  ]
+ },
+ "preconfigure": {
+  "captions": [
+   [
+    "Flaşlamadan önce Wi-Fi ve SSH’i ayarla.",
+    "\"Settings\" içinde \"Pre-configure\"ı aç. Girdiğin her şey tarayıcında imaja yazılır: hiçbir şey yüklenmez."
+   ],
+   [
+    "Wi-Fi ağın ve şifresi.",
+    "Kamera ilk açılışında ona bağlanır."
+   ],
+   [
+    "root olarak girmek için SSH anahtarın.",
+    "Genel anahtarını yapıştır. \"+ Add a file\" başka her dosyayı imaja aynı şekilde koyar."
+   ],
+   [
+    "Sonra her zamanki gibi flaşla.",
+    "Burada bir release’ten. Yazmadan hemen önce flasher ayarlarını imajın overlay’ine ekler."
+   ],
+   [
+    "Bitti.",
+    "Kamerayı çalıştır: Wi-Fi’ına bağlanır ve anahtarın seni içeri alır."
+   ]
+  ],
+  "lines": [
+   "Kameranın Wi-Fi ve SSH ayarlarını daha flaşlamadan yapabilirsin. \"Settings\" içinde \"Pre-configure\"ı aç. Girdiğin her şey tarayıcında imaja yazılır: hiçbir şey yüklenmez.",
+   "Wi-Fi ağını ve şifresini gir. Kamera ilk başladığında ona bağlanır.",
+   "Sonra root olarak girmek için SSH genel anahtarını yapıştır. \"+ Add a file\" başka her dosyayı imaja aynı şekilde koyar.",
+   "Şimdi her zamanki gibi flaşla, burada bir release’ten. Yazmadan hemen önce flasher ayarlarını imaja ekler.",
+   "Kamerayı çalıştır, Wi-Fi’ına bağlanır ve anahtarınla giriş yapmaya hazır olur."
+  ]
+ },
+ "backpack": {
+  "captions": [
+   [
+    "Bir backpack üzerinden flaşla.",
+    "Backpack kameranın USB’sini ve gücünü tutar, bu yüzden flasher ona ağın üzerinden ulaşır. Önce backpack’in sayfasında \"Enter bootrom\"a bas."
+   ],
+   [
+    "\"Settings\": \"Remote daemon\" ve backpack’in adresi.",
+    "Adı ve 5050 portu. Chrome yerel ağa erişim için bir kez izin ister: izin ver."
+   ],
+   [
+    "\"Connect Daemon\".",
+    "Backpack, USB portundaki kamerayı bildirir: bootrom’da bir T31X."
+   ],
+   [
+    "\"Bootstrap\".",
+    "Backpack yapar ve kamerayı kendisi yeniden bulur: seçilecek bir şey yok."
+   ],
+   [
+    "Yedekle, sonra yaz.",
+    "USB’dekiyle aynı düğmeler. Yedek yine bilgisayarına iner."
+   ],
+   [
+    "Bitti.",
+    "Kamerayı backpack’in sayfasından kapatıp aç ve thingino’nun \"Terminal\"inde başlamasını izle."
+   ]
+  ],
+  "lines": [
+   "Bir backpack ile kamerayı ağın üzerinden, bilgisayarına USB kablosu olmadan flaşlayabilirsin. Backpack kameranın USB’sini ve gücünü tutar. Önce backpack’in sayfasında \"Enter bootrom\"a bas.",
+   "Flasher’ın \"Settings\" bölümünde \"Remote daemon\"u seç ve backpack’in adresini 5050 portuyla gir. İlk seferde Chrome yerel ağına erişim için izin ister: izin ver.",
+   "\"Connect Daemon\" düğmesine tıkla. Backpack, USB portundaki kamerayı bildirir: bootrom’da bir T31X.",
+   "\"Bootstrap\" düğmesine tıkla. İşi backpack yapar ve kamerayı kendisi yeniden bulur, yani seçilecek bir şey yok.",
+   "Sonra USB’dekiyle aynı düğmelerle yedekle ve yaz. Yedek yine bilgisayarına iner.",
+   "Bittiğinde kamerayı backpack’in sayfasından kapatıp aç ve thingino’nun \"Terminal\"inde başlamasını izle."
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "\"Settings\": üstteki çark.",
+    "Dil, nasıl flaşlanacağı, yazmadan sonra ne yapılacağı ve ana görünümün neyi gösterdiği."
+   ],
+   [
+    "Dil.",
+    "Sayfa tarayıcının diliyle açılır. Başka birini seç, hemen değişir."
+   ],
+   [
+    "Flaşlama backend’i.",
+    "Varsayılan \"DFU\", bu bilgisayara takılı bir kamerayı flaşlar. \"Remote daemon\", bir backpack üzerinden ya da başka bir makinedeki dfu-remote üzerinden flaşlar."
+   ],
+   [
+    "Flaşlama seçenekleri.",
+    "\"Verify\" yazmadan sonra flaşı geri okur ve karşılaştırır. \"Reboot\" bitince kamerayı thingino’ya yeniden başlatır."
+   ],
+   [
+    "Ana görünümün neyi gösterdiği.",
+    "Release seçici, \"Pre-configure\" ve \"Advanced\": bootstrap için kendi SPL ve U-Boot’un."
+   ],
+   [
+    "Yardım ipuçları ve debug logu.",
+    "İpuçları üzerine geldiğin her kontrolü açıklar. Debug logu flasher’ın ayrıntılarını loga ekler, hata bildirimi için."
+   ],
+   [
+    "\"Save\".",
+    "Açtığın paneller görünür ve ipuçları açıkken bir kontrolün üzerine gelmek onu açıklar."
+   ]
+  ],
+  "lines": [
+   "Flasher’ın ayarları üstteki çarkın arkasında. Dili, nasıl flaşlanacağını, yazmadan sonra ne olacağını ve ana görünümün neyi göstereceğini kapsarlar.",
+   "Sayfa tarayıcının diliyle açılır. Başka birini seç, hemen değişir.",
+   "Sırada flaşlama backend’i var. Varsayılan \"DFU\", bu bilgisayara takılı bir kamerayı flaşlar. \"Remote daemon\", bir backpack üzerinden ya da başka bir makinedeki dfu-remote üzerinden flaşlar.",
+   "Sonra flaşlama seçenekleri. \"Verify\" yazmadan sonra flaşı geri okur ve karşılaştırır. \"Reboot\" bitince kamerayı thingino’ya yeniden başlatır.",
+   "Bu anahtarlar ana görünümün neyi göstereceğini seçer: release seçici, \"Pre-configure\" ve \"Advanced\", yani kendi SPL ve U-Boot’un için.",
+   "Yardım ipuçları üzerine geldiğin her kontrolü açıklar. Debug logu flasher’ın ayrıntılarını loga ekler, bu da hata bildirirken işe yarar.",
+   "\"Save\" düğmesine tıkla. Açtığın paneller görünür ve ipuçları açıkken bir kontrolün üzerine gelmek onu açıklar."
+  ]
+ },
+ "windows": {
+  "captions": [
+   [
+    "Windows’ta önce bir sürücü.",
+    "Windows’ta tarayıcının kamera için kullanabileceği bir sürücü yok. Windows’ta flasher kendi yardım sayfasına bir bağlantı gösterir."
+   ],
+   [
+    "Zadig ile WinUSB’yi kur.",
+    "Kamera bootrom’dayken Zadig’de \"Ingenic USB Boot Device\"ı seç ve WinUSB’yi kur."
+   ],
+   [
+    "Sonra bir kez daha, ilk bootstrap’ten sonra.",
+    "Kamera yeni bir cihaz olarak geri gelir: \"USB download gadget\". Zadig’i onun için tekrar çalıştır ve WinUSB’yi kur. İkisi de tek seferliktir."
+   ],
+   [
+    "Hepsi bu.",
+    "Bundan sonra Windows da diğer sistemler gibi çalışır."
+   ]
+  ],
+  "lines": [
+   "Windows’ta kameranın önce bir sürücüye ihtiyacı var, çünkü Windows’ta tarayıcının kullanabileceği bir sürücü yok. Windows’taysan flasher kendi yardım sayfasına bir bağlantı gösterir.",
+   "Kamera bootrom’dayken Zadig’i çalıştır, \"Ingenic USB Boot Device\"ı seç ve WinUSB’yi kur.",
+   "Sonra ilk bootstrap’ten sonra kamera yeni bir cihaz olarak geri gelir: \"USB download gadget\". Zadig’i onun için tekrar çalıştır ve WinUSB’yi bir kez daha kur. İkisi de tek seferlik adımlar.",
+   "Hepsi bu. Bundan sonra Windows’ta flaşlamak her yerdeki gibi çalışır."
+  ]
+ }
+}

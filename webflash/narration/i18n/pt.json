@@ -1,0 +1,208 @@
+{
+ "flash": {
+  "captions": [
+   [
+    "Coloque a câmera no bootrom e conecte.",
+    "A maioria chega lá com um pino do flash em curto ao ligar: veja a ligação do backpack. Depois abra webflash.thingino.com no Chrome ou no Edge."
+   ],
+   [
+    "Connect Device, e escolha a câmera.",
+    "O navegador a lista como Ingenic USB Boot Device. Depois o flasher descobre qual chip ela tem."
+   ],
+   [
+    "Bootstrap.",
+    "Ele carrega o U-Boot na memória da câmera; nada é gravado ainda. Depois a câmera volta como um novo dispositivo USB."
+   ],
+   [
+    "Conecte mais uma vez e escolha USB download gadget.",
+    "Só na primeira vez. Depois disso, o flasher a encontra sozinho."
+   ],
+   [
+    "Faça primeiro um backup do flash da câmera.",
+    "Read Firmware salva o flash inteiro em um arquivo. Guarde-o: é o caminho de volta ao firmware original."
+   ],
+   [
+    "Grave o thingino.",
+    "Write Firmware, e escolha a imagem da sua câmera. Não desconecte nada até terminar."
+   ],
+   [
+    "Pronto. Desconecte a câmera e ligue.",
+    "Ela inicia o thingino. Em Settings, o flasher também pode conferir a gravação e reiniciar a câmera para você."
+   ]
+  ],
+  "lines": [
+   "Para gravar uma câmera pelo navegador, primeiro coloque-a no bootrom e conecte ao computador. A maioria chega lá com um pino do chip de flash em curto enquanto liga: o tutorial de ligação do backpack mostra como. Depois abra webflash.thingino.com no Chrome ou no Edge.",
+   "Clique em Connect Device e escolha a câmera na lista. O navegador a chama de Ingenic USB Boot Device. Depois o flasher descobre qual chip a câmera tem: aqui, um T31X.",
+   "Clique em Bootstrap. Isso carrega o U-Boot na memória da câmera, e nada é gravado ainda. Depois a câmera se desconecta e volta como um novo dispositivo USB.",
+   "Então clique em Connect mais uma vez e escolha USB download gadget. Você só faz isso na primeira vez: depois disso, o flasher a encontra sozinho.",
+   "Antes de gravar qualquer coisa, faça um backup do flash da câmera. Read Firmware salva o flash inteiro em um arquivo. Guarde-o bem: é o seu caminho de volta ao firmware original.",
+   "Agora clique em Write Firmware e escolha a imagem do thingino para a sua câmera. Não desconecte nada até o log dizer que terminou.",
+   "Pronto. Desconecte a câmera e ligue, e ela inicia o thingino. Em Settings, o flasher também pode conferir a gravação e reiniciar a câmera para você."
+  ]
+ },
+ "release": {
+  "captions": [
+   [
+    "Ainda sem arquivo de imagem? Grave um release.",
+    "Ative o seletor de releases em Settings. Depois conecte a câmera como de costume: o seletor usa o chip dela."
+   ],
+   [
+    "Abra Flash a prebuilt thingino release.",
+    "Ele lista os releases mais novos do thingino."
+   ],
+   [
+    "Escolha o release e depois a sua câmera.",
+    "Só as imagens do chip encontrado aparecem. Show all devices lista todas."
+   ],
+   [
+    "Flash.",
+    "Ele baixa a imagem, confere com o checksum publicado, faz o bootstrap da câmera e grava. Sem arquivo para controlar."
+   ],
+   [
+    "Conferido e reiniciado.",
+    "Com Verify e Reboot ligados em Settings, ele lê o flash de volta para comparar e reinicia a câmera no thingino."
+   ]
+  ],
+  "lines": [
+   "Ainda sem arquivo de imagem? O flasher pode buscar um para você. Ative o seletor de releases em Settings e conecte a câmera como de costume: o seletor usa o chip que encontrar.",
+   "Abra Flash a prebuilt thingino release. Ele lista os releases mais novos do thingino.",
+   "Escolha um release e depois a sua câmera. Só as imagens para o chip da câmera aparecem. Marque Show all devices para ver todas.",
+   "Clique em Flash. O flasher baixa a imagem, confere com o checksum publicado, faz o bootstrap da câmera e grava, tudo de uma vez.",
+   "Com Verify e Reboot ligados em Settings, depois ele lê o flash de volta para comparar e reinicia a câmera no thingino."
+  ]
+ },
+ "preconfigure": {
+  "captions": [
+   [
+    "Configure o Wi-Fi e o SSH antes de gravar.",
+    "Ative Pre-configure em Settings. O que você digitar vai para a imagem, no seu navegador: nada é enviado."
+   ],
+   [
+    "Sua rede Wi-Fi e a senha dela.",
+    "A câmera entra nela no primeiro boot."
+   ],
+   [
+    "Sua chave SSH, para entrar como root.",
+    "Cole sua chave pública. + Add a file coloca qualquer outro arquivo na imagem do mesmo jeito."
+   ],
+   [
+    "Depois grave como de costume.",
+    "Aqui a partir de um release. Logo antes de gravar, o flasher adiciona suas configurações ao overlay da imagem."
+   ],
+   [
+    "Pronto.",
+    "Ligue a câmera: ela entra no seu Wi-Fi, e sua chave deixa você entrar."
+   ]
+  ],
+  "lines": [
+   "Você pode configurar o Wi-Fi e o SSH da câmera antes mesmo de gravá-la. Ative Pre-configure em Settings. Tudo o que você digitar é escrito na imagem ali mesmo no seu navegador: nada é enviado.",
+   "Digite sua rede Wi-Fi e a senha dela. A câmera entra nela na primeira vez que iniciar.",
+   "Depois cole sua chave pública SSH, para entrar como root. + Add a file coloca qualquer outro arquivo na imagem do mesmo jeito.",
+   "Agora grave como de costume, aqui a partir de um release. Logo antes de gravar, o flasher adiciona suas configurações à imagem.",
+   "Ligue a câmera, e ela entra no seu Wi-Fi, pronta para você entrar com a sua chave."
+  ]
+ },
+ "backpack": {
+  "captions": [
+   [
+    "Grave por um backpack.",
+    "O backpack cuida do USB e da energia da câmera, então o flasher chega a ele pela sua rede. Primeiro, na página do backpack, aperte Enter bootrom."
+   ],
+   [
+    "Settings: Remote daemon e o endereço do backpack.",
+    "O nome dele com a porta 5050. O Chrome pergunta uma vez se permite acesso à rede local: permita."
+   ],
+   [
+    "Connect Daemon.",
+    "O backpack informa a câmera na porta USB dele: uma T31X, no bootrom."
+   ],
+   [
+    "Bootstrap.",
+    "O backpack faz isso e encontra a câmera de novo sozinho: nada para escolher."
+   ],
+   [
+    "Backup e depois gravação.",
+    "Os mesmos botões do USB. O backup ainda é baixado para o seu computador."
+   ],
+   [
+    "Pronto.",
+    "Desligue e ligue a câmera pela página do backpack e veja o thingino iniciar no Terminal dele."
+   ]
+  ],
+  "lines": [
+   "Com um backpack, você pode gravar uma câmera pela rede, sem cabo USB até o computador. O backpack cuida do USB e da energia da câmera. Primeiro, na página do backpack, aperte Enter bootrom.",
+   "Em Settings do flasher, escolha Remote daemon e digite o endereço do backpack, com a porta 5050. Na primeira vez, o Chrome pede para permitir acesso à sua rede local: permita.",
+   "Clique em Connect Daemon. O backpack informa a câmera na porta USB dele: uma T31X, no bootrom.",
+   "Clique em Bootstrap. O backpack faz o trabalho e encontra a câmera de novo sozinho, então não há nada para escolher.",
+   "Depois faça o backup e grave, com os mesmos botões do USB. O backup ainda é baixado para o seu computador.",
+   "Quando terminar, desligue e ligue a câmera pela página do backpack e veja o thingino iniciar no Terminal dele."
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "Settings: a engrenagem no topo.",
+    "O idioma, como gravar, o que fazer depois da gravação e o que a tela principal mostra."
+   ],
+   [
+    "Idioma.",
+    "A página usa o idioma do seu navegador. Escolha outro e ele muda na hora."
+   ],
+   [
+    "Backend de gravação.",
+    "DFU, o padrão, grava uma câmera ligada a este computador. Remote daemon grava por um backpack, ou pelo dfu-remote em outra máquina."
+   ],
+   [
+    "Opções de gravação.",
+    "Verify lê o flash depois da gravação e compara. Reboot reinicia a câmera no thingino quando termina."
+   ],
+   [
+    "O que a tela principal mostra.",
+    "O seletor de releases, Pre-configure e Advanced: seu próprio SPL e U-Boot para o bootstrap."
+   ],
+   [
+    "Dicas de ajuda e log de depuração.",
+    "As dicas explicam qualquer controle que você apontar. O log de depuração adiciona os detalhes do flasher ao log, para um relatório de bug."
+   ],
+   [
+    "Save.",
+    "Os painéis que você ligou agora aparecem e, com as dicas ligadas, apontar para um controle o explica."
+   ]
+  ],
+  "lines": [
+   "As configurações do flasher ficam atrás da engrenagem no topo. Elas cobrem o idioma, como gravar, o que acontece depois da gravação e o que a tela principal mostra.",
+   "A página começa no idioma do seu navegador. Escolha outro e ele muda na hora.",
+   "Depois, o backend de gravação. DFU, o padrão, grava uma câmera ligada a este computador. Remote daemon grava por um backpack, ou pelo dfu-remote em outra máquina.",
+   "Em seguida, as opções de gravação. Verify lê o flash depois da gravação e compara. Reboot reinicia a câmera no thingino quando termina.",
+   "Estas chaves escolhem o que a tela principal mostra: o seletor de releases, Pre-configure e Advanced, para o seu próprio SPL e U-Boot.",
+   "As dicas de ajuda explicam qualquer controle que você apontar. O log de depuração adiciona os detalhes do flasher ao log, o que ajuda num relatório de bug.",
+   "Clique em Save. Os painéis que você ligou aparecem e, com as dicas ligadas, apontar para um controle o explica."
+  ]
+ },
+ "windows": {
+  "captions": [
+   [
+    "No Windows, primeiro um driver.",
+    "O Windows não tem nenhum driver que o navegador possa usar para a câmera. No Windows, o flasher mostra um link para a ajuda."
+   ],
+   [
+    "Instale o WinUSB com o Zadig.",
+    "Com a câmera no bootrom, escolha Ingenic USB Boot Device no Zadig e instale o WinUSB."
+   ],
+   [
+    "E de novo, depois do primeiro bootstrap.",
+    "A câmera volta como um novo dispositivo, USB download gadget. Rode o Zadig outra vez para ele e instale o WinUSB. Os dois são feitos uma só vez."
+   ],
+   [
+    "Só isso.",
+    "Daí em diante, o Windows funciona como qualquer outro sistema."
+   ]
+  ],
+  "lines": [
+   "No Windows, a câmera precisa primeiro de um driver, porque o Windows não tem nenhum que o navegador possa usar. Quando você está no Windows, o flasher mostra um link para a ajuda.",
+   "Com a câmera no bootrom, rode o Zadig, escolha Ingenic USB Boot Device e instale o WinUSB.",
+   "Depois, após o primeiro bootstrap, a câmera volta como um novo dispositivo: USB download gadget. Rode o Zadig outra vez para ele e instale o WinUSB de novo. Os dois são passos de uma vez só.",
+   "Só isso. Daí em diante, gravar no Windows funciona igual a qualquer outro lugar."
+  ]
+ }
+}

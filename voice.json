@@ -9,6 +9,7 @@
     "UART": "you-art",
     "bootrom": "boot-rom",
     "flashrom": "flash-rom",
-    "sha256sum": "shah two fifty-six sum"
+    "sha256sum": "shah two fifty-six sum",
+    "webflash": "web flash"
   }
 }

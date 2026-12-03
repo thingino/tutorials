@@ -1,5 +1,4 @@
 {
- "draft": true,
  "lines": [
   "To flash a camera from your browser, first put it in its bootrom and plug it into your computer. Most cameras get there with a pin of the flash chip shorted while they power on: the backpack's hookup tutorial shows how. Then open webflash dot thingino dot com in Chrome or Edge.",
   "Click Connect Device, and pick the camera from the list. The browser calls it Ingenic USB Boot Device. The flasher then works out which chip the camera has: here, a T thirty-one X.",

@@ -1,5 +1,4 @@
 {
- "draft": true,
  "lines": [
   "With a backpack, you can flash a camera over your network, with no USB cable to your computer. The backpack holds the camera's USB and power. First, on the backpack's page, press Enter bootrom.",
   "In the flasher's Settings, choose Remote daemon, and enter the backpack's address, with port fifty fifty. The first time, Chrome asks to allow access to your local network: allow it.",

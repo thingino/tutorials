@@ -1,5 +1,4 @@
 {
- "draft": true,
  "lines": [
   "You can set up the camera's Wi-Fi and SSH before you even flash it. Switch on Pre-configure in Settings. Whatever you enter is written into the image right in your browser: nothing is uploaded.",
   "Enter your Wi-Fi network and its password. The camera joins it the first time it starts.",

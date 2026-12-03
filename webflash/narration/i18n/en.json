@@ -1,0 +1,208 @@
+{
+ "flash": {
+  "captions": [
+   [
+    "Put the camera in its bootrom, and plug it in.",
+    "Most cameras get there with a flash pin shorted at power-on: see the backpack's hookup. Then open webflash.thingino.com in Chrome or Edge."
+   ],
+   [
+    "Connect Device, and pick the camera.",
+    "The browser lists it as Ingenic USB Boot Device. The flasher then works out which chip it has."
+   ],
+   [
+    "Bootstrap.",
+    "It loads U-Boot into the camera's memory; nothing is written yet. The camera then comes back as a new USB device."
+   ],
+   [
+    "Connect once more, and pick USB download gadget.",
+    "Only the first time. After that, the flasher finds it by itself."
+   ],
+   [
+    "Back up the camera's flash first.",
+    "Read Firmware saves the whole flash to a file. Keep it: it is the way back to the original firmware."
+   ],
+   [
+    "Write thingino.",
+    "Write Firmware, then choose the image for your camera. Don't unplug anything until it is done."
+   ],
+   [
+    "Done. Unplug the camera and power it up.",
+    "It starts thingino. In Settings, the flasher can also check the write and restart the camera for you."
+   ]
+  ],
+  "lines": [
+   "To flash a camera from your browser, first put it in its bootrom and plug it into your computer. Most cameras get there with a pin of the flash chip shorted while they power on: the backpack's hookup tutorial shows how. Then open webflash.thingino.com in Chrome or Edge.",
+   "Click Connect Device, and pick the camera from the list. The browser calls it Ingenic USB Boot Device. The flasher then works out which chip the camera has: here, a T31X.",
+   "Click Bootstrap. This loads U-Boot into the camera's memory, and nothing is written yet. The camera then disconnects, and comes back as a new USB device.",
+   "So click Connect once more, and pick USB download gadget. You only do this the first time: after that, the flasher finds it by itself.",
+   "Before you write anything, back up the camera's flash. Read Firmware saves the whole flash to a file. Keep it safe: it's your way back to the original firmware.",
+   "Now click Write Firmware, and choose the thingino image for your camera. Don't unplug anything until the log says it's done.",
+   "That's it. Unplug the camera and power it up, and it starts thingino. In Settings, the flasher can also check the write, and restart the camera for you."
+  ]
+ },
+ "release": {
+  "captions": [
+   [
+    "No image file yet? Flash a release.",
+    "Switch on the release picker in Settings. Then connect the camera as usual: the picker uses its chip."
+   ],
+   [
+    "Open Flash a prebuilt thingino release.",
+    "It lists thingino's newest releases."
+   ],
+   [
+    "Pick the release, then your camera.",
+    "Only images for the chip it found are listed. Show all devices lists every one."
+   ],
+   [
+    "Flash.",
+    "It downloads the image, checks it against its published checksum, bootstraps the camera and writes it. No file to keep track of."
+   ],
+   [
+    "Checked, and restarted.",
+    "With Verify and Reboot on in Settings, it reads the flash back to compare, then restarts the camera into thingino."
+   ]
+  ],
+  "lines": [
+   "No image file yet? The flasher can fetch one for you. Switch on the release picker in Settings, then connect the camera as usual: the picker uses the chip it finds.",
+   "Open Flash a prebuilt thingino release. It lists thingino's newest releases.",
+   "Pick a release, then your camera. Only the images for the camera's chip are listed. Tick Show all devices to see every one.",
+   "Click Flash. The flasher downloads the image, checks it against its published checksum, bootstraps the camera, and writes it, all in one go.",
+   "With Verify and Reboot switched on in Settings, it then reads the flash back to compare, and restarts the camera into thingino."
+  ]
+ },
+ "preconfigure": {
+  "captions": [
+   [
+    "Set up Wi-Fi and SSH before you flash.",
+    "Switch on Pre-configure in Settings. What you enter goes into the image, in your browser: nothing is uploaded."
+   ],
+   [
+    "Your Wi-Fi network and its password.",
+    "The camera joins it on its first start."
+   ],
+   [
+    "Your SSH key, to log in as root.",
+    "Paste your public key. + Add a file puts any other file into the image the same way."
+   ],
+   [
+    "Then flash as usual.",
+    "Here from a release. Just before writing, the flasher adds your settings to the image's overlay."
+   ],
+   [
+    "Done.",
+    "Power the camera up: it joins your Wi-Fi, and your key logs you in."
+   ]
+  ],
+  "lines": [
+   "You can set up the camera's Wi-Fi and SSH before you even flash it. Switch on Pre-configure in Settings. Whatever you enter is written into the image right in your browser: nothing is uploaded.",
+   "Enter your Wi-Fi network and its password. The camera joins it the first time it starts.",
+   "Then paste your SSH public key, to log in as root. Add a file puts any other file into the image the same way.",
+   "Now flash as usual, here from a release. Just before writing, the flasher adds your settings to the image.",
+   "Power the camera up, and it joins your Wi-Fi, ready for you to log in with your key."
+  ]
+ },
+ "backpack": {
+  "captions": [
+   [
+    "Flash through a backpack.",
+    "The backpack holds the camera's USB and power, so the flasher reaches it over your network. First, on the backpack's page, press Enter bootrom."
+   ],
+   [
+    "Settings: Remote daemon, and the backpack's address.",
+    "Its name with port 5050. Chrome asks once to allow local network access: allow it."
+   ],
+   [
+    "Connect Daemon.",
+    "The backpack reports the camera on its USB port: a T31X, in its bootrom."
+   ],
+   [
+    "Bootstrap.",
+    "The backpack does it, and finds the camera again by itself: nothing to pick."
+   ],
+   [
+    "Back up, then write.",
+    "The same buttons as over USB. The backup still downloads to your computer."
+   ],
+   [
+    "Done.",
+    "Power-cycle the camera from the backpack's page, and watch it start thingino in its Terminal."
+   ]
+  ],
+  "lines": [
+   "With a backpack, you can flash a camera over your network, with no USB cable to your computer. The backpack holds the camera's USB and power. First, on the backpack's page, press Enter bootrom.",
+   "In the flasher's Settings, choose Remote daemon, and enter the backpack's address, with port 5050. The first time, Chrome asks to allow access to your local network: allow it.",
+   "Click Connect Daemon. The backpack reports the camera on its USB port: a T31X, in its bootrom.",
+   "Click Bootstrap. The backpack does the work, and finds the camera again by itself, so there's nothing to pick.",
+   "Then back up and write, with the same buttons as over USB. The backup still downloads to your computer.",
+   "When it's done, power-cycle the camera from the backpack's page, and watch thingino start in its Terminal."
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "Settings: the gear at the top.",
+    "The language, how to flash, what to do after a write, and what the main view shows."
+   ],
+   [
+    "Language.",
+    "The page picks your browser's language. Choose another, and it changes at once."
+   ],
+   [
+    "Flashing backend.",
+    "DFU, the default, flashes a camera plugged into this computer. Remote daemon flashes through a backpack, or dfu-remote on another machine."
+   ],
+   [
+    "Flashing options.",
+    "Verify reads the flash back after a write and compares it. Reboot restarts the camera into thingino when it is done."
+   ],
+   [
+    "What the main view shows.",
+    "The release picker, Pre-configure, and Advanced: your own SPL and U-Boot for the bootstrap."
+   ],
+   [
+    "Help hints, and debug logging.",
+    "Hints explain any control you point at. Debug logging adds the flasher's detail to the log, for a bug report."
+   ],
+   [
+    "Save.",
+    "The panels you switched on now show, and with hints on, pointing at a control explains it."
+   ]
+  ],
+  "lines": [
+   "The flasher's settings are behind the gear at the top. They cover the language, how to flash, what happens after a write, and what the main view shows.",
+   "The page starts in your browser's language. Choose another, and it changes right away.",
+   "Next, the flashing backend. DFU, the default, flashes a camera plugged into this computer. Remote daemon flashes through a backpack, or through dfu-remote on another machine.",
+   "Then the flashing options. Verify reads the flash back after a write, and compares it. Reboot restarts the camera into thingino when it's done.",
+   "These switches choose what the main view shows: the release picker, Pre-configure, and Advanced, for your own SPL and U-Boot.",
+   "Help hints explain any control you point at. Debug logging adds the flasher's details to the log, which helps with a bug report.",
+   "Click Save. The panels you switched on now appear, and with hints on, pointing at a control explains it."
+  ]
+ },
+ "windows": {
+  "captions": [
+   [
+    "On Windows, a driver first.",
+    "Windows has no driver the browser can use for the camera. On Windows, the flasher shows a link to its help."
+   ],
+   [
+    "Install WinUSB with Zadig.",
+    "With the camera in its bootrom, pick Ingenic USB Boot Device in Zadig, and install WinUSB."
+   ],
+   [
+    "Then once more, after the first bootstrap.",
+    "The camera comes back as a new device, USB download gadget. Run Zadig again for it, and install WinUSB. Both are one-time."
+   ],
+   [
+    "That's all.",
+    "From then on, Windows works like any other system."
+   ]
+  ],
+  "lines": [
+   "On Windows, the camera needs a driver first, because Windows has none that the browser can use. When you're on Windows, the flasher shows a link to its help.",
+   "With the camera in its bootrom, run Zadig, pick Ingenic USB Boot Device, and install WinUSB.",
+   "Then, after your first bootstrap, the camera comes back as a new device: USB download gadget. Run Zadig again for it, and install WinUSB once more. Both are one-time steps.",
+   "That's all. From then on, flashing on Windows works just like anywhere else."
+  ]
+ }
+}

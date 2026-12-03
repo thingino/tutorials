@@ -1,0 +1,208 @@
+{
+ "flash": {
+  "captions": [
+   [
+    "Zet de camera in zijn bootrom en sluit hem aan.",
+    "De meeste camera's komen daar met een kortgesloten flashpin bij het opstarten: zie de aansluiting van de backpack. Open dan webflash.thingino.com in Chrome of Edge."
+   ],
+   [
+    "“Connect Device” en kies de camera.",
+    "De browser noemt hem “Ingenic USB Boot Device”. De flasher zoekt dan uit welke chip erin zit."
+   ],
+   [
+    "“Bootstrap”.",
+    "Dit laadt U-Boot in het geheugen van de camera; er wordt nog niets geschreven. De camera komt daarna terug als een nieuw USB-apparaat."
+   ],
+   [
+    "Verbind nog een keer en kies “USB download gadget”.",
+    "Alleen de eerste keer. Daarna vindt de flasher hem zelf."
+   ],
+   [
+    "Maak eerst een back-up van de flash van de camera.",
+    "“Read Firmware” slaat de hele flash op in een bestand. Bewaar het goed: het is je weg terug naar de originele firmware."
+   ],
+   [
+    "Schrijf thingino.",
+    "“Write Firmware”, en kies dan de image voor jouw camera. Haal niets los voordat het klaar is."
+   ],
+   [
+    "Klaar. Haal de camera los en zet hem aan.",
+    "Hij start thingino. Bij “Settings” kan de flasher ook de schrijfactie controleren en de camera voor je herstarten."
+   ]
+  ],
+  "lines": [
+   "Om een camera vanuit je browser te flashen, zet je hem eerst in zijn bootrom en sluit je hem op je computer aan. De meeste camera's komen daar met een kortgesloten pin van de flashchip bij het opstarten: de aansluit-tutorial van de backpack laat zien hoe. Open dan webflash.thingino.com in Chrome of Edge.",
+   "Klik op “Connect Device” en kies de camera uit de lijst. De browser noemt hem “Ingenic USB Boot Device”. De flasher zoekt dan uit welke chip de camera heeft: hier een T31X.",
+   "Klik op “Bootstrap”. Dit laadt U-Boot in het geheugen van de camera, en er wordt nog niets geschreven. De camera verbreekt dan de verbinding en komt terug als een nieuw USB-apparaat.",
+   "Klik dus nog een keer op “Connect” en kies “USB download gadget”. Dit doe je alleen de eerste keer: daarna vindt de flasher hem zelf.",
+   "Maak eerst een back-up van de flash van de camera, voordat je iets schrijft. “Read Firmware” slaat de hele flash op in een bestand. Bewaar het goed: het is je weg terug naar de originele firmware.",
+   "Klik nu op “Write Firmware” en kies de thingino-image voor jouw camera. Haal niets los totdat het log zegt dat het klaar is.",
+   "Dat was het. Haal de camera los en zet hem aan, en hij start thingino. Bij “Settings” kan de flasher ook de schrijfactie controleren en de camera voor je herstarten."
+  ]
+ },
+ "release": {
+  "captions": [
+   [
+    "Nog geen image-bestand? Flash een release.",
+    "Zet de releasekiezer aan bij “Settings”. Verbind dan de camera zoals gewoonlijk: de kiezer gebruikt zijn chip."
+   ],
+   [
+    "Open “Flash a prebuilt thingino release”.",
+    "Je ziet de nieuwste releases van thingino."
+   ],
+   [
+    "Kies de release en dan je camera.",
+    "Alleen images voor de gevonden chip staan in de lijst. “Show all devices” toont ze allemaal."
+   ],
+   [
+    "“Flash”.",
+    "Het downloadt de image, controleert hem met de gepubliceerde checksum, doet de bootstrap en schrijft hem. Geen bestand om bij te houden."
+   ],
+   [
+    "Gecontroleerd en herstart.",
+    "Met “Verify” en “Reboot” aan bij “Settings” leest hij de flash terug om te vergelijken en herstart hij de camera in thingino."
+   ]
+  ],
+  "lines": [
+   "Nog geen image-bestand? De flasher kan er een voor je ophalen. Zet de releasekiezer aan bij “Settings” en verbind de camera zoals gewoonlijk: de kiezer gebruikt de chip die hij vindt.",
+   "Open “Flash a prebuilt thingino release”. Je ziet de nieuwste releases van thingino.",
+   "Kies een release en dan je camera. Alleen de images voor de chip van de camera staan in de lijst. Vink “Show all devices” aan om ze allemaal te zien.",
+   "Klik op “Flash”. De flasher downloadt de image, controleert hem met de gepubliceerde checksum, doet de bootstrap en schrijft hem, allemaal in één keer.",
+   "Als “Verify” en “Reboot” aan staan bij “Settings”, leest hij daarna de flash terug om te vergelijken en herstart hij de camera in thingino."
+  ]
+ },
+ "preconfigure": {
+  "captions": [
+   [
+    "Stel Wi-Fi en SSH in voordat je flasht.",
+    "Zet “Pre-configure” aan bij “Settings”. Wat je invult gaat in de image, in je browser: er wordt niets geüpload."
+   ],
+   [
+    "Je Wi-Fi-netwerk en het wachtwoord.",
+    "De camera maakt er bij de eerste start verbinding mee."
+   ],
+   [
+    "Je SSH-sleutel, om als root in te loggen.",
+    "Plak je publieke sleutel. Met “+ Add a file” zet je op dezelfde manier elk ander bestand in de image."
+   ],
+   [
+    "Flash dan zoals gewoonlijk.",
+    "Hier vanuit een release. Vlak voor het schrijven voegt de flasher je instellingen toe aan de overlay van de image."
+   ],
+   [
+    "Klaar.",
+    "Zet de camera aan: hij maakt verbinding met je Wi-Fi en je sleutel logt je in."
+   ]
+  ],
+  "lines": [
+   "Je kunt de Wi-Fi en SSH van de camera instellen nog voordat je hem flasht. Zet “Pre-configure” aan bij “Settings”. Alles wat je invult wordt in je browser in de image geschreven: er wordt niets geüpload.",
+   "Vul je Wi-Fi-netwerk en het wachtwoord in. De camera maakt er de eerste keer dat hij start verbinding mee.",
+   "Plak dan je publieke SSH-sleutel, om als root in te loggen. Met “+ Add a file” zet je op dezelfde manier elk ander bestand in de image.",
+   "Flash nu zoals gewoonlijk, hier vanuit een release. Vlak voor het schrijven voegt de flasher je instellingen toe aan de image.",
+   "Zet de camera aan, en hij maakt verbinding met je Wi-Fi, klaar om met je sleutel in te loggen."
+  ]
+ },
+ "backpack": {
+  "captions": [
+   [
+    "Flash via een backpack.",
+    "De backpack regelt de USB en voeding van de camera, dus de flasher bereikt hem via je netwerk. Druk eerst op de pagina van de backpack op “Enter bootrom”."
+   ],
+   [
+    "“Settings”: “Remote daemon” en het adres van de backpack.",
+    "Zijn naam met poort 5050. Chrome vraagt één keer om toegang tot het lokale netwerk: sta die toe."
+   ],
+   [
+    "“Connect Daemon”.",
+    "De backpack meldt de camera op zijn USB-poort: een T31X, in zijn bootrom."
+   ],
+   [
+    "“Bootstrap”.",
+    "De backpack doet het zelf en vindt de camera zelf weer terug: er is niets te kiezen."
+   ],
+   [
+    "Back-up en dan schrijven.",
+    "Dezelfde knoppen als via USB. De back-up wordt nog steeds naar je computer gedownload."
+   ],
+   [
+    "Klaar.",
+    "Zet de camera uit en weer aan vanaf de pagina van de backpack en kijk hoe hij thingino start in zijn “Terminal”."
+   ]
+  ],
+  "lines": [
+   "Met een backpack kun je een camera over je netwerk flashen, zonder USB-kabel naar je computer. De backpack regelt de USB en voeding van de camera. Druk eerst op de pagina van de backpack op “Enter bootrom”.",
+   "Kies in de “Settings” van de flasher “Remote daemon” en vul het adres van de backpack in, met poort 5050. De eerste keer vraagt Chrome om toegang tot je lokale netwerk: sta die toe.",
+   "Klik op “Connect Daemon”. De backpack meldt de camera op zijn USB-poort: een T31X, in zijn bootrom.",
+   "Klik op “Bootstrap”. De backpack doet het werk en vindt de camera zelf weer terug, dus er is niets te kiezen.",
+   "Maak dan een back-up en schrijf, met dezelfde knoppen als via USB. De back-up wordt nog steeds naar je computer gedownload.",
+   "Als het klaar is, zet je de camera vanaf de pagina van de backpack uit en weer aan, en kijk je hoe thingino start in de “Terminal”."
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "“Settings”: het tandwiel bovenaan.",
+    "De taal, hoe je flasht, wat er na een schrijfactie gebeurt en wat de hoofdweergave toont."
+   ],
+   [
+    "Taal.",
+    "De pagina kiest de taal van je browser. Kies een andere en hij verandert meteen."
+   ],
+   [
+    "Flash-backend.",
+    "“DFU”, de standaard, flasht een camera die op deze computer is aangesloten. “Remote daemon” flasht via een backpack, of via dfu-remote op een andere machine."
+   ],
+   [
+    "Flash-opties.",
+    "“Verify” leest de flash na het schrijven terug en vergelijkt hem. “Reboot” herstart de camera in thingino als het klaar is."
+   ],
+   [
+    "Wat de hoofdweergave toont.",
+    "De releasekiezer, “Pre-configure” en “Advanced”: je eigen SPL en U-Boot voor de bootstrap."
+   ],
+   [
+    "Helptips en debuglogging.",
+    "Tips leggen elk bedieningselement uit waar je naartoe wijst. Debuglogging voegt de details van de flasher toe aan het log, voor een bugrapport."
+   ],
+   [
+    "“Save”.",
+    "De panelen die je aanzette verschijnen, en met tips aan legt het wijzen naar een bedieningselement uit wat het doet."
+   ]
+  ],
+  "lines": [
+   "De instellingen van de flasher zitten achter het tandwiel bovenaan. Ze gaan over de taal, hoe je flasht, wat er na een schrijfactie gebeurt en wat de hoofdweergave toont.",
+   "De pagina start in de taal van je browser. Kies een andere en hij verandert meteen.",
+   "Dan de flash-backend. “DFU”, de standaard, flasht een camera die op deze computer is aangesloten. “Remote daemon” flasht via een backpack, of via dfu-remote op een andere machine.",
+   "Dan de flash-opties. “Verify” leest de flash na het schrijven terug en vergelijkt hem. “Reboot” herstart de camera in thingino als het klaar is.",
+   "Met deze schakelaars kies je wat de hoofdweergave toont: de releasekiezer, “Pre-configure” en “Advanced”, voor je eigen SPL en U-Boot.",
+   "Helptips leggen elk bedieningselement uit waar je naartoe wijst. Debuglogging voegt de details van de flasher toe aan het log, handig voor een bugrapport.",
+   "Klik op “Save”. De panelen die je aanzette verschijnen, en met tips aan legt het wijzen naar een bedieningselement uit wat het doet."
+  ]
+ },
+ "windows": {
+  "captions": [
+   [
+    "Op Windows eerst een driver.",
+    "Windows heeft geen driver die de browser voor de camera kan gebruiken. Op Windows toont de flasher een link naar zijn hulp."
+   ],
+   [
+    "Installeer WinUSB met Zadig.",
+    "Kies met de camera in zijn bootrom “Ingenic USB Boot Device” in Zadig en installeer WinUSB."
+   ],
+   [
+    "Dan nog een keer, na de eerste bootstrap.",
+    "De camera komt terug als een nieuw apparaat, “USB download gadget”. Start Zadig er opnieuw voor en installeer WinUSB. Beide zijn eenmalig."
+   ],
+   [
+    "Dat is alles.",
+    "Vanaf nu werkt Windows net als elk ander systeem."
+   ]
+  ],
+  "lines": [
+   "Op Windows heeft de camera eerst een driver nodig, want Windows heeft er geen die de browser kan gebruiken. Als je Windows gebruikt, toont de flasher een link naar zijn hulp.",
+   "Start met de camera in zijn bootrom Zadig, kies “Ingenic USB Boot Device” en installeer WinUSB.",
+   "Na je eerste bootstrap komt de camera dan terug als een nieuw apparaat: “USB download gadget”. Start Zadig er opnieuw voor en installeer WinUSB nog een keer. Beide stappen doe je maar één keer.",
+   "Dat is alles. Vanaf nu werkt flashen op Windows net als overal elders."
+  ]
+ }
+}

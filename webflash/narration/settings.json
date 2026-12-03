@@ -1,5 +1,4 @@
 {
- "draft": true,
  "lines": [
   "The flasher's settings are behind the gear at the top. They cover the language, how to flash, what happens after a write, and what the main view shows.",
   "The page starts in your browser's language. Choose another, and it changes right away.",

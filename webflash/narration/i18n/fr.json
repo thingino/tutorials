@@ -1,0 +1,208 @@
+{
+ "flash": {
+  "captions": [
+   [
+    "Mettez la caméra en bootrom, et branchez-la.",
+    "La plupart y arrivent avec une broche de la flash court-circuitée à la mise sous tension : voir le branchement du backpack. Ouvrez ensuite webflash.thingino.com dans Chrome ou Edge."
+   ],
+   [
+    "Connect Device, et choisissez la caméra.",
+    "Le navigateur la liste comme Ingenic USB Boot Device. Le flasher détermine ensuite quelle puce elle a."
+   ],
+   [
+    "Bootstrap.",
+    "Il charge U-Boot dans la mémoire de la caméra ; rien n’est encore écrit. La caméra revient ensuite comme un nouveau périphérique USB."
+   ],
+   [
+    "Connectez-vous encore une fois, et choisissez USB download gadget.",
+    "Seulement la première fois. Ensuite, le flasher le trouve tout seul."
+   ],
+   [
+    "Sauvegardez d’abord la flash de la caméra.",
+    "Read Firmware enregistre toute la flash dans un fichier. Gardez-le : c’est le chemin du retour vers le firmware d’origine."
+   ],
+   [
+    "Écrivez thingino.",
+    "Write Firmware, puis choisissez l’image de votre caméra. Ne débranchez rien avant la fin."
+   ],
+   [
+    "Terminé. Débranchez la caméra et allumez-la.",
+    "Elle démarre thingino. Dans Settings, le flasher peut aussi vérifier l’écriture et redémarrer la caméra pour vous."
+   ]
+  ],
+  "lines": [
+   "Pour flasher une caméra depuis votre navigateur, mettez-la d’abord en bootrom et branchez-la à votre ordinateur. La plupart y arrivent avec une broche de la puce flash court-circuitée pendant la mise sous tension : le tutoriel de branchement du backpack vous montre comment. Ouvrez ensuite webflash.thingino.com dans Chrome ou Edge.",
+   "Cliquez sur Connect Device, et choisissez la caméra dans la liste. Le navigateur l’appelle Ingenic USB Boot Device. Le flasher détermine ensuite quelle puce a la caméra : ici, un T31X.",
+   "Cliquez sur Bootstrap. Cela charge U-Boot dans la mémoire de la caméra, et rien n’est encore écrit. La caméra se déconnecte ensuite, et revient comme un nouveau périphérique USB.",
+   "Cliquez donc sur Connect encore une fois, et choisissez USB download gadget. Vous ne le faites que la première fois : ensuite, le flasher le trouve tout seul.",
+   "Avant d’écrire quoi que ce soit, sauvegardez la flash de la caméra. Read Firmware enregistre toute la flash dans un fichier. Gardez-le précieusement : c’est votre chemin de retour vers le firmware d’origine.",
+   "Cliquez maintenant sur Write Firmware, et choisissez l’image thingino de votre caméra. Ne débranchez rien avant que le journal indique que c’est terminé.",
+   "Voilà. Débranchez la caméra et allumez-la, et elle démarre thingino. Dans Settings, le flasher peut aussi vérifier l’écriture, et redémarrer la caméra pour vous."
+  ]
+ },
+ "release": {
+  "captions": [
+   [
+    "Pas encore de fichier image ? Flashez une release.",
+    "Activez le sélecteur de releases dans Settings. Connectez ensuite la caméra comme d’habitude : le sélecteur utilise sa puce."
+   ],
+   [
+    "Ouvrez Flash a prebuilt thingino release.",
+    "Il liste les dernières releases de thingino."
+   ],
+   [
+    "Choisissez la release, puis votre caméra.",
+    "Seules les images de la puce détectée sont listées. Show all devices les liste toutes."
+   ],
+   [
+    "Flash.",
+    "Il télécharge l’image, la vérifie avec son checksum publié, fait le bootstrap de la caméra et l’écrit. Aucun fichier à gérer."
+   ],
+   [
+    "Vérifié, et redémarré.",
+    "Avec Verify et Reboot activés dans Settings, il relit la flash pour la comparer, puis redémarre la caméra sous thingino."
+   ]
+  ],
+  "lines": [
+   "Pas encore de fichier image ? Le flasher peut en récupérer un pour vous. Activez le sélecteur de releases dans Settings, puis connectez la caméra comme d’habitude : le sélecteur utilise la puce qu’il trouve.",
+   "Ouvrez Flash a prebuilt thingino release. Il liste les dernières releases de thingino.",
+   "Choisissez une release, puis votre caméra. Seules les images pour la puce de la caméra sont listées. Cochez Show all devices pour les voir toutes.",
+   "Cliquez sur Flash. Le flasher télécharge l’image, la vérifie avec son checksum publié, fait le bootstrap de la caméra et l’écrit, le tout d’un coup.",
+   "Avec Verify et Reboot activés dans Settings, il relit ensuite la flash pour la comparer, et redémarre la caméra sous thingino."
+  ]
+ },
+ "preconfigure": {
+  "captions": [
+   [
+    "Réglez le Wi-Fi et SSH avant de flasher.",
+    "Activez Pre-configure dans Settings. Ce que vous saisissez va dans l’image, dans votre navigateur : rien n’est envoyé."
+   ],
+   [
+    "Votre réseau Wi-Fi et son mot de passe.",
+    "La caméra le rejoint à son premier démarrage."
+   ],
+   [
+    "Votre clé SSH, pour vous connecter en root.",
+    "Collez votre clé publique. + Add a file met n’importe quel autre fichier dans l’image de la même façon."
+   ],
+   [
+    "Puis flashez comme d’habitude.",
+    "Ici depuis une release. Juste avant d’écrire, le flasher ajoute vos réglages à l’overlay de l’image."
+   ],
+   [
+    "Terminé.",
+    "Allumez la caméra : elle rejoint votre Wi-Fi, et votre clé vous laisse entrer."
+   ]
+  ],
+  "lines": [
+   "Vous pouvez régler le Wi-Fi et SSH de la caméra avant même de la flasher. Activez Pre-configure dans Settings. Tout ce que vous saisissez est écrit dans l’image directement dans votre navigateur : rien n’est envoyé.",
+   "Saisissez votre réseau Wi-Fi et son mot de passe. La caméra le rejoint la première fois qu’elle démarre.",
+   "Collez ensuite votre clé publique SSH, pour vous connecter en root. + Add a file met n’importe quel autre fichier dans l’image de la même façon.",
+   "Flashez maintenant comme d’habitude, ici depuis une release. Juste avant d’écrire, le flasher ajoute vos réglages à l’image.",
+   "Allumez la caméra, et elle rejoint votre Wi-Fi, prête pour que vous vous connectiez avec votre clé."
+  ]
+ },
+ "backpack": {
+  "captions": [
+   [
+    "Flashez à travers un backpack.",
+    "Le backpack gère l’USB et l’alimentation de la caméra, donc le flasher l’atteint par votre réseau. D’abord, sur la page du backpack, appuyez sur Enter bootrom."
+   ],
+   [
+    "Settings : Remote daemon, et l’adresse du backpack.",
+    "Son nom avec le port 5050. Chrome demande une fois d’autoriser l’accès au réseau local : autorisez-le."
+   ],
+   [
+    "Connect Daemon.",
+    "Le backpack signale la caméra sur son port USB : un T31X, en bootrom."
+   ],
+   [
+    "Bootstrap.",
+    "Le backpack s’en charge, et retrouve la caméra tout seul : rien à choisir."
+   ],
+   [
+    "Sauvegarde, puis écriture.",
+    "Les mêmes boutons qu’en USB. La sauvegarde est toujours téléchargée sur votre ordinateur."
+   ],
+   [
+    "Terminé.",
+    "Coupez puis rétablissez l’alimentation de la caméra depuis la page du backpack, et regardez thingino démarrer dans son Terminal."
+   ]
+  ],
+  "lines": [
+   "Avec un backpack, vous pouvez flasher une caméra par votre réseau, sans câble USB vers votre ordinateur. Le backpack gère l’USB et l’alimentation de la caméra. D’abord, sur la page du backpack, appuyez sur Enter bootrom.",
+   "Dans Settings du flasher, choisissez Remote daemon, et saisissez l’adresse du backpack, avec le port 5050. La première fois, Chrome demande d’autoriser l’accès à votre réseau local : autorisez-le.",
+   "Cliquez sur Connect Daemon. Le backpack signale la caméra sur son port USB : un T31X, en bootrom.",
+   "Cliquez sur Bootstrap. Le backpack fait le travail, et retrouve la caméra tout seul, donc il n’y a rien à choisir.",
+   "Faites ensuite la sauvegarde et l’écriture, avec les mêmes boutons qu’en USB. La sauvegarde est toujours téléchargée sur votre ordinateur.",
+   "Quand c’est fini, coupez puis rétablissez l’alimentation de la caméra depuis la page du backpack, et regardez thingino démarrer dans son Terminal."
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "Settings : la roue dentée en haut.",
+    "La langue, comment flasher, que faire après une écriture, et ce que montre la vue principale."
+   ],
+   [
+    "Langue.",
+    "La page démarre dans la langue de votre navigateur. Choisissez-en une autre, et elle change aussitôt."
+   ],
+   [
+    "Backend de flash.",
+    "DFU, par défaut, flashe une caméra branchée à cet ordinateur. Remote daemon flashe via un backpack, ou via dfu-remote sur une autre machine."
+   ],
+   [
+    "Options de flash.",
+    "Verify relit la flash après une écriture et la compare. Reboot redémarre la caméra sous thingino quand c’est fini."
+   ],
+   [
+    "Ce que montre la vue principale.",
+    "Le sélecteur de releases, Pre-configure et Advanced : vos propres SPL et U-Boot pour le bootstrap."
+   ],
+   [
+    "Bulles d’aide et journal de débogage.",
+    "Les bulles d’aide expliquent n’importe quel contrôle que vous pointez. Le journal de débogage ajoute au journal les détails du flasher, pour un rapport de bug."
+   ],
+   [
+    "Save.",
+    "Les panneaux que vous avez activés s’affichent, et avec les bulles d’aide activées, pointer un contrôle l’explique."
+   ]
+  ],
+  "lines": [
+   "Les réglages du flasher sont derrière la roue dentée en haut. Ils couvrent la langue, comment flasher, ce qui se passe après une écriture, et ce que montre la vue principale.",
+   "La page démarre dans la langue de votre navigateur. Choisissez-en une autre, et elle change tout de suite.",
+   "Ensuite, le backend de flash. DFU, par défaut, flashe une caméra branchée à cet ordinateur. Remote daemon flashe via un backpack, ou via dfu-remote sur une autre machine.",
+   "Puis les options de flash. Verify relit la flash après une écriture, et la compare. Reboot redémarre la caméra sous thingino quand c’est fini.",
+   "Ces interrupteurs choisissent ce que montre la vue principale : le sélecteur de releases, Pre-configure et Advanced, pour vos propres SPL et U-Boot.",
+   "Les bulles d’aide expliquent n’importe quel contrôle que vous pointez. Le journal de débogage ajoute les détails du flasher au journal, ce qui aide pour un rapport de bug.",
+   "Cliquez sur Save. Les panneaux que vous avez activés apparaissent, et avec les bulles d’aide activées, pointer un contrôle l’explique."
+  ]
+ },
+ "windows": {
+  "captions": [
+   [
+    "Sous Windows, d’abord un driver.",
+    "Windows n’a aucun driver que le navigateur puisse utiliser pour la caméra. Sous Windows, le flasher affiche un lien vers son aide."
+   ],
+   [
+    "Installez WinUSB avec Zadig.",
+    "Avec la caméra en bootrom, choisissez Ingenic USB Boot Device dans Zadig, et installez WinUSB."
+   ],
+   [
+    "Puis encore une fois, après le premier bootstrap.",
+    "La caméra revient comme un nouveau périphérique, USB download gadget. Relancez Zadig pour lui, et installez WinUSB. Les deux ne se font qu’une fois."
+   ],
+   [
+    "C’est tout.",
+    "À partir de là, Windows fonctionne comme n’importe quel autre système."
+   ]
+  ],
+  "lines": [
+   "Sous Windows, la caméra a d’abord besoin d’un driver, parce que Windows n’en a aucun que le navigateur puisse utiliser. Quand vous êtes sous Windows, le flasher affiche un lien vers son aide.",
+   "Avec la caméra en bootrom, lancez Zadig, choisissez Ingenic USB Boot Device, et installez WinUSB.",
+   "Ensuite, après votre premier bootstrap, la caméra revient comme un nouveau périphérique : USB download gadget. Relancez Zadig pour lui, et installez WinUSB une fois de plus. Les deux sont des étapes à faire une seule fois.",
+   "C’est tout. À partir de là, flasher sous Windows fonctionne comme partout ailleurs."
+  ]
+ }
+}

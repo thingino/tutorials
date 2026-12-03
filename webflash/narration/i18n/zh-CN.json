@@ -1,0 +1,208 @@
+{
+ "flash": {
+  "captions": [
+   [
+    "让摄像头进入 bootrom，然后插上电脑。",
+    "大多数摄像头在上电时把一个闪存引脚短接就能进入：见 backpack 的接线教程。然后在 Chrome 或 Edge 中打开 webflash.thingino.com。"
+   ],
+   [
+    "点 “Connect Device”，选择摄像头。",
+    "浏览器会把它列为 Ingenic USB Boot Device。接着刷机工具会识别出它用的是哪种芯片。"
+   ],
+   [
+    "“Bootstrap”。",
+    "它会把 U-Boot 加载到摄像头的内存中，目前还没有写入任何东西。随后摄像头会作为一个新的 USB 设备重新出现。"
+   ],
+   [
+    "再连接一次，选择 USB download gadget。",
+    "只有第一次需要。之后刷机工具会自己找到它。"
+   ],
+   [
+    "先备份摄像头的闪存。",
+    "“Read Firmware” 会把整块闪存保存为一个文件。请留好：它是回到原版 firmware 的退路。"
+   ],
+   [
+    "写入 thingino。",
+    "点 “Write Firmware”，然后选择适合你摄像头的 image。写完之前不要拔掉任何东西。"
+   ],
+   [
+    "完成。拔下摄像头并重新上电。",
+    "它会启动 thingino。在 “Settings” 中，刷机工具还可以帮你校验写入，并重启摄像头。"
+   ]
+  ],
+  "lines": [
+   "想在浏览器里给摄像头刷机，先让它进入 bootrom，再插到电脑上。大多数摄像头在上电时把闪存芯片的一个引脚短接就能进入：backpack 的接线教程里有演示。然后在 Chrome 或 Edge 中打开 webflash.thingino.com。",
+   "点 “Connect Device”，从列表中选择摄像头。浏览器把它叫做 Ingenic USB Boot Device。接着刷机工具会识别出摄像头用的是哪种芯片：这里是 T31X。",
+   "点 “Bootstrap”。这会把 U-Boot 加载到摄像头的内存中，目前还没有写入任何东西。随后摄像头会断开，并作为一个新的 USB 设备重新出现。",
+   "所以再点一次 Connect，选择 USB download gadget。只有第一次需要这样做：之后刷机工具会自己找到它。",
+   "在写入任何东西之前，先备份摄像头的闪存。“Read Firmware” 会把整块闪存保存为一个文件。请妥善保存：它是回到原版 firmware 的退路。",
+   "现在点 “Write Firmware”，选择适合你摄像头的 thingino image。在日志显示完成之前，不要拔掉任何东西。",
+   "好了。拔下摄像头并重新上电，它就会启动 thingino。在 “Settings” 中，刷机工具还可以帮你校验写入，并重启摄像头。"
+  ]
+ },
+ "release": {
+  "captions": [
+   [
+    "还没有 image 文件？直接刷一个发行版。",
+    "在 “Settings” 中打开发行版选择器。然后照常连接摄像头：选择器会按它的芯片来列出。"
+   ],
+   [
+    "打开 “Flash a prebuilt thingino release”。",
+    "它会列出 thingino 最新的发行版。"
+   ],
+   [
+    "选择发行版，再选择你的摄像头。",
+    "只会列出适用于该芯片的 image。“Show all devices” 会列出全部。"
+   ],
+   [
+    "“Flash”。",
+    "它会下载 image，对照发布的校验和检查，对摄像头执行 bootstrap，然后写入。不用自己管理文件。"
+   ],
+   [
+    "已校验，已重启。",
+    "在 “Settings” 中打开 “Verify” 和 “Reboot” 后，它会读回闪存进行比对，然后重启摄像头进入 thingino。"
+   ]
+  ],
+  "lines": [
+   "还没有 image 文件？刷机工具可以帮你取一个。在 “Settings” 中打开发行版选择器，然后照常连接摄像头：选择器会按它识别到的芯片来列出。",
+   "打开 “Flash a prebuilt thingino release”。它会列出 thingino 最新的发行版。",
+   "选择一个发行版，再选择你的摄像头。只会列出适用于该摄像头芯片的 image。勾选 “Show all devices” 可以看到全部。",
+   "点 “Flash”。刷机工具会下载 image，对照发布的校验和检查，对摄像头执行 bootstrap，然后写入，一气呵成。",
+   "在 “Settings” 中打开 “Verify” 和 “Reboot” 后，它接着会读回闪存进行比对，然后重启摄像头进入 thingino。"
+  ]
+ },
+ "preconfigure": {
+  "captions": [
+   [
+    "刷机前先配好 Wi-Fi 和 SSH。",
+    "在 “Settings” 中打开 “Pre-configure”。你输入的内容会在浏览器里写进 image：不会上传任何东西。"
+   ],
+   [
+    "你的 Wi-Fi 网络和密码。",
+    "摄像头第一次启动时就会加入这个网络。"
+   ],
+   [
+    "你的 SSH 密钥，用来以 root 登录。",
+    "粘贴你的公钥。“+ Add a file” 可以用同样的方式把其他文件放进 image。"
+   ],
+   [
+    "然后照常刷机。",
+    "这里是从发行版刷。写入之前，刷机工具会把你的设置加入 image 的 overlay。"
+   ],
+   [
+    "完成。",
+    "给摄像头上电：它会加入你的 Wi-Fi，你的密钥可以直接登录。"
+   ]
+  ],
+  "lines": [
+   "你甚至可以在刷机之前就配好摄像头的 Wi-Fi 和 SSH。在 “Settings” 中打开 “Pre-configure”。你输入的所有内容都会直接在浏览器里写进 image：不会上传任何东西。",
+   "输入你的 Wi-Fi 网络和密码。摄像头第一次启动时就会加入这个网络。",
+   "然后粘贴你的 SSH 公钥，用来以 root 登录。“+ Add a file” 可以用同样的方式把其他文件放进 image。",
+   "现在照常刷机，这里是从发行版刷。写入之前，刷机工具会把你的设置加入 image。",
+   "给摄像头上电，它就会加入你的 Wi-Fi，随时可以用你的密钥登录。"
+  ]
+ },
+ "backpack": {
+  "captions": [
+   [
+    "通过 backpack 刷机。",
+    "backpack 掌管摄像头的 USB 和电源，所以刷机工具通过你的网络连接它。首先，在 backpack 的页面上点 “Enter bootrom”。"
+   ],
+   [
+    "“Settings”：“Remote daemon”，以及 backpack 的地址。",
+    "它的名称加上端口 5050。Chrome 会询问一次是否允许访问本地网络：请允许。"
+   ],
+   [
+    "“Connect Daemon”。",
+    "backpack 会报告它的 USB 口上有一台摄像头：T31X，处于 bootrom 中。"
+   ],
+   [
+    "“Bootstrap”。",
+    "由 backpack 来完成，并自己重新找到摄像头：没有什么需要选的。"
+   ],
+   [
+    "先备份，再写入。",
+    "按钮和通过 USB 时一样。备份仍然会下载到你的电脑上。"
+   ],
+   [
+    "完成。",
+    "在 backpack 的页面上给摄像头重新上电，然后在它的 “Terminal” 里看它启动 thingino。"
+   ]
+  ],
+  "lines": [
+   "有了 backpack，你可以通过网络给摄像头刷机，不需要用 USB 线连到电脑。backpack 掌管摄像头的 USB 和电源。首先，在 backpack 的页面上点 “Enter bootrom”。",
+   "在刷机工具的 “Settings” 中，选择 “Remote daemon”，然后输入 backpack 的地址，加上端口 5050。第一次使用时，Chrome 会询问是否允许访问你的本地网络：请允许。",
+   "点 “Connect Daemon”。backpack 会报告它的 USB 口上有一台摄像头：T31X，处于 bootrom 中。",
+   "点 “Bootstrap”。由 backpack 来完成这项工作，并自己重新找到摄像头，所以没有什么需要选的。",
+   "然后备份并写入，按钮和通过 USB 时一样。备份仍然会下载到你的电脑上。",
+   "完成后，在 backpack 的页面上给摄像头重新上电，然后在它的 “Terminal” 里看 thingino 启动。"
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "“Settings”：顶部的齿轮。",
+    "语言、刷机方式、写入之后做什么，以及主界面显示什么。"
+   ],
+   [
+    "语言。",
+    "页面会采用你浏览器的语言。选择另一种，会立刻切换。"
+   ],
+   [
+    "刷机后端。",
+    "默认的 “DFU” 用来刷插在这台电脑上的摄像头。“Remote daemon” 通过 backpack，或另一台机器上的 dfu-remote 来刷机。"
+   ],
+   [
+    "刷机选项。",
+    "“Verify” 会在写入后读回闪存并比对。“Reboot” 会在完成后重启摄像头进入 thingino。"
+   ],
+   [
+    "主界面显示什么。",
+    "发行版选择器、“Pre-configure”，以及 “Advanced”：在 bootstrap 时使用你自己的 SPL 和 U-Boot。"
+   ],
+   [
+    "帮助提示，以及调试日志。",
+    "提示会解释你指向的任何控件。调试日志会把刷机工具的详细信息加入日志，方便提交 bug 报告。"
+   ],
+   [
+    "“Save”。",
+    "你打开的面板现在会显示出来；开启提示后，指向某个控件就会有解释。"
+   ]
+  ],
+  "lines": [
+   "刷机工具的设置在顶部的齿轮后面。它们包括语言、刷机方式、写入之后做什么，以及主界面显示什么。",
+   "页面一开始会使用你浏览器的语言。选择另一种，会立刻切换。",
+   "接下来是刷机后端。默认的 “DFU” 用来刷插在这台电脑上的摄像头。“Remote daemon” 通过 backpack，或另一台机器上的 dfu-remote 来刷机。",
+   "然后是刷机选项。“Verify” 会在写入后读回闪存并比对。“Reboot” 会在完成后重启摄像头进入 thingino。",
+   "这些开关决定主界面显示什么：发行版选择器、“Pre-configure”，以及 “Advanced”，用于使用你自己的 SPL 和 U-Boot。",
+   "帮助提示会解释你指向的任何控件。调试日志会把刷机工具的详细信息加入日志，提交 bug 报告时很有用。",
+   "点 “Save”。你打开的面板现在会显示出来；开启提示后，指向某个控件就会有解释。"
+  ]
+ },
+ "windows": {
+  "captions": [
+   [
+    "在 Windows 上，先要装驱动。",
+    "Windows 没有浏览器能用来访问这台摄像头的驱动。在 Windows 上，刷机工具会显示一个帮助链接。"
+   ],
+   [
+    "用 Zadig 安装 WinUSB。",
+    "让摄像头处于 bootrom 中，在 Zadig 里选择 Ingenic USB Boot Device，然后安装 WinUSB。"
+   ],
+   [
+    "第一次 bootstrap 之后，再来一次。",
+    "摄像头会作为新设备 USB download gadget 重新出现。再为它运行一次 Zadig，安装 WinUSB。两次都只需做一次。"
+   ],
+   [
+    "就这些。",
+    "从此以后，Windows 上用起来和其他系统一样。"
+   ]
+  ],
+  "lines": [
+   "在 Windows 上，摄像头需要先装驱动，因为 Windows 没有浏览器能用的驱动。在 Windows 上时，刷机工具会显示一个帮助链接。",
+   "让摄像头处于 bootrom 中，运行 Zadig，选择 Ingenic USB Boot Device，然后安装 WinUSB。",
+   "然后，在第一次 bootstrap 之后，摄像头会作为一个新设备重新出现：USB download gadget。再为它运行一次 Zadig，再安装一次 WinUSB。两次都只需做一次。",
+   "就这些。从此以后，在 Windows 上刷机和其他系统上一样。"
+  ]
+ }
+}

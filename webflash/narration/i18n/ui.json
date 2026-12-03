@@ -1,0 +1,557 @@
+{
+ "en": {
+  "play": "Play",
+  "pause": "Pause",
+  "replay": "Replay",
+  "mute": "Mute",
+  "unmute": "Unmute",
+  "subtitles": "Subtitles",
+  "off": "Off",
+  "hint": "Paused: the page in the frame is live. Try it yourself.",
+  "back": "web flasher tutorials",
+  "titles": {
+   "flash": [
+    "Flash a camera",
+    "over USB, from the browser"
+   ],
+   "release": [
+    "Flash a prebuilt release",
+    "straight from thingino's releases"
+   ],
+   "preconfigure": [
+    "Pre-configure",
+    "Wi-Fi and SSH, written into the image before flashing"
+   ],
+   "backpack": [
+    "Flash through a backpack",
+    "over the network, with no USB cable to your computer"
+   ],
+   "settings": [
+    "The settings",
+    "every option, and what it changes"
+   ],
+   "windows": [
+    "On Windows",
+    "the driver, installed once"
+   ]
+  }
+ },
+ "es": {
+  "play": "Reproducir",
+  "pause": "Pausa",
+  "replay": "Repetir",
+  "mute": "Silenciar",
+  "unmute": "Activar sonido",
+  "subtitles": "Subtítulos",
+  "off": "No",
+  "hint": "En pausa: la página del marco es real. Pruébala tú mismo.",
+  "back": "tutoriales del web flasher",
+  "titles": {
+   "flash": [
+    "Flashea una cámara",
+    "por USB, desde el navegador"
+   ],
+   "release": [
+    "Flashea un release ya compilado",
+    "directo desde los releases de thingino"
+   ],
+   "preconfigure": [
+    "Pre-configure",
+    "Wi-Fi y SSH, grabados en la imagen antes de flashear"
+   ],
+   "backpack": [
+    "Flashea a través de un backpack",
+    "por la red, sin cable USB a tu computador"
+   ],
+   "settings": [
+    "Los ajustes",
+    "cada opción y lo que cambia"
+   ],
+   "windows": [
+    "En Windows",
+    "el driver, instalado una sola vez"
+   ]
+  }
+ },
+ "pt": {
+  "play": "Reproduzir",
+  "pause": "Pausar",
+  "replay": "Repetir",
+  "mute": "Silenciar",
+  "unmute": "Ativar som",
+  "subtitles": "Legendas",
+  "off": "Desligado",
+  "hint": "Em pausa: a página no quadro está funcionando. Experimente você mesmo.",
+  "back": "tutoriais do web flasher",
+  "titles": {
+   "flash": [
+    "Gravar uma câmera",
+    "por USB, pelo navegador"
+   ],
+   "release": [
+    "Gravar um release pronto",
+    "direto dos releases do thingino"
+   ],
+   "preconfigure": [
+    "Pre-configure",
+    "Wi-Fi e SSH, escritos na imagem antes de gravar"
+   ],
+   "backpack": [
+    "Gravar por um backpack",
+    "pela rede, sem cabo USB até o seu computador"
+   ],
+   "settings": [
+    "As configurações",
+    "cada opção e o que ela muda"
+   ],
+   "windows": [
+    "No Windows",
+    "o driver, instalado uma vez"
+   ]
+  }
+ },
+ "it": {
+  "play": "Riproduci",
+  "pause": "Pausa",
+  "replay": "Rivedi",
+  "mute": "Muto",
+  "unmute": "Audio",
+  "subtitles": "Sottotitoli",
+  "off": "No",
+  "hint": "In pausa: la pagina nel riquadro è attiva. Provala tu stesso.",
+  "back": "tutorial del web flasher",
+  "titles": {
+   "flash": [
+    "Flash di una telecamera",
+    "via USB, dal browser"
+   ],
+   "release": [
+    "Flash di una release precompilata",
+    "direttamente dalle release di thingino"
+   ],
+   "preconfigure": [
+    "Pre-configure",
+    "Wi-Fi e SSH, scritti nell'immagine prima del flash"
+   ],
+   "backpack": [
+    "Flash tramite un backpack",
+    "sulla rete, senza cavo USB verso il computer"
+   ],
+   "settings": [
+    "Le impostazioni",
+    "ogni opzione e cosa cambia"
+   ],
+   "windows": [
+    "Su Windows",
+    "il driver, installato una volta"
+   ]
+  }
+ },
+ "fr": {
+  "play": "Lecture",
+  "pause": "Pause",
+  "replay": "Rejouer",
+  "mute": "Muet",
+  "unmute": "Son",
+  "subtitles": "Sous-titres",
+  "off": "Aucun",
+  "hint": "En pause : la page dans le cadre est bien réelle. Essayez-la vous-même.",
+  "back": "tutoriels du web flasher",
+  "titles": {
+   "flash": [
+    "Flasher une caméra",
+    "par USB, depuis le navigateur"
+   ],
+   "release": [
+    "Flasher une release précompilée",
+    "directement depuis les releases de thingino"
+   ],
+   "preconfigure": [
+    "Pre-configure",
+    "Wi-Fi et SSH, écrits dans l’image avant le flash"
+   ],
+   "backpack": [
+    "Flasher via un backpack",
+    "par le réseau, sans câble USB vers votre ordinateur"
+   ],
+   "settings": [
+    "Les réglages",
+    "chaque option, et ce qu’elle change"
+   ],
+   "windows": [
+    "Sous Windows",
+    "le driver, installé une seule fois"
+   ]
+  }
+ },
+ "de": {
+  "play": "Abspielen",
+  "pause": "Pause",
+  "replay": "Neustart",
+  "mute": "Stumm",
+  "unmute": "Ton an",
+  "subtitles": "Untertitel",
+  "off": "Aus",
+  "hint": "Pausiert: Die Seite im Rahmen ist live. Probier sie einfach aus.",
+  "back": "Web-Flasher-Tutorials",
+  "titles": {
+   "flash": [
+    "Eine Kamera flashen",
+    "über USB, aus dem Browser"
+   ],
+   "release": [
+    "Ein fertiges Release flashen",
+    "direkt aus den Releases von thingino"
+   ],
+   "preconfigure": [
+    "Pre-configure",
+    "Wi-Fi und SSH, vor dem Flashen ins Image geschrieben"
+   ],
+   "backpack": [
+    "Flashen über einen Backpack",
+    "übers Netzwerk, ohne USB-Kabel zu deinem Computer"
+   ],
+   "settings": [
+    "Die Einstellungen",
+    "jede Option und was sie ändert"
+   ],
+   "windows": [
+    "Unter Windows",
+    "der Treiber, einmal installiert"
+   ]
+  }
+ },
+ "nl": {
+  "play": "Afspelen",
+  "pause": "Pauze",
+  "replay": "Opnieuw",
+  "mute": "Dempen",
+  "unmute": "Geluid aan",
+  "subtitles": "Ondertitels",
+  "off": "Uit",
+  "hint": "Gepauzeerd: de pagina in het kader is live. Probeer het zelf.",
+  "back": "webflasher-tutorials",
+  "titles": {
+   "flash": [
+    "Een camera flashen",
+    "via USB, vanuit de browser"
+   ],
+   "release": [
+    "Een kant-en-klare release flashen",
+    "rechtstreeks uit de releases van thingino"
+   ],
+   "preconfigure": [
+    "Pre-configure",
+    "Wi-Fi en SSH, voor het flashen in de image geschreven"
+   ],
+   "backpack": [
+    "Flashen via een backpack",
+    "over het netwerk, zonder USB-kabel naar je computer"
+   ],
+   "settings": [
+    "De instellingen",
+    "elke optie, en wat die verandert"
+   ],
+   "windows": [
+    "Op Windows",
+    "de driver, één keer geïnstalleerd"
+   ]
+  }
+ },
+ "pl": {
+  "play": "Odtwórz",
+  "pause": "Pauza",
+  "replay": "Od nowa",
+  "mute": "Wycisz",
+  "unmute": "Włącz dźwięk",
+  "subtitles": "Napisy",
+  "off": "Wył.",
+  "hint": "Pauza: strona w ramce działa naprawdę. Śmiało, kliknij.",
+  "back": "samouczki flashera webowego",
+  "titles": {
+   "flash": [
+    "Wgrywanie do kamery",
+    "przez USB, z przeglądarki"
+   ],
+   "release": [
+    "Wgrywanie gotowego release'a",
+    "prosto z release'ów thingino"
+   ],
+   "preconfigure": [
+    "Pre-configure",
+    "Wi-Fi i SSH, zapisane do obrazu przed wgraniem"
+   ],
+   "backpack": [
+    "Wgrywanie przez backpacka",
+    "przez sieć, bez kabla USB do komputera"
+   ],
+   "settings": [
+    "Ustawienia",
+    "każda opcja i co zmienia"
+   ],
+   "windows": [
+    "W Windows",
+    "sterownik, instalowany raz"
+   ]
+  }
+ },
+ "ru": {
+  "play": "Пуск",
+  "pause": "Пауза",
+  "replay": "Заново",
+  "mute": "Выкл. звук",
+  "unmute": "Звук",
+  "subtitles": "Субтитры",
+  "off": "Выкл.",
+  "hint": "Пауза: страница в рамке работает по-настоящему. Попробуйте сами.",
+  "back": "уроки по веб-прошивальщику",
+  "titles": {
+   "flash": [
+    "Прошивка камеры",
+    "по USB, из браузера"
+   ],
+   "release": [
+    "Прошивка готового релиза",
+    "прямо из релизов thingino"
+   ],
+   "preconfigure": [
+    "Pre-configure",
+    "Wi-Fi и SSH, записанные в образ до прошивки"
+   ],
+   "backpack": [
+    "Прошивка через backpack",
+    "по сети, без кабеля USB к компьютеру"
+   ],
+   "settings": [
+    "Настройки",
+    "каждый параметр и что он меняет"
+   ],
+   "windows": [
+    "В Windows",
+    "драйвер, устанавливаемый один раз"
+   ]
+  }
+ },
+ "uk": {
+  "play": "Грати",
+  "pause": "Пауза",
+  "replay": "Знову",
+  "mute": "Вимк. звук",
+  "unmute": "Звук",
+  "subtitles": "Субтитри",
+  "off": "Вимк.",
+  "hint": "Пауза: сторінка в рамці справжня. Спробуйте самі.",
+  "back": "уроки з вебпрошивальника",
+  "titles": {
+   "flash": [
+    "Прошивання камери",
+    "через USB, з браузера"
+   ],
+   "release": [
+    "Прошивання готового релізу",
+    "просто з релізів thingino"
+   ],
+   "preconfigure": [
+    "Pre-configure",
+    "Wi-Fi і SSH, записані в образ до прошивання"
+   ],
+   "backpack": [
+    "Прошивання через backpack",
+    "через мережу, без кабелю USB до комп’ютера"
+   ],
+   "settings": [
+    "Налаштування",
+    "кожен параметр і що він змінює"
+   ],
+   "windows": [
+    "У Windows",
+    "драйвер, який встановлюється один раз"
+   ]
+  }
+ },
+ "tr": {
+  "play": "Oynat",
+  "pause": "Duraklat",
+  "replay": "Tekrar",
+  "mute": "Sessiz",
+  "unmute": "Sesli",
+  "subtitles": "Altyazı",
+  "off": "Kapalı",
+  "hint": "Duraklatıldı: çerçevedeki sayfa canlı. Kendin dene.",
+  "back": "web flasher eğitimleri",
+  "titles": {
+   "flash": [
+    "Bir kamerayı flaşla",
+    "USB üzerinden, tarayıcıdan"
+   ],
+   "release": [
+    "Hazır bir release’i flaşla",
+    "doğrudan thingino’nun release’lerinden"
+   ],
+   "preconfigure": [
+    "Pre-configure",
+    "Wi-Fi ve SSH, flaşlamadan önce imaja yazılır"
+   ],
+   "backpack": [
+    "Bir backpack üzerinden flaşla",
+    "ağ üzerinden, bilgisayarına USB kablosu olmadan"
+   ],
+   "settings": [
+    "Ayarlar",
+    "her seçenek ve neyi değiştirdiği"
+   ],
+   "windows": [
+    "Windows’ta",
+    "sürücü, bir kez kurulur"
+   ]
+  }
+ },
+ "ar": {
+  "play": "تشغيل",
+  "pause": "إيقاف مؤقت",
+  "replay": "إعادة",
+  "mute": "كتم",
+  "unmute": "إلغاء الكتم",
+  "subtitles": "الترجمة",
+  "off": "إيقاف",
+  "hint": "متوقف مؤقتًا: الصفحة داخل الإطار تعمل فعليًا. جرّبها بنفسك.",
+  "back": "دروس المحمّل webflash",
+  "titles": {
+   "flash": [
+    "اكتب على كاميرا",
+    "عبر USB، من المتصفح"
+   ],
+   "release": [
+    "اكتب إصدارًا جاهزًا",
+    "مباشرة من إصدارات thingino"
+   ],
+   "preconfigure": [
+    "Pre-configure",
+    "Wi-Fi وSSH، يُدمجان في الـ image قبل الكتابة"
+   ],
+   "backpack": [
+    "الفلاش عبر backpack",
+    "عبر الشبكة، دون كابل USB إلى حاسوبك"
+   ],
+   "settings": [
+    "الإعدادات",
+    "كل خيار، وما الذي يغيّره"
+   ],
+   "windows": [
+    "على Windows",
+    "برنامج التشغيل، يُثبَّت مرة واحدة"
+   ]
+  }
+ },
+ "zh-CN": {
+  "play": "播放",
+  "pause": "暂停",
+  "replay": "重播",
+  "mute": "静音",
+  "unmute": "取消静音",
+  "subtitles": "字幕",
+  "off": "关闭",
+  "hint": "已暂停：框内的页面是真实可用的，快自己点点看。",
+  "back": "web flasher 教程",
+  "titles": {
+   "flash": [
+    "给摄像头刷机",
+    "通过 USB，在浏览器中完成"
+   ],
+   "release": [
+    "刷入预编译的发行版",
+    "直接取自 thingino 的发行版"
+   ],
+   "preconfigure": [
+    "Pre-configure",
+    "Wi-Fi 和 SSH，刷机前就写进 image"
+   ],
+   "backpack": [
+    "通过 backpack 刷机",
+    "通过网络，不需要用 USB 线连到电脑"
+   ],
+   "settings": [
+    "设置",
+    "每个选项，以及它改变什么"
+   ],
+   "windows": [
+    "在 Windows 上",
+    "驱动，只需安装一次"
+   ]
+  }
+ },
+ "ja": {
+  "play": "再生",
+  "pause": "一時停止",
+  "replay": "もう一度",
+  "mute": "ミュート",
+  "unmute": "ミュート解除",
+  "subtitles": "字幕",
+  "off": "オフ",
+  "hint": "一時停止中：フレーム内のページは実際に動きます。自由に操作してみてください。",
+  "back": "web flasher チュートリアル",
+  "titles": {
+   "flash": [
+    "カメラに書き込む",
+    "USB 経由で、ブラウザから"
+   ],
+   "release": [
+    "ビルド済みリリースを書き込む",
+    "thingino のリリースから直接"
+   ],
+   "preconfigure": [
+    "Pre-configure",
+    "Wi-Fi と SSH を、書き込む前に image へ"
+   ],
+   "backpack": [
+    "backpack 経由で書き込む",
+    "ネットワーク越しに、パソコンへの USB ケーブルなしで"
+   ],
+   "settings": [
+    "設定",
+    "すべてのオプションと、その働き"
+   ],
+   "windows": [
+    "Windows の場合",
+    "ドライバーは一度だけインストール"
+   ]
+  }
+ },
+ "ko": {
+  "play": "재생",
+  "pause": "일시정지",
+  "replay": "다시",
+  "mute": "음소거",
+  "unmute": "소리 켜기",
+  "subtitles": "자막",
+  "off": "끄기",
+  "hint": "일시정지: 프레임 안의 페이지는 실제로 작동해요. 직접 눌러 보세요.",
+  "back": "web flasher 튜토리얼",
+  "titles": {
+   "flash": [
+    "카메라에 쓰기",
+    "USB로, 브라우저에서"
+   ],
+   "release": [
+    "빌드된 릴리스 쓰기",
+    "thingino의 릴리스에서 바로"
+   ],
+   "preconfigure": [
+    "Pre-configure",
+    "Wi-Fi와 SSH를 쓰기 전에 image에 넣기"
+   ],
+   "backpack": [
+    "backpack으로 쓰기",
+    "네트워크로, 컴퓨터에 USB 케이블 없이"
+   ],
+   "settings": [
+    "설정",
+    "모든 옵션과 그 역할"
+   ],
+   "windows": [
+    "Windows에서",
+    "드라이버는 한 번만 설치"
+   ]
+  }
+ }
+}

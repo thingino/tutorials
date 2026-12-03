@@ -1,0 +1,208 @@
+{
+ "flash": {
+  "captions": [
+   [
+    "Wprowadź kamerę w bootrom i podłącz ją.",
+    "Większość kamer wchodzi tam po zwarciu pinu flasha przy włączaniu zasilania: zobacz podłączenie backpacka. Potem otwórz webflash.thingino.com w Chrome lub Edge."
+   ],
+   [
+    "„Connect Device” i wybierz kamerę.",
+    "Przeglądarka pokazuje ją jako „Ingenic USB Boot Device”. Flasher sprawdza wtedy, jaki ma układ."
+   ],
+   [
+    "„Bootstrap”.",
+    "Wczytuje U-Boot do pamięci kamery; nic jeszcze nie jest zapisywane. Kamera wraca potem jako nowe urządzenie USB."
+   ],
+   [
+    "Połącz jeszcze raz i wybierz „USB download gadget”.",
+    "Tylko za pierwszym razem. Potem flasher znajdzie ją sam."
+   ],
+   [
+    "Najpierw zrób kopię flasha kamery.",
+    "„Read Firmware” zapisuje cały flash do pliku. Zachowaj go: to twoja droga powrotna do oryginalnego firmware."
+   ],
+   [
+    "Wgraj thingino.",
+    "„Write Firmware”, a potem wybierz obraz (image) dla swojej kamery. Niczego nie odłączaj, dopóki nie skończy."
+   ],
+   [
+    "Gotowe. Odłącz kamerę i włącz jej zasilanie.",
+    "Uruchomi thingino. W „Settings” flasher może też sprawdzić zapis i zrestartować kamerę za ciebie."
+   ]
+  ],
+  "lines": [
+   "Żeby wgrać firmware do kamery z przeglądarki, najpierw wprowadź ją w bootrom i podłącz do komputera. Większość kamer wchodzi tam po zwarciu jednego pinu układu flash przy włączaniu zasilania: pokazuje to samouczek o podłączeniu backpacka. Potem otwórz webflash.thingino.com w Chrome lub Edge.",
+   "Kliknij „Connect Device” i wybierz kamerę z listy. Przeglądarka nazywa ją „Ingenic USB Boot Device”. Flasher sprawdza wtedy, jaki układ ma kamera: tutaj T31X.",
+   "Kliknij „Bootstrap”. To wczytuje U-Boot do pamięci kamery, a nic jeszcze nie jest zapisywane. Kamera się rozłącza i wraca jako nowe urządzenie USB.",
+   "Kliknij więc jeszcze raz „Connect” i wybierz „USB download gadget”. Robisz to tylko za pierwszym razem: potem flasher znajdzie ją sam.",
+   "Zanim cokolwiek zapiszesz, zrób kopię flasha kamery. „Read Firmware” zapisuje cały flash do pliku. Zachowaj go: to twoja droga powrotna do oryginalnego firmware.",
+   "Teraz kliknij „Write Firmware” i wybierz obraz (image) thingino dla swojej kamery. Niczego nie odłączaj, dopóki log nie powie, że skończone.",
+   "To wszystko. Odłącz kamerę i włącz jej zasilanie, a uruchomi thingino. W „Settings” flasher może też sprawdzić zapis i zrestartować kamerę za ciebie."
+  ]
+ },
+ "release": {
+  "captions": [
+   [
+    "Nie masz jeszcze pliku obrazu? Wgraj release.",
+    "Włącz wybór release'ów w „Settings”. Potem połącz kamerę jak zwykle: wybór korzysta z jej układu."
+   ],
+   [
+    "Otwórz „Flash a prebuilt thingino release”.",
+    "Pokazuje najnowsze release'y thingino."
+   ],
+   [
+    "Wybierz release, potem swoją kamerę.",
+    "Na liście są tylko obrazy dla wykrytego układu. „Show all devices” pokazuje wszystkie."
+   ],
+   [
+    "„Flash”.",
+    "Pobiera obraz, sprawdza go z opublikowaną sumą kontrolną, robi bootstrap kamery i go zapisuje. Żadnego pliku do pilnowania."
+   ],
+   [
+    "Sprawdzone i zrestartowane.",
+    "Gdy w „Settings” włączone są „Verify” i „Reboot”, odczytuje flash i porównuje, a potem restartuje kamerę z thingino."
+   ]
+  ],
+  "lines": [
+   "Nie masz jeszcze pliku obrazu? Flasher może go dla ciebie pobrać. Włącz wybór release'ów w „Settings”, potem połącz kamerę jak zwykle: wybór korzysta z wykrytego układu.",
+   "Otwórz „Flash a prebuilt thingino release”. Pokazuje najnowsze release'y thingino.",
+   "Wybierz release, potem swoją kamerę. Na liście są tylko obrazy dla układu kamery. Zaznacz „Show all devices”, żeby zobaczyć wszystkie.",
+   "Kliknij „Flash”. Flasher pobiera obraz, sprawdza go z opublikowaną sumą kontrolną, robi bootstrap kamery i go zapisuje, wszystko za jednym razem.",
+   "Gdy w „Settings” włączone są „Verify” i „Reboot”, odczytuje potem flash, żeby porównać, i restartuje kamerę z thingino."
+  ]
+ },
+ "preconfigure": {
+  "captions": [
+   [
+    "Ustaw Wi-Fi i SSH przed wgrywaniem.",
+    "Włącz „Pre-configure” w „Settings”. To, co wpiszesz, trafia do obrazu w twojej przeglądarce: nic nie jest wysyłane."
+   ],
+   [
+    "Twoja sieć Wi-Fi i hasło.",
+    "Kamera połączy się z nią przy pierwszym uruchomieniu."
+   ],
+   [
+    "Twój klucz SSH, żeby logować się jako root.",
+    "Wklej klucz publiczny. „+ Add a file” w ten sam sposób wkłada do obrazu dowolny inny plik."
+   ],
+   [
+    "Potem wgraj jak zwykle.",
+    "Tu z release'a. Tuż przed zapisem flasher dodaje twoje ustawienia do overlaya obrazu."
+   ],
+   [
+    "Gotowe.",
+    "Włącz kamerę: połączy się z twoim Wi-Fi, a klucz wpuści cię do środka."
+   ]
+  ],
+  "lines": [
+   "Wi-Fi i SSH kamery możesz ustawić jeszcze przed wgraniem firmware. Włącz „Pre-configure” w „Settings”. Wszystko, co wpiszesz, jest zapisywane do obrazu w twojej przeglądarce: nic nie jest wysyłane.",
+   "Wpisz swoją sieć Wi-Fi i hasło. Kamera połączy się z nią przy pierwszym uruchomieniu.",
+   "Potem wklej swój publiczny klucz SSH, żeby logować się jako root. „+ Add a file” w ten sam sposób wkłada do obrazu dowolny inny plik.",
+   "Teraz wgraj jak zwykle, tu z release'a. Tuż przed zapisem flasher dodaje twoje ustawienia do obrazu.",
+   "Włącz kamerę, a połączy się z twoim Wi-Fi i będzie gotowa, żebyś zalogował się kluczem."
+  ]
+ },
+ "backpack": {
+  "captions": [
+   [
+    "Wgrywanie przez backpacka.",
+    "Backpack trzyma USB i zasilanie kamery, więc flasher łączy się z nim przez twoją sieć. Najpierw na stronie backpacka naciśnij „Enter bootrom”."
+   ],
+   [
+    "„Settings”: „Remote daemon” i adres backpacka.",
+    "Jego nazwa z portem 5050. Chrome raz zapyta o dostęp do sieci lokalnej: zezwól."
+   ],
+   [
+    "„Connect Daemon”.",
+    "Backpack zgłasza kamerę na swoim porcie USB: T31X w bootromie."
+   ],
+   [
+    "„Bootstrap”.",
+    "Robi to backpack i sam ponownie znajduje kamerę: nie ma nic do wyboru."
+   ],
+   [
+    "Kopia, potem zapis.",
+    "Te same przyciski co przez USB. Kopia nadal pobiera się na twój komputer."
+   ],
+   [
+    "Gotowe.",
+    "Wyłącz i włącz zasilanie kamery ze strony backpacka i patrz, jak thingino startuje w jego „Terminal”."
+   ]
+  ],
+  "lines": [
+   "Z backpackiem możesz wgrać firmware do kamery przez sieć, bez kabla USB do komputera. Backpack trzyma USB i zasilanie kamery. Najpierw na stronie backpacka naciśnij „Enter bootrom”.",
+   "W „Settings” flashera wybierz „Remote daemon” i wpisz adres backpacka z portem 5050. Za pierwszym razem Chrome zapyta o dostęp do sieci lokalnej: zezwól.",
+   "Kliknij „Connect Daemon”. Backpack zgłasza kamerę na swoim porcie USB: T31X w bootromie.",
+   "Kliknij „Bootstrap”. Pracę wykonuje backpack i sam ponownie znajduje kamerę, więc nie ma nic do wyboru.",
+   "Potem zrób kopię i zapisz, tymi samymi przyciskami co przez USB. Kopia nadal pobiera się na twój komputer.",
+   "Gdy skończy, wyłącz i włącz zasilanie kamery ze strony backpacka i patrz, jak thingino startuje w „Terminal”."
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "„Settings”: zębatka u góry.",
+    "Język, sposób wgrywania, co robić po zapisie i co pokazuje główny widok."
+   ],
+   [
+    "Język.",
+    "Strona wybiera język twojej przeglądarki. Wybierz inny, a zmieni się od razu."
+   ],
+   [
+    "Sposób wgrywania (backend).",
+    "„DFU”, domyślny, wgrywa do kamery podłączonej do tego komputera. „Remote daemon” wgrywa przez backpacka albo dfu-remote na innej maszynie."
+   ],
+   [
+    "Opcje wgrywania.",
+    "„Verify” po zapisie odczytuje flash i porównuje. „Reboot” po zakończeniu restartuje kamerę z thingino."
+   ],
+   [
+    "Co pokazuje główny widok.",
+    "Wybór release'ów, „Pre-configure” i „Advanced”: twój własny SPL i U-Boot do bootstrapu."
+   ],
+   [
+    "Podpowiedzi i logi debug.",
+    "Podpowiedzi tłumaczą każdy element, na który wskażesz. Logi debug dodają szczegóły flashera do logu, do zgłoszenia błędu."
+   ],
+   [
+    "„Save”.",
+    "Włączone panele się pojawią, a przy włączonych podpowiedziach wskazanie elementu go wyjaśni."
+   ]
+  ],
+  "lines": [
+   "Ustawienia flashera są pod zębatką u góry. Dotyczą języka, sposobu wgrywania, tego, co dzieje się po zapisie, i tego, co pokazuje główny widok.",
+   "Strona startuje w języku twojej przeglądarki. Wybierz inny, a zmieni się od razu.",
+   "Dalej backend wgrywania. „DFU”, domyślny, wgrywa do kamery podłączonej do tego komputera. „Remote daemon” wgrywa przez backpacka albo przez dfu-remote na innej maszynie.",
+   "Potem opcje wgrywania. „Verify” po zapisie odczytuje flash i porównuje. „Reboot” po zakończeniu restartuje kamerę z thingino.",
+   "Te przełączniki wybierają, co pokazuje główny widok: wybór release'ów, „Pre-configure” i „Advanced”, czyli twój własny SPL i U-Boot.",
+   "Podpowiedzi tłumaczą każdy element, na który wskażesz. Logi debug dodają szczegóły flashera do logu, co pomaga przy zgłoszeniu błędu.",
+   "Kliknij „Save”. Włączone panele się pojawią, a przy włączonych podpowiedziach wskazanie elementu go wyjaśni."
+  ]
+ },
+ "windows": {
+  "captions": [
+   [
+    "W Windows najpierw sterownik.",
+    "Windows nie ma sterownika, którego przeglądarka mogłaby użyć do kamery. W Windows flasher pokazuje link do swojej pomocy."
+   ],
+   [
+    "Zainstaluj WinUSB przez Zadig.",
+    "Gdy kamera jest w bootromie, wybierz w Zadig „Ingenic USB Boot Device” i zainstaluj WinUSB."
+   ],
+   [
+    "Potem jeszcze raz, po pierwszym bootstrapie.",
+    "Kamera wraca jako nowe urządzenie, „USB download gadget”. Uruchom Zadig ponownie i zainstaluj dla niego WinUSB. Oba kroki robi się raz."
+   ],
+   [
+    "To wszystko.",
+    "Od tej pory Windows działa jak każdy inny system."
+   ]
+  ],
+  "lines": [
+   "W Windows kamera najpierw potrzebuje sterownika, bo Windows nie ma takiego, którego przeglądarka mogłaby użyć. Gdy jesteś w Windows, flasher pokazuje link do swojej pomocy.",
+   "Gdy kamera jest w bootromie, uruchom Zadig, wybierz „Ingenic USB Boot Device” i zainstaluj WinUSB.",
+   "Potem, po pierwszym bootstrapie, kamera wraca jako nowe urządzenie: „USB download gadget”. Uruchom Zadig ponownie i zainstaluj dla niego WinUSB jeszcze raz. Oba kroki robi się tylko raz.",
+   "To wszystko. Od tej pory wgrywanie w Windows działa tak samo jak wszędzie indziej."
+  ]
+ }
+}

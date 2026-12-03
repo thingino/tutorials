@@ -1,0 +1,9 @@
+{
+ "draft": true,
+ "lines": [
+  "Sometimes a build fails. You pick the camera and click Build as usual, but the build on GitHub stops with an error.",
+  "The page then says Build failed. Often it's a passing problem, and trying again works. Keep in mind that a failed build still counts towards your two builds an hour.",
+  "Click Try again. Your camera is still filled in, so click Build. This starts a fresh build: a failed one is never reused.",
+  "This time it's ready to download. If a camera keeps failing, try the other branch in Settings, or ask for help in the thingino Discord or Telegram."
+ ]
+}

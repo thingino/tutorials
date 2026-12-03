@@ -10,6 +10,8 @@ drawn animation. Pause a live scene and the page in the frame is yours to click 
 
 - `backpack/`: the [thingino backpack](https://github.com/thingino/thingino-backpack). Setting
   it up, the hookup to a camera, flashing with a clip, and a tour of its page.
+- `image-builder/`: the [thingino image builder](https://image-builder.thingino.com/).
+  Building an image for a camera, what to do when a build fails, and its settings.
 
 ## Building
 
@@ -40,12 +42,17 @@ node tools/check.mjs
 
 The site's own code is under the GNU General Public License, version 2 (`LICENSE`), as the
 backpack firmware whose pages it runs. `backpack/vendor/backpack-ui` holds those pages;
-`./sync-backpack.sh` refreshes them from a thingino-backpack checkout.
+`./sync-backpack.sh` refreshes them from a thingino-backpack checkout. The image builder's
+page is in `image-builder/vendor/image-builder-ui`, refreshed by `./sync-image-builder.sh`
+from a thingino-image-builder checkout.
 
 - The install step shows the [Adafruit WebSerial ESPTool](https://github.com/adafruit/Adafruit_WebSerial_ESPTool)
   by Melissa LeBlanc-Williams for Adafruit Industries, MIT licence
   (`backpack/vendor/espflash/LICENSE.md`), with its header and footer cropped and its
   flashing library replaced by one that only prints.
+- The image builder's page uses [Bootstrap](https://getbootstrap.com/) and
+  [Bootstrap Icons](https://icons.getbootstrap.com/), MIT licence (in the headers of the
+  files in `image-builder/vendor/image-builder-ui/vendor`).
 - Animations use [Motion](https://motion.dev), MIT licence (`lib/vendor/motion/LICENSE.md`).
 - Montserrat is under the SIL Open Font License 1.1 (`lib/fonts/OFL.txt`).
 - The narration is voiced with [ElevenLabs](https://elevenlabs.io/).

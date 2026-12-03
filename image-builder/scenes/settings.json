@@ -1,0 +1,112 @@
+{
+ "page": "The Settings",
+ "title": "The settings",
+ "sub": "language, branch and help hints",
+ "steps": [
+  {
+   "src": "sim/builder/index.html",
+   "actions": [
+    {
+     "caption": [
+      "Settings: the gear at the top.",
+      "Three things live there: the page's language, the branch to build from, and help hints."
+     ]
+    },
+    {
+     "waitFor": "#hint",
+     "match": "available",
+     "est": 800
+    },
+    {
+     "wait": 900
+    },
+    {
+     "click": "#settings-btn"
+    },
+    {
+     "wait": 1000
+    },
+    {
+     "caption": [
+      "Language.",
+      "The page picks your browser's language. Choose another here, and the page changes at once."
+     ]
+    },
+    {
+     "choose": "#lang-slot select",
+     "value": "de"
+    },
+    {
+     "wait": 2200
+    },
+    {
+     "choose": "#lang-slot select",
+     "value": "en"
+    },
+    {
+     "wait": 1000
+    },
+    {
+     "caption": [
+      "The thingino branch.",
+      "Which branch of thingino your firmware is built from. master is the default. The camera list changes to match the branch."
+     ]
+    },
+    {
+     "hover": "#branch-list"
+    },
+    {
+     "wait": 1400
+    },
+    {
+     "click": "#branch-list input[value=ciao]"
+    },
+    {
+     "wait": 1400
+    },
+    {
+     "caption": [
+      "Help hints.",
+      "Switch them on, and pointing at any control explains what it does."
+     ]
+    },
+    {
+     "click": "#setting-help"
+    },
+    {
+     "wait": 1000
+    },
+    {
+     "caption": [
+      "Save, or Cancel.",
+      "Language and hints change as soon as you set them. The branch is kept only when you Save, for your next visits too."
+     ]
+    },
+    {
+     "click": "#settings-save"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "caption": [
+      "The badge follows the branch.",
+      "With hints on, point at a control to see what it does."
+     ]
+    },
+    {
+     "hover": "#commit-badge"
+    },
+    {
+     "wait": 2600
+    },
+    {
+     "hover": "#go"
+    },
+    {
+     "wait": 2600
+    }
+   ]
+  }
+ ]
+}

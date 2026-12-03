@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Don't cache the page shell, so a redeploy is picked up without a hard reload. GitHub Pages
+       ignores these (it serves max-age=600), so the network-first sw.js below is the real fix. -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.workers.dev; worker-src 'self'; object-src 'none'; base-uri 'none'">
+  <script src="sw-register.js"></script>
+  <title data-i18n="page_title">thingino · Image Builder</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="vendor/montserrat.css" rel="stylesheet">
+  <link href="rtl.css" rel="stylesheet">
+  <style>
+    :root { --bs-font-sans-serif: "Montserrat", sans-serif; }
+    body { min-height:100vh; display:flex; flex-direction:column; align-items:center; background:#0d1117; }
+    .builder-card { width:100%; max-width:720px; }
+    .card-title { color: darkorange !important; }
+    code { color: darkorange; }
+    .btn-thingino { background:#ff8c00; border-color:#ff8c00; color:#0d1117; font-weight:600; }
+    .btn-thingino:hover, .btn-thingino:focus { background:#ff9e2c; border-color:#ff9e2c; color:#0d1117; }
+    .muted { color:#8b949e !important; }
+    /* Bootstrap has no purple, so the "important" notice level brings its own (GitHub's,
+       since the levels are its alert types). It goes through Bootstrap's own alert
+       variables, so the box is identical to the stock variants next to it. */
+    .alert-purple { --bs-alert-color:#c8a2ff; --bs-alert-bg:#241a35; --bs-alert-border-color:#4b357a; }
+    /* Notice pulse. The border beats every 10s; once a minute a band of light crosses with
+       it. 60s is exactly six 10s beats and both loops start together, so every sixth beat
+       coincides on its own, with nothing synchronising them. Both endpoint colours come from
+       the level's own alert variables, so all five levels pulse in their own colour.
+       The percentages keep the ramp at 1.8s and its peak at 0.75s, where the band's centre
+       crosses, so retiming the beat does not pull the two halves apart. */
+    @keyframes notice-edge {
+      0%, 18%, 100% { border-color: var(--bs-alert-border-color); }
+      7.5%          { border-color: currentColor; }
+    }
+    /* The sweep's geometry lives in custom properties so rtl.css can mirror it by flipping
+       three values, instead of restating the keyframes and the animation. */
+    @keyframes notice-sheen {
+      0%          { background-position: var(--sweep-from) 0; }
+      2.5%, 100%  { background-position: var(--sweep-to) 0; }
+    }
+    #notice.pulse { --sweep-angle:100deg; --sweep-from:-150%; --sweep-to:250%; background-image:linear-gradient(var(--sweep-angle),transparent 42%,color-mix(in srgb,currentColor 16%,transparent) 50%,transparent 58%); background-size:250% 100%; background-repeat:no-repeat; background-position:var(--sweep-from) 0; animation:notice-edge 10s ease-in-out infinite, notice-sheen 60s linear infinite; }
+    /* What Bootstrap does to every animation it ships, and the notice must read fine without it. */
+    @media (prefers-reduced-motion:reduce) { #notice.pulse { animation:none; } }
+    @media (max-width:576px){ body{ padding:.5rem !important; } }
+    /* Opt-in help balloons (toggled in Settings; off by default) */
+    body.help-on [data-help] { cursor: help; }
+    /* Bootstrap gives a disabled .btn pointer-events:none, which also hides it
+       from the elementFromPoint the balloons use -- so the hints would skip
+       exactly the controls a reader most wants explained, the ones not yet
+       usable. Hand pointer events back while help is on. A disabled control
+       still fires no click, so nothing but the balloon changes. */
+    body.help-on [data-help]:disabled { pointer-events: auto; }
+    /* About dialog: links carry the project's orange, like privacy.html's do. */
+    .about-link { color:#ff9e2c; text-decoration:none; display:block; padding:.2rem 0; }
+    .about-link:hover, .about-link:focus { text-decoration:underline; }
+    .help-balloon { position:fixed; z-index:1100; max-width:260px; background:#fffdf0; color:#1a1a1a; border:1px solid #c9bfa0; border-radius:12px; padding:.5rem .7rem; font-size:.8rem; line-height:1.35; box-shadow:0 5px 16px rgba(0,0,0,.28); pointer-events:none; opacity:0; transform:translateY(4px); transition:opacity .12s ease, transform .12s ease; }
+    .help-balloon.show { opacity:1; transform:translateY(0); }
+    .help-balloon::before { content:""; position:absolute; top:-7px; left:18px; width:12px; height:12px; background:#fffdf0; border-left:1px solid #c9bfa0; border-top:1px solid #c9bfa0; transform:rotate(45deg); }
+    .help-balloon.above::before { top:auto; bottom:-7px; border-left:0; border-top:0; border-right:1px solid #c9bfa0; border-bottom:1px solid #c9bfa0; }
+  </style>
+</head>
+<body class="p-3">
+  <div class="builder-card">
+    <div class="card mb-3">
+      <div class="card-header d-flex align-items-center gap-2 flex-wrap">
+        <h2 class="card-title mb-0 fs-5" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;">
+          <i class="bi bi-cpu me-1"></i><span class="d-none d-sm-inline" data-i18n="header_full"> Thingino Image Builder</span><span class="d-sm-none" data-i18n="header_short"> Thingino Image Builder</span>
+        </h2>
+        <div class="ms-auto d-flex align-items-center gap-2">
+          <a id="commit-badge" class="badge bg-info-subtle text-info border border-info-subtle text-decoration-none d-none" target="_blank" rel="noopener" title="thingino commit being built" data-i18n-title="commit_badge_title" data-help="help_commit"></a>
+          <button id="btn-about" class="btn btn-sm btn-outline-secondary py-0 px-1" data-i18n-title="about_title" data-help="help_about"><i class="bi bi-info-lg"></i></button>
+          <button id="settings-btn" class="btn btn-sm btn-outline-secondary py-0 px-1" title="Settings" data-i18n-title="gear_title" data-help="help_settings"><i class="bi bi-gear"></i></button>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div id="stats" class="small muted mb-3" data-help="help_stats"><span class="spinner-border spinner-border-sm me-1"></span><span data-i18n="connecting">Connecting…</span></div>
+        <!-- Admin-posted notice, above the maintenance banner: it explains, the banner blocks. -->
+        <div id="notice" class="alert py-2 small d-none"></div>
+        <div id="banner" class="alert alert-warning py-2 small d-none"></div>
+
+        <div id="picker">
+          <!-- Share-link problems (unknown branch, camera not on this branch): filled by app.js -->
+          <div id="linkmsg" class="alert alert-warning py-2 small d-none"></div>
+          <label class="form-label small muted mb-1" for="board" data-i18n="camera_label">Camera defconfig</label>
+          <div class="input-group">
+            <input id="board" type="text" list="boards" class="form-control" autocomplete="off" spellcheck="false" placeholder="start typing, e.g. atom_cam2…" data-i18n-ph="board_placeholder" data-help="help_board">
+            <datalist id="boards"></datalist>
+            <button id="go" class="btn btn-thingino" disabled data-help="help_build"><i class="bi bi-hammer me-1"></i><span data-i18n="build_btn">Build</span></button>
+          </div>
+          <div class="d-flex align-items-center gap-2 mt-3">
+            <div class="form-text muted my-0" id="hint" data-i18n="loading_cameras">Loading camera list…</div>
+            <button id="share" class="btn btn-outline-secondary btn-sm py-0 flex-shrink-0" disabled data-help="help_share"><i class="bi bi-link-45deg me-1"></i><span data-i18n="share_btn">Copy link</span></button>
+          </div>
+        </div>
+
+        <div id="mybuild" class="d-none mt-1"></div>
+      </div>
+
+      <div class="card-footer small muted" id="footer-limits"><!-- filled by app.js from live /api/stats limits --></div>
+    </div>
+  </div>
+
+  <p class="mt-2 small text-center muted">
+    <a href="https://github.com/thingino/thingino-image-builder" target="_blank" class="link-secondary text-decoration-none" data-i18n="footer_link">thingino image builder</a> <span id="version"></span> · <a href="privacy.html" id="privacy-link" class="link-secondary text-decoration-none"><span data-i18n="privacy_link">privacy</span></a> · <a href="admin.html" class="link-secondary text-decoration-none"><i class="bi bi-shield-lock me-1"></i><span data-i18n="admin_link">admin</span></a>
+  </p>
+
+  <!-- Privacy policy in an overlay: the content stays privacy.html (deep-linkable, single
+       source), loaded lazily into an iframe on first open. ?embed=1 hides the page's own
+       back-link chrome; the plain URL keeps working standalone. -->
+  <div id="privacy-overlay" class="d-none" style="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1050;display:flex;align-items:center;justify-content:center;padding:1rem;">
+    <!-- No card of our own around the iframe: the page inside already renders one, and
+         wrapping it produced a window-in-a-window. In embed mode that inner card goes
+         edge-to-edge, so it IS the dialog; only the close button floats above it. -->
+    <div style="position:relative;width:100%;max-width:760px;height:88vh;">
+      <button type="button" id="privacy-close" class="btn-close btn-close-white" style="position:absolute;top:.5rem;right:1rem;z-index:2"></button>
+      <iframe id="privacy-frame" title="Privacy Policy" style="border:0;width:100%;height:100%;background:#0d1117;border-radius:var(--bs-border-radius);box-shadow:0 .5rem 2rem rgba(0,0,0,.6);"></iframe>
+    </div>
+  </div>
+
+  <div id="settings-overlay" class="d-none" style="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1050;display:flex;align-items:center;justify-content:center;padding:1rem;">
+    <div class="card" style="width:100%;max-width:420px;">
+      <div class="card-header d-flex align-items-center gap-2">
+        <h2 class="card-title mb-0 fs-6"><i class="bi bi-gear me-1"></i> <span data-i18n="settings_title">Settings</span></h2>
+      </div>
+      <div class="card-body">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <label class="small muted mb-0" data-i18n="settings_lang">Language</label>
+          <span id="lang-slot" data-help="help_lang"></span>
+        </div>
+        <hr class="my-2">
+        <p class="small muted mb-2" data-i18n="branch_label">thingino branch to build from:</p>
+        <!-- Filled by app.js. Which branches are offered is an admin setting delivered on
+             /api/stats, so the page cannot know them at deploy time; the list it last saw
+             is cached, so this is populated before the first poll of a return visit. -->
+        <div id="branch-list"></div>
+        <p class="small muted mt-3 mb-0" data-i18n="branch_note">Changes which thingino branch your firmware is built from. The camera list updates to match.</p>
+        <hr class="my-2"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="setting-help"><label class="form-check-label small" for="setting-help" data-i18n="setting_help_label">Show help hints: hover any control for a tip</label></div>
+      </div>
+      <div class="card-footer d-flex justify-content-end gap-2">
+        <button id="settings-cancel" class="btn btn-outline-secondary btn-sm" data-i18n="btn_cancel">Cancel</button>
+        <button id="settings-save" class="btn btn-outline-primary btn-sm" data-i18n="btn_save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- About: what this thing is, plus where the project lives. Static markup rather than a
+       page of its own in an iframe (privacy.html's arrangement), because every string here
+       is already carried by the index dictionaries, so I18N.apply() translates it in place
+       and a language switch re-renders it with the rest of the page. -->
+  <div id="about-overlay" class="d-none" style="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1050;display:flex;align-items:center;justify-content:center;padding:1rem;">
+    <div class="card" style="width:100%;max-width:520px;max-height:88vh;">
+      <div class="card-header d-flex align-items-center gap-2">
+        <h2 class="card-title mb-0 fs-6"><i class="bi bi-info-circle me-1"></i> <span data-i18n="about_title">About</span></h2>
+        <button type="button" id="about-close-x" class="btn-close btn-close-white ms-auto"></button>
+      </div>
+      <div class="card-body small" style="overflow-y:auto;">
+        <p data-i18n="about_what">This builder compiles thingino camera firmware for you in the cloud.</p>
+        <p data-i18n="about_project">thingino is free, open-source firmware for Ingenic-based IP cameras.</p>
+        <p class="muted mb-3"><i class="bi bi-exclamation-triangle me-1"></i><span data-i18n="about_caution">Flashing firmware can brick a camera.</span></p>
+        <p class="muted"><i class="bi bi-lightbulb me-1"></i><span data-i18n="about_hints">Hover hints for every control can be switched on in Settings.</span></p>
+        <p class="muted mb-1" data-i18n="about_links">Project links</p>
+        <a class="about-link" href="https://thingino.com/" target="_blank" rel="noopener"><i class="bi bi-globe me-2"></i><span data-i18n="about_site">thingino project site</span></a>
+        <a class="about-link" href="https://github.com/themactep/thingino-firmware/wiki" target="_blank" rel="noopener"><i class="bi bi-journal-text me-2"></i><span data-i18n="about_wiki">Documentation and camera wiki</span></a>
+        <a class="about-link" href="https://github.com/themactep/thingino-firmware" target="_blank" rel="noopener"><i class="bi bi-github me-2"></i><span data-i18n="about_firmware">Firmware source code</span></a>
+        <a class="about-link" href="https://t.me/thingino" target="_blank" rel="noopener"><i class="bi bi-telegram me-2"></i><span data-i18n="about_telegram">Telegram group</span></a>
+        <a class="about-link" href="https://discord.gg/xDmqS944zr" target="_blank" rel="noopener"><i class="bi bi-discord me-2"></i><span data-i18n="about_discord">Discord server</span></a>
+        <a class="about-link" href="https://github.com/thingino/thingino-image-builder" target="_blank" rel="noopener"><i class="bi bi-code-slash me-2"></i><span data-i18n="about_source">This builder's source code</span></a>
+      </div>
+      <div class="card-footer d-flex align-items-center gap-2">
+        <!-- Same string as the footer's version, filled from the same stats response. -->
+        <span class="small muted"><span data-i18n="about_version">Builder version</span> <code id="about-version">…</code></span>
+        <button id="about-close" class="btn btn-outline-secondary btn-sm ms-auto" data-i18n="btn_close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="i18n.js"></script>
+  <script src="i18n-idx-en.js"></script>
+  <script src="i18n-idx-es.js"></script>
+  <script src="i18n-idx-fr.js"></script>
+  <script src="i18n-idx-de.js"></script>
+  <script src="i18n-idx-zh-CN.js"></script>
+  <script src="i18n-idx-pt.js"></script>
+  <script src="i18n-idx-ru.js"></script>
+  <script src="i18n-idx-ja.js"></script>
+  <script src="i18n-idx-it.js"></script>
+  <script src="i18n-idx-nl.js"></script>
+  <script src="i18n-idx-pl.js"></script>
+  <script src="i18n-idx-tr.js"></script>
+  <script src="i18n-idx-uk.js"></script>
+  <script src="i18n-idx-ar.js"></script>
+  <script src="i18n-idx-ko.js"></script>
+  <script src="config.js"></script>
+  <script src="privacy-modal.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

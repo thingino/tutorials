@@ -1,0 +1,10 @@
+{
+ "draft": true,
+ "lines": [
+  "To build thingino for your camera, start with its profile. Click the camera box and start typing: the list narrows as you type. A profile's name gives the camera, its chip, its image sensor and its Wi-Fi, so pick the one that matches yours.",
+  "The badge at the top shows the thingino branch, and the exact commit, your image will be built from. When the camera is right, click Build.",
+  "Builds run on GitHub, six at a time, so yours may wait its turn. The page shows your place in the queue.",
+  "Then it builds, for twenty to forty minutes. Here it's sped up. You don't have to watch: close the page and come back later, and your build will still be there.",
+  "When it's ready, click Download to save the image. It's kept for about an hour, then removed, so download it soon. Build another starts over."
+ ]
+}

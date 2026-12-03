@@ -1,0 +1,94 @@
+{
+ "page": "When a Build Fails",
+ "title": "When a build fails",
+ "sub": "and trying again",
+ "steps": [
+  {
+   "src": "sim/builder/index.html?fail&speed=120",
+   "actions": [
+    {
+     "caption": [
+      "Sometimes a build fails.",
+      "You pick the camera and build as usual, but the build on GitHub stops with an error."
+     ]
+    },
+    {
+     "waitFor": "#hint",
+     "match": "available",
+     "est": 800
+    },
+    {
+     "wait": 600
+    },
+    {
+     "click": "#board"
+    },
+    {
+     "type": "#board",
+     "value": "wyze_cam3_t31x_gc2053_atbm6031"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "click": "#go"
+    },
+    {
+     "waitFor": "#mybuild",
+     "match": "Build failed",
+     "est": 12000
+    },
+    {
+     "wait": 600
+    },
+    {
+     "caption": [
+      "Build failed.",
+      "Often it is a passing problem, and trying again works. A failed build still counts towards your two builds an hour."
+     ]
+    },
+    {
+     "hover": "#mybuild .alert-danger"
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "caption": [
+      "Try again.",
+      "Your camera is still filled in. Build again starts a fresh build: a failed one is never reused."
+     ]
+    },
+    {
+     "click": "#again"
+    },
+    {
+     "wait": 900
+    },
+    {
+     "click": "#go"
+    },
+    {
+     "waitFor": "#mybuild",
+     "match": "Build ready",
+     "est": 12000
+    },
+    {
+     "wait": 800
+    },
+    {
+     "caption": [
+      "This time it is ready.",
+      "Still failing? Try the other branch in Settings, or ask in the thingino Discord or Telegram."
+     ]
+    },
+    {
+     "hover": "#mybuild a[download]"
+    },
+    {
+     "wait": 3000
+    }
+   ]
+  }
+ ]
+}

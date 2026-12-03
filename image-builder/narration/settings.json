@@ -1,0 +1,11 @@
+{
+ "draft": true,
+ "lines": [
+  "The image builder's settings are behind the gear at the top of the page. There are three: the page's language, the branch to build from, and help hints.",
+  "The page starts in your browser's language. Pick another one here, and the page changes right away.",
+  "Next, the thingino branch your firmware is built from. Master is the default. The list of cameras changes to match the branch you pick.",
+  "Switch on help hints, and pointing at any control explains what it does.",
+  "Language and hints change as soon as you set them. The branch is kept only when you click Save, and it's remembered for your next visits too.",
+  "The badge at the top now shows the branch you picked, and its commit. With hints on, point at a control to see what it does."
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "page": "Build an Image",
+ "title": "Build an image",
+ "sub": "from picking the camera to the downloaded file",
+ "steps": [
+  {
+   "src": "sim/builder/index.html?speed=60",
+   "actions": [
+    {
+     "caption": [
+      "Pick your camera.",
+      "Start typing and choose its profile from the list. The name gives the camera, its chip, its image sensor and its Wi-Fi."
+     ]
+    },
+    {
+     "waitFor": "#hint",
+     "match": "available",
+     "est": 800
+    },
+    {
+     "wait": 900
+    },
+    {
+     "click": "#board"
+    },
+    {
+     "type": "#board",
+     "value": "wyze_cam3_t31x_gc2053_atbm6031"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "caption": [
+      "Check the branch, then Build.",
+      "The badge shows the thingino branch and the exact commit that will be built."
+     ]
+    },
+    {
+     "hover": "#commit-badge"
+    },
+    {
+     "wait": 2200
+    },
+    {
+     "click": "#go"
+    },
+    {
+     "wait": 600
+    },
+    {
+     "caption": [
+      "Your build waits its turn.",
+      "Builds run on GitHub, six at a time. The page shows your place in the queue."
+     ]
+    },
+    {
+     "waitFor": "#mybuild",
+     "match": "Building",
+     "est": 3000
+    },
+    {
+     "wait": 600
+    },
+    {
+     "caption": [
+      "It builds, for 20 to 40 minutes.",
+      "Sped up here. Keep the page open, or close it and come back later: it remembers your build."
+     ]
+    },
+    {
+     "waitFor": "#mybuild",
+     "match": "Build ready",
+     "est": 21000
+    },
+    {
+     "wait": 800
+    },
+    {
+     "caption": [
+      "Download the image.",
+      "It stays available for about an hour, then it is removed. Build another starts over."
+     ]
+    },
+    {
+     "hover": "#mybuild .text-warning"
+    },
+    {
+     "wait": 1600
+    },
+    {
+     "click": "#mybuild a[download]"
+    },
+    {
+     "wait": 3500
+    }
+   ]
+  }
+ ]
+}

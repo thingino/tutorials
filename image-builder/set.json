@@ -1,0 +1,9 @@
+{
+ "title": "The thingino image builder",
+ "short": "thingino image builder",
+ "description": "Firmware for your camera, built for you in the cloud: pick the camera, build, download. What to do when a build fails, and the settings.",
+ "back": "image builder tutorials",
+ "scenes": ["build", "failed", "settings"],
+ "files": ["sim/builder-shim.js"],
+ "prepare": "prepare.py"
+}

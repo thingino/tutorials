@@ -1,0 +1,95 @@
+{
+ "build": {
+  "captions": [
+   [
+    "Kameranı seç.",
+    "Yazmaya başla ve listeden profilini seç. Ad; kamerayı, çipini, görüntü sensörünü ve Wi-Fi’ını belirtir."
+   ],
+   [
+    "Branch’e bak, sonra \"Build\".",
+    "Rozet, thingino branch’ini ve derlenecek tam commit’i gösterir."
+   ],
+   [
+    "Derlemen sırasını bekliyor.",
+    "Derlemeler GitHub’da, altı tanesi aynı anda çalışır. Sayfa sıradaki yerini gösterir."
+   ],
+   [
+    "20 ila 40 dakika derlenir.",
+    "Burada hızlandırıldı. Sayfayı açık tut ya da kapatıp sonra dön: derlemeni hatırlar."
+   ],
+   [
+    "İmajı indir.",
+    "Yaklaşık bir saat kalır, sonra silinir. \"Build another\" baştan başlatır."
+   ]
+  ],
+  "lines": [
+   "Kameran için thingino derlemek üzere onun profiliyle başla. Kamera kutusuna tıkla ve yazmaya başla: yazdıkça liste daralır. Bir profilin adı kamerayı, çipini, görüntü sensörünü ve Wi-Fi’ını belirtir, o yüzden seninkine uyanı seç.",
+   "Üstteki rozet, imajının hangi thingino branch’inden ve tam olarak hangi commit’ten derleneceğini gösterir. Kamera doğruysa \"Build\"e tıkla.",
+   "Derlemeler GitHub’da, altı tanesi aynı anda çalışır, bu yüzden seninki sırasını beklemek zorunda kalabilir. Sayfa sıradaki yerini gösterir.",
+   "Sonra 20 ila 40 dakika derlenir. Burada hızlandırıldı. Başında beklemen gerekmez: sayfayı kapat ve sonra dön, derlemen hâlâ orada olur.",
+   "Hazır olunca imajı kaydetmek için \"Download .bin\"e tıkla. Yaklaşık bir saat saklanır, sonra silinir, o yüzden çabuk indir. \"Build another\" baştan başlatır."
+  ]
+ },
+ "failed": {
+  "captions": [
+   [
+    "Bazen bir derleme başarısız olur.",
+    "Kamerayı seçip her zamanki gibi derlersin, ama GitHub’daki derleme bir hatayla durur."
+   ],
+   [
+    "\"Build failed\".",
+    "Çoğu zaman geçici bir sorundur ve tekrar denemek işe yarar. Başarısız bir derleme yine de saatte iki derleme hakkından sayılır."
+   ],
+   [
+    "\"Try again\".",
+    "Kameran hâlâ dolu. \"Build\" yepyeni bir derleme başlatır: başarısız olan asla yeniden kullanılmaz."
+   ],
+   [
+    "Bu sefer hazır.",
+    "Hâlâ başarısız mı? \"Settings\"te diğer branch’i dene ya da thingino Discord’unda veya Telegram’ında sor."
+   ]
+  ],
+  "lines": [
+   "Bazen bir derleme başarısız olur. Kamerayı seçip her zamanki gibi \"Build\"e tıklarsın, ama GitHub’daki derleme bir hatayla durur.",
+   "Sayfa o zaman \"Build failed\" der. Çoğu zaman geçici bir sorundur ve tekrar denemek işe yarar. Unutma, başarısız bir derleme yine de saatte iki derleme hakkından sayılır.",
+   "\"Try again\"e tıkla. Kameran hâlâ dolu, o yüzden \"Build\"e tıkla. Bu yepyeni bir derleme başlatır: başarısız olan asla yeniden kullanılmaz.",
+   "Bu sefer indirmeye hazır. Bir kamera sürekli başarısız oluyorsa \"Settings\"te diğer branch’i dene ya da thingino Discord’unda veya Telegram’ında yardım iste."
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "\"Settings\": üstteki dişli.",
+    "Orada üç şey var: sayfanın dili, derlenecek branch ve yardım ipuçları."
+   ],
+   [
+    "\"Language\".",
+    "Sayfa tarayıcının dilini seçer. Buradan başka birini seç, sayfa hemen değişir."
+   ],
+   [
+    "thingino branch’i.",
+    "Firmware’inin thingino’nun hangi branch’inden derleneceği. Varsayılan master’dır. Kamera listesi branch’e göre değişir."
+   ],
+   [
+    "\"Show help hints\".",
+    "Aç, herhangi bir kontrolün üzerine gelince sayfa ne işe yaradığını açıklar."
+   ],
+   [
+    "\"Save\" ya da \"Cancel\".",
+    "Dil ve ipuçları ayarlar ayarlamaz değişir. Branch yalnızca \"Save\" ile saklanır, sonraki ziyaretlerin için de."
+   ],
+   [
+    "Rozet branch’i izler.",
+    "İpuçları açıkken, ne yaptığını görmek için bir kontrolün üzerine gel."
+   ]
+  ],
+  "lines": [
+   "image builder’ın ayarları sayfanın üstündeki dişlinin arkasında. Üç tane var: sayfanın dili, derlenecek branch ve yardım ipuçları.",
+   "Sayfa tarayıcının diliyle açılır. Buradan başka birini seç, sayfa hemen değişir.",
+   "Sonra, firmware’inin derleneceği thingino branch’i. Varsayılan master’dır. Kamera listesi seçtiğin branch’e göre değişir.",
+   "Yardım ipuçlarını aç, herhangi bir kontrolün üzerine gelince sayfa ne işe yaradığını açıklar.",
+   "Dil ve ipuçları ayarlar ayarlamaz değişir. Branch yalnızca \"Save\"e tıkladığında saklanır ve sonraki ziyaretlerin için de hatırlanır.",
+   "Üstteki rozet artık seçtiğin branch’i ve commit’ini gösteriyor. İpuçları açıkken, ne yaptığını görmek için bir kontrolün üzerine gel."
+  ]
+ }
+}

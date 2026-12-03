@@ -1,0 +1,95 @@
+{
+ "build": {
+  "captions": [
+   [
+    "Wähle deine Kamera.",
+    "Fang an zu tippen und wähle ihr Profil aus der Liste. Der Name nennt die Kamera, ihren Chip, ihren Bildsensor und ihr Wi-Fi."
+   ],
+   [
+    "Prüfe den Branch, dann Build.",
+    "Das Badge zeigt den thingino-Branch und den genauen Commit, der gebaut wird."
+   ],
+   [
+    "Dein Build wartet, bis er dran ist.",
+    "Builds laufen auf GitHub, sechs gleichzeitig. Die Seite zeigt deinen Platz in der Warteschlange."
+   ],
+   [
+    "Er baut, 20 bis 40 Minuten lang.",
+    "Hier im Zeitraffer. Lass die Seite offen, oder schließ sie und komm später wieder: Sie merkt sich deinen Build."
+   ],
+   [
+    "Lade das Image herunter.",
+    "Es bleibt etwa eine Stunde verfügbar und wird dann entfernt. Build another beginnt von vorn."
+   ]
+  ],
+  "lines": [
+   "Um thingino für deine Kamera zu bauen, beginnst du mit ihrem Profil. Klicke auf das Kamerafeld und fang an zu tippen: Die Liste wird beim Tippen kürzer. Der Name eines Profils nennt die Kamera, ihren Chip, ihren Bildsensor und ihr Wi-Fi, also nimm das, das zu deiner passt.",
+   "Das Badge oben zeigt den thingino-Branch und den genauen Commit, aus denen dein Image gebaut wird. Wenn die Kamera stimmt, klicke auf Build.",
+   "Builds laufen auf GitHub, sechs gleichzeitig, deshalb muss deiner vielleicht warten, bis er dran ist. Die Seite zeigt deinen Platz in der Warteschlange.",
+   "Dann baut er, 20 bis 40 Minuten lang. Hier läuft es im Zeitraffer. Du musst nicht zusehen: Schließ die Seite und komm später wieder, dein Build ist dann noch da.",
+   "Wenn er fertig ist, klicke auf Download .bin, um das Image zu speichern. Es wird etwa eine Stunde aufbewahrt und dann entfernt, lade es also bald herunter. Build another beginnt von vorn."
+  ]
+ },
+ "failed": {
+  "captions": [
+   [
+    "Manchmal schlägt ein Build fehl.",
+    "Du wählst die Kamera und baust wie gewohnt, aber der Build auf GitHub bricht mit einem Fehler ab."
+   ],
+   [
+    "Build failed.",
+    "Oft ist es nur ein vorübergehendes Problem, und ein neuer Versuch klappt. Ein fehlgeschlagener Build zählt trotzdem zu deinen zwei Builds pro Stunde."
+   ],
+   [
+    "Try again.",
+    "Deine Kamera ist noch eingetragen. Build startet einen frischen Build: Ein fehlgeschlagener wird nie wiederverwendet."
+   ],
+   [
+    "Diesmal ist er fertig.",
+    "Es schlägt immer noch fehl? Probiere unter Settings den anderen Branch, oder frag im thingino-Discord oder -Telegram."
+   ]
+  ],
+  "lines": [
+   "Manchmal schlägt ein Build fehl. Du wählst die Kamera und klickst wie gewohnt auf Build, aber der Build auf GitHub bricht mit einem Fehler ab.",
+   "Die Seite zeigt dann Build failed. Oft ist es nur ein vorübergehendes Problem, und ein neuer Versuch klappt. Denk daran, dass ein fehlgeschlagener Build trotzdem zu deinen zwei Builds pro Stunde zählt.",
+   "Klicke auf Try again. Deine Kamera ist noch eingetragen, also klicke auf Build. Das startet einen frischen Build: Ein fehlgeschlagener wird nie wiederverwendet.",
+   "Diesmal ist er bereit zum Herunterladen. Wenn eine Kamera immer wieder fehlschlägt, probiere unter Settings den anderen Branch, oder frag im thingino-Discord oder -Telegram um Hilfe."
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "Settings: das Zahnrad oben.",
+    "Dort liegen drei Dinge: die Sprache der Seite, der Branch zum Bauen und die Hilfehinweise."
+   ],
+   [
+    "Language.",
+    "Die Seite nimmt die Sprache deines Browsers. Wähle hier eine andere, und die Seite wechselt sofort."
+   ],
+   [
+    "Der thingino-Branch.",
+    "Aus welchem thingino-Branch deine Firmware gebaut wird. master ist der Standard. Die Kameraliste passt sich dem Branch an."
+   ],
+   [
+    "Show help hints.",
+    "Schalte sie ein, und wenn du auf ein Bedienelement zeigst, erklärt die Seite, was es tut."
+   ],
+   [
+    "Save oder Cancel.",
+    "Sprache und Hinweise ändern sich sofort, wenn du sie einstellst. Der Branch wird nur mit Save behalten, auch für deine nächsten Besuche."
+   ],
+   [
+    "Das Badge folgt dem Branch.",
+    "Mit eingeschalteten Hinweisen zeigst du auf ein Bedienelement und siehst, was es tut."
+   ]
+  ],
+  "lines": [
+   "Die Einstellungen des Image Builders liegen hinter dem Zahnrad oben auf der Seite. Es gibt drei: die Sprache der Seite, den Branch zum Bauen und die Hilfehinweise.",
+   "Die Seite startet in der Sprache deines Browsers. Wähle hier eine andere, und die Seite wechselt sofort.",
+   "Als Nächstes der thingino-Branch, aus dem deine Firmware gebaut wird. master ist der Standard. Die Liste der Kameras passt sich dem gewählten Branch an.",
+   "Schalte die Hilfehinweise ein, und wenn du auf ein Bedienelement zeigst, erklärt die Seite, was es tut.",
+   "Sprache und Hinweise ändern sich sofort, wenn du sie einstellst. Der Branch wird nur behalten, wenn du auf Save klickst, und er wird auch für deine nächsten Besuche gemerkt.",
+   "Das Badge oben zeigt jetzt den gewählten Branch und seinen Commit. Mit eingeschalteten Hinweisen zeigst du auf ein Bedienelement und siehst, was es tut."
+  ]
+ }
+}

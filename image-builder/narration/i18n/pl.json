@@ -1,0 +1,95 @@
+{
+ "build": {
+  "captions": [
+   [
+    "Wybierz swoją kamerę.",
+    "Zacznij pisać i wybierz jej profil z listy. Nazwa podaje kamerę, jej układ, jej matrycę i jej Wi-Fi."
+   ],
+   [
+    "Sprawdź branch, potem „Build”.",
+    "Plakietka pokazuje branch thingino i dokładny commit, który zostanie zbudowany."
+   ],
+   [
+    "Twój build czeka na swoją kolej.",
+    "Buildy działają na GitHubie, po sześć naraz. Strona pokazuje Twoje miejsce w kolejce."
+   ],
+   [
+    "Buduje się 20 do 40 minut.",
+    "Tutaj przyspieszone. Zostaw stronę otwartą albo zamknij ją i wróć później: pamięta Twój build."
+   ],
+   [
+    "Pobierz obraz.",
+    "Jest dostępny przez około godzinę, potem zostaje usunięty. „Build another” zaczyna od nowa."
+   ]
+  ],
+  "lines": [
+   "Żeby zbudować thingino dla swojej kamery, zacznij od jej profilu. Kliknij pole kamery i zacznij pisać: lista zawęża się w miarę pisania. Nazwa profilu podaje kamerę, jej układ, jej matrycę i jej Wi-Fi, więc wybierz ten, który pasuje do Twojej.",
+   "Plakietka u góry pokazuje branch thingino i dokładny commit, z których zostanie zbudowany Twój obraz. Gdy kamera się zgadza, kliknij „Build”.",
+   "Buildy działają na GitHubie, po sześć naraz, więc Twój może poczekać na swoją kolej. Strona pokazuje Twoje miejsce w kolejce.",
+   "Potem się buduje, przez 20 do 40 minut. Tutaj jest przyspieszone. Nie musisz patrzeć: zamknij stronę i wróć później, a Twój build nadal tam będzie.",
+   "Gdy będzie gotowy, kliknij „Download .bin”, żeby zapisać obraz. Jest przechowywany przez około godzinę, potem usuwany, więc pobierz go szybko. „Build another” zaczyna od nowa."
+  ]
+ },
+ "failed": {
+  "captions": [
+   [
+    "Czasem build się nie udaje.",
+    "Wybierasz kamerę i budujesz jak zwykle, ale build na GitHubie kończy się błędem."
+   ],
+   [
+    "„Build failed”.",
+    "Często to chwilowy problem i ponowna próba pomaga. Nieudany build nadal wlicza się do Twoich dwóch buildów na godzinę."
+   ],
+   [
+    "„Try again”.",
+    "Twoja kamera jest nadal wypełniona. „Build” zaczyna świeży build: nieudany nigdy nie jest używany ponownie."
+   ],
+   [
+    "Tym razem jest gotowy.",
+    "Nadal się nie udaje? Spróbuj drugiego brancha w „Settings” albo zapytaj na Discordzie lub Telegramie thingino."
+   ]
+  ],
+  "lines": [
+   "Czasem build się nie udaje. Wybierasz kamerę i klikasz „Build” jak zwykle, ale build na GitHubie kończy się błędem.",
+   "Strona pokazuje wtedy „Build failed”. Często to chwilowy problem i ponowna próba pomaga. Pamiętaj, że nieudany build nadal wlicza się do Twoich dwóch buildów na godzinę.",
+   "Kliknij „Try again”. Twoja kamera jest nadal wypełniona, więc kliknij „Build”. To zaczyna świeży build: nieudany nigdy nie jest używany ponownie.",
+   "Tym razem jest gotowy do pobrania. Jeśli jakaś kamera ciągle się nie buduje, spróbuj drugiego brancha w „Settings” albo poproś o pomoc na Discordzie lub Telegramie thingino."
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "„Settings”: koło zębate na górze.",
+    "Są tam trzy rzeczy: język strony, branch do zbudowania i podpowiedzi."
+   ],
+   [
+    "„Language”.",
+    "Strona wybiera język Twojej przeglądarki. Wybierz tutaj inny, a strona zmieni się od razu."
+   ],
+   [
+    "Branch thingino.",
+    "Z którego brancha thingino budowane jest Twoje firmware. Domyślny to master. Lista kamer zmienia się zależnie od brancha."
+   ],
+   [
+    "„Show help hints”.",
+    "Włącz je, a po wskazaniu dowolnej kontrolki strona wyjaśni, co ona robi."
+   ],
+   [
+    "„Save” albo „Cancel”.",
+    "Język i podpowiedzi zmieniają się, gdy tylko je ustawisz. Branch jest zapamiętany dopiero po „Save”, także na kolejne wizyty."
+   ],
+   [
+    "Plakietka podąża za branchem.",
+    "Przy włączonych podpowiedziach wskaż kontrolkę, żeby zobaczyć, co robi."
+   ]
+  ],
+  "lines": [
+   "Ustawienia image buildera są za kołem zębatym u góry strony. Są trzy: język strony, branch do zbudowania i podpowiedzi.",
+   "Strona startuje w języku Twojej przeglądarki. Wybierz tutaj inny, a strona zmieni się od razu.",
+   "Dalej branch thingino, z którego budowane jest Twoje firmware. Domyślny to master. Lista kamer zmienia się zależnie od wybranego brancha.",
+   "Włącz podpowiedzi, a po wskazaniu dowolnej kontrolki strona wyjaśni, co ona robi.",
+   "Język i podpowiedzi zmieniają się, gdy tylko je ustawisz. Branch jest zapamiętany dopiero po kliknięciu „Save” i pozostaje też na kolejne wizyty.",
+   "Plakietka u góry pokazuje teraz wybrany branch i jego commit. Przy włączonych podpowiedziach wskaż kontrolkę, żeby zobaczyć, co robi."
+  ]
+ }
+}

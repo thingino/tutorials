@@ -1,0 +1,95 @@
+{
+ "build": {
+  "captions": [
+   [
+    "Kies je camera.",
+    "Begin te typen en kies het profiel uit de lijst. De naam geeft de camera, zijn chip, zijn beeldsensor en zijn Wi-Fi."
+   ],
+   [
+    "Check de branch, dan Build.",
+    "De badge toont de thingino-branch en de exacte commit die gebouwd wordt."
+   ],
+   [
+    "Je build wacht op zijn beurt.",
+    "Builds draaien op GitHub, zes tegelijk. De pagina toont je plek in de wachtrij."
+   ],
+   [
+    "Hij bouwt, 20 tot 40 minuten.",
+    "Hier versneld. Laat de pagina open, of sluit hem en kom later terug: hij onthoudt je build."
+   ],
+   [
+    "Download de image.",
+    "Hij blijft ongeveer een uur beschikbaar en wordt dan verwijderd. Build another begint opnieuw."
+   ]
+  ],
+  "lines": [
+   "Om thingino voor je camera te bouwen, begin je met het profiel. Klik op het veld van de camera en begin te typen: de lijst wordt korter terwijl je typt. De naam van een profiel geeft de camera, zijn chip, zijn beeldsensor en zijn Wi-Fi, dus kies het profiel dat bij de jouwe past.",
+   "De badge bovenaan toont de thingino-branch en de exacte commit waaruit je image wordt gebouwd. Als de camera klopt, klik je op Build.",
+   "Builds draaien op GitHub, zes tegelijk, dus de jouwe moet misschien op zijn beurt wachten. De pagina toont je plek in de wachtrij.",
+   "Dan bouwt hij, 20 tot 40 minuten. Hier gaat het versneld. Je hoeft niet te kijken: sluit de pagina en kom later terug, dan is je build er nog steeds.",
+   "Als hij klaar is, klik je op Download .bin om de image op te slaan. Hij blijft ongeveer een uur bewaard en wordt dan verwijderd, dus download hem snel. Build another begint opnieuw."
+  ]
+ },
+ "failed": {
+  "captions": [
+   [
+    "Soms mislukt een build.",
+    "Je kiest de camera en bouwt zoals altijd, maar de build op GitHub stopt met een fout."
+   ],
+   [
+    "Build failed.",
+    "Vaak is het een tijdelijk probleem, en opnieuw proberen werkt. Een mislukte build telt nog steeds mee voor je twee builds per uur."
+   ],
+   [
+    "Try again.",
+    "Je camera is nog ingevuld. Build start een verse build: een mislukte wordt nooit hergebruikt."
+   ],
+   [
+    "Nu is hij klaar.",
+    "Blijft het mislukken? Probeer de andere branch bij Settings, of vraag het in de thingino Discord of Telegram."
+   ]
+  ],
+  "lines": [
+   "Soms mislukt een build. Je kiest de camera en klikt zoals altijd op Build, maar de build op GitHub stopt met een fout.",
+   "De pagina zegt dan Build failed. Vaak is het een tijdelijk probleem, en opnieuw proberen werkt. Houd er rekening mee dat een mislukte build nog steeds meetelt voor je twee builds per uur.",
+   "Klik op Try again. Je camera is nog ingevuld, dus klik op Build. Dit start een verse build: een mislukte wordt nooit hergebruikt.",
+   "Nu staat hij klaar om te downloaden. Als een camera blijft mislukken, probeer dan de andere branch bij Settings, of vraag hulp in de thingino Discord of Telegram."
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "Settings: het tandwiel bovenaan.",
+    "Daar zitten drie dingen: de taal van de pagina, de branch om te bouwen en hulptips."
+   ],
+   [
+    "Language.",
+    "De pagina kiest de taal van je browser. Kies hier een andere, en de pagina verandert meteen."
+   ],
+   [
+    "De thingino-branch.",
+    "Uit welke branch van thingino je firmware wordt gebouwd. master is de standaard. De cameralijst verandert mee met de branch."
+   ],
+   [
+    "Show help hints.",
+    "Zet ze aan, en als je naar een knop wijst, legt de pagina uit wat hij doet."
+   ],
+   [
+    "Save of Cancel.",
+    "Taal en tips veranderen zodra je ze instelt. De branch wordt alleen bewaard met Save, ook voor je volgende bezoeken."
+   ],
+   [
+    "De badge volgt de branch.",
+    "Met de tips aan wijs je naar een knop om te zien wat hij doet."
+   ]
+  ],
+  "lines": [
+   "De instellingen van de image builder zitten achter het tandwiel bovenaan de pagina. Het zijn er drie: de taal van de pagina, de branch om te bouwen en hulptips.",
+   "De pagina start in de taal van je browser. Kies hier een andere, en de pagina verandert meteen.",
+   "Daarna de thingino-branch waaruit je firmware wordt gebouwd. master is de standaard. De lijst met camera's verandert mee met de branch die je kiest.",
+   "Zet de hulptips aan, en als je naar een knop wijst, legt de pagina uit wat hij doet.",
+   "Taal en tips veranderen zodra je ze instelt. De branch wordt alleen bewaard als je op Save klikt, en wordt ook onthouden voor je volgende bezoeken.",
+   "De badge bovenaan toont nu de branch die je koos, en de commit ervan. Met de tips aan wijs je naar een knop om te zien wat hij doet."
+  ]
+ }
+}

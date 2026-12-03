@@ -1,0 +1,95 @@
+{
+ "build": {
+  "captions": [
+   [
+    "Elige tu cámara.",
+    "Empieza a escribir y elige su perfil de la lista. El nombre indica la cámara, su chip, su sensor de imagen y su Wi-Fi."
+   ],
+   [
+    "Revisa la rama y pulsa Build.",
+    "La insignia muestra la rama de thingino y el commit exacto que se va a compilar."
+   ],
+   [
+    "Tu compilación espera su turno.",
+    "Las compilaciones se ejecutan en GitHub, de seis en seis. La página muestra tu lugar en la cola."
+   ],
+   [
+    "Se compila, de 20 a 40 minutos.",
+    "Aquí va acelerado. Deja la página abierta, o ciérrala y vuelve más tarde: recuerda tu compilación."
+   ],
+   [
+    "Descarga la imagen.",
+    "Sigue disponible durante una hora más o menos y luego se elimina. Build another empieza de nuevo."
+   ]
+  ],
+  "lines": [
+   "Para compilar thingino para tu cámara, empieza por su perfil. Haz clic en el cuadro de la cámara y empieza a escribir: la lista se reduce a medida que escribes. El nombre de un perfil indica la cámara, su chip, su sensor de imagen y su Wi-Fi, así que elige el que coincida con la tuya.",
+   "La insignia de arriba muestra la rama de thingino, y el commit exacto, desde la que se compilará tu imagen. Cuando la cámara sea la correcta, haz clic en Build.",
+   "Las compilaciones se ejecutan en GitHub, de seis en seis, así que la tuya puede tener que esperar su turno. La página muestra tu lugar en la cola.",
+   "Luego se compila, de 20 a 40 minutos. Aquí va acelerado. No hace falta que mires: cierra la página y vuelve más tarde, y tu compilación seguirá ahí.",
+   "Cuando esté lista, haz clic en Download .bin para guardar la imagen. Se conserva una hora más o menos y luego se elimina, así que descárgala pronto. Build another empieza de nuevo."
+  ]
+ },
+ "failed": {
+  "captions": [
+   [
+    "A veces una compilación falla.",
+    "Eliges la cámara y compilas como siempre, pero la compilación en GitHub se detiene con un error."
+   ],
+   [
+    "Build failed.",
+    "Muchas veces es un problema pasajero, y volver a intentarlo funciona. Una compilación fallida cuenta igualmente para tus dos compilaciones por hora."
+   ],
+   [
+    "Try again.",
+    "Tu cámara sigue rellenada. Build empieza una compilación nueva: una fallida nunca se reutiliza."
+   ],
+   [
+    "Esta vez está lista.",
+    "¿Sigue fallando? Prueba la otra rama en Settings, o pregunta en el Discord o Telegram de thingino."
+   ]
+  ],
+  "lines": [
+   "A veces una compilación falla. Eliges la cámara y haces clic en Build como siempre, pero la compilación en GitHub se detiene con un error.",
+   "Entonces la página dice Build failed. Muchas veces es un problema pasajero, y volver a intentarlo funciona. Ten en cuenta que una compilación fallida cuenta igualmente para tus dos compilaciones por hora.",
+   "Haz clic en Try again. Tu cámara sigue rellenada, así que haz clic en Build. Esto inicia una compilación nueva: una fallida nunca se reutiliza.",
+   "Esta vez está lista para descargar. Si una cámara sigue fallando, prueba la otra rama en Settings, o pide ayuda en el Discord o Telegram de thingino."
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "Settings: el engranaje de arriba.",
+    "Ahí hay tres cosas: el idioma de la página, la rama desde la que compilar y las pistas de ayuda."
+   ],
+   [
+    "Language.",
+    "La página elige el idioma de tu navegador. Elige otro aquí y la página cambia al instante."
+   ],
+   [
+    "La rama de thingino.",
+    "La rama de thingino desde la que se compila tu firmware. master es la predeterminada. La lista de cámaras cambia según la rama."
+   ],
+   [
+    "Show help hints.",
+    "Actívalas y, al señalar cualquier control, se explica qué hace."
+   ],
+   [
+    "Save o Cancel.",
+    "El idioma y las pistas cambian en cuanto los eliges. La rama solo se guarda con Save, también para tus próximas visitas."
+   ],
+   [
+    "La insignia sigue a la rama.",
+    "Con las pistas activadas, señala un control para ver qué hace."
+   ]
+  ],
+  "lines": [
+   "Los ajustes del image builder están tras el engranaje de arriba de la página. Hay tres: el idioma de la página, la rama desde la que compilar y las pistas de ayuda.",
+   "La página arranca en el idioma de tu navegador. Elige otro aquí y la página cambia enseguida.",
+   "Después, la rama de thingino desde la que se compila tu firmware. master es la predeterminada. La lista de cámaras cambia según la rama que elijas.",
+   "Activa las pistas de ayuda y, al señalar cualquier control, se explica qué hace.",
+   "El idioma y las pistas cambian en cuanto los eliges. La rama solo se guarda cuando haces clic en Save, y se recuerda también para tus próximas visitas.",
+   "La insignia de arriba ahora muestra la rama que elegiste, y su commit. Con las pistas activadas, señala un control para ver qué hace."
+  ]
+ }
+}

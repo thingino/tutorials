@@ -1,0 +1,377 @@
+{
+ "en": {
+  "play": "Play",
+  "pause": "Pause",
+  "replay": "Replay",
+  "mute": "Mute",
+  "unmute": "Unmute",
+  "subtitles": "Subtitles",
+  "off": "Off",
+  "hint": "Paused: the page in the frame is live. Try it yourself.",
+  "back": "image builder tutorials",
+  "titles": {
+   "build": [
+    "Build an image",
+    "from picking the camera to the downloaded file"
+   ],
+   "failed": [
+    "When a build fails",
+    "and trying again"
+   ],
+   "settings": [
+    "The settings",
+    "language, branch and help hints"
+   ]
+  }
+ },
+ "es": {
+  "play": "Reproducir",
+  "pause": "Pausa",
+  "replay": "Repetir",
+  "mute": "Silenciar",
+  "unmute": "Activar sonido",
+  "subtitles": "Subtítulos",
+  "off": "No",
+  "hint": "En pausa: la página del marco es real. Pruébala tú mismo.",
+  "back": "tutoriales del image builder",
+  "titles": {
+   "build": [
+    "Compilar una imagen",
+    "desde elegir la cámara hasta el archivo descargado"
+   ],
+   "failed": [
+    "Cuando una compilación falla",
+    "y volver a intentarlo"
+   ],
+   "settings": [
+    "Los ajustes",
+    "idioma, rama y pistas de ayuda"
+   ]
+  }
+ },
+ "pt": {
+  "play": "Reproduzir",
+  "pause": "Pausar",
+  "replay": "Repetir",
+  "mute": "Silenciar",
+  "unmute": "Ativar som",
+  "subtitles": "Legendas",
+  "off": "Desligado",
+  "hint": "Em pausa: a página no quadro está funcionando. Experimente você mesmo.",
+  "back": "tutoriais do image builder",
+  "titles": {
+   "build": [
+    "Compilar uma imagem",
+    "da escolha da câmera até o arquivo baixado"
+   ],
+   "failed": [
+    "Quando um build falha",
+    "e como tentar de novo"
+   ],
+   "settings": [
+    "As configurações",
+    "idioma, branch e dicas de ajuda"
+   ]
+  }
+ },
+ "it": {
+  "play": "Riproduci",
+  "pause": "Pausa",
+  "replay": "Rivedi",
+  "mute": "Muto",
+  "unmute": "Audio",
+  "subtitles": "Sottotitoli",
+  "off": "No",
+  "hint": "In pausa: la pagina nel riquadro è attiva. Provala tu stesso.",
+  "back": "tutorial dell'image builder",
+  "titles": {
+   "build": [
+    "Compilare un'immagine",
+    "dalla scelta della telecamera al file scaricato"
+   ],
+   "failed": [
+    "Quando un build fallisce",
+    "e riprovare"
+   ],
+   "settings": [
+    "Le impostazioni",
+    "lingua, branch e suggerimenti"
+   ]
+  }
+ },
+ "fr": {
+  "play": "Lecture",
+  "pause": "Pause",
+  "replay": "Rejouer",
+  "mute": "Muet",
+  "unmute": "Son",
+  "subtitles": "Sous-titres",
+  "off": "Aucun",
+  "hint": "En pause : la page dans le cadre est bien réelle. Essayez-la vous-même.",
+  "back": "tutoriels de l’image builder",
+  "titles": {
+   "build": [
+    "Compiler une image",
+    "du choix de la caméra au fichier téléchargé"
+   ],
+   "failed": [
+    "Quand un build échoue",
+    "et comment réessayer"
+   ],
+   "settings": [
+    "Les réglages",
+    "langue, branche et astuces d’aide"
+   ]
+  }
+ },
+ "de": {
+  "play": "Abspielen",
+  "pause": "Pause",
+  "replay": "Neustart",
+  "mute": "Stumm",
+  "unmute": "Ton an",
+  "subtitles": "Untertitel",
+  "off": "Aus",
+  "hint": "Pausiert: Die Seite im Rahmen ist live. Probier sie einfach aus.",
+  "back": "Image-Builder-Tutorials",
+  "titles": {
+   "build": [
+    "Ein Image bauen",
+    "von der Kameraauswahl bis zur heruntergeladenen Datei"
+   ],
+   "failed": [
+    "Wenn ein Build fehlschlägt",
+    "und der neue Versuch"
+   ],
+   "settings": [
+    "Die Einstellungen",
+    "Sprache, Branch und Hilfehinweise"
+   ]
+  }
+ },
+ "nl": {
+  "play": "Afspelen",
+  "pause": "Pauze",
+  "replay": "Opnieuw",
+  "mute": "Dempen",
+  "unmute": "Geluid aan",
+  "subtitles": "Ondertitels",
+  "off": "Uit",
+  "hint": "Gepauzeerd: de pagina in het kader is live. Probeer het zelf.",
+  "back": "image-builder-tutorials",
+  "titles": {
+   "build": [
+    "Een image bouwen",
+    "van de camera kiezen tot het gedownloade bestand"
+   ],
+   "failed": [
+    "Als een build mislukt",
+    "en het opnieuw proberen"
+   ],
+   "settings": [
+    "De instellingen",
+    "taal, branch en hulptips"
+   ]
+  }
+ },
+ "pl": {
+  "play": "Odtwórz",
+  "pause": "Pauza",
+  "replay": "Od nowa",
+  "mute": "Wycisz",
+  "unmute": "Włącz dźwięk",
+  "subtitles": "Napisy",
+  "off": "Wył.",
+  "hint": "Pauza: strona w ramce działa naprawdę. Śmiało, kliknij.",
+  "back": "samouczki image buildera",
+  "titles": {
+   "build": [
+    "Budowanie obrazu",
+    "od wyboru kamery do pobranego pliku"
+   ],
+   "failed": [
+    "Gdy build się nie udaje",
+    "i ponowna próba"
+   ],
+   "settings": [
+    "Ustawienia",
+    "język, branch i podpowiedzi"
+   ]
+  }
+ },
+ "ru": {
+  "play": "Пуск",
+  "pause": "Пауза",
+  "replay": "Заново",
+  "mute": "Выкл. звук",
+  "unmute": "Звук",
+  "subtitles": "Субтитры",
+  "off": "Выкл.",
+  "hint": "Пауза: страница в рамке работает по-настоящему. Попробуйте сами.",
+  "back": "уроки по image builder",
+  "titles": {
+   "build": [
+    "Сборка образа",
+    "от выбора камеры до скачанного файла"
+   ],
+   "failed": [
+    "Когда сборка не удаётся",
+    "и повторная попытка"
+   ],
+   "settings": [
+    "Настройки",
+    "язык, ветка и подсказки"
+   ]
+  }
+ },
+ "uk": {
+  "play": "Грати",
+  "pause": "Пауза",
+  "replay": "Знову",
+  "mute": "Вимк. звук",
+  "unmute": "Звук",
+  "subtitles": "Субтитри",
+  "off": "Вимк.",
+  "hint": "Пауза: сторінка в рамці справжня. Спробуйте самі.",
+  "back": "уроки з image builder",
+  "titles": {
+   "build": [
+    "Збірка образу",
+    "від вибору камери до завантаженого файлу"
+   ],
+   "failed": [
+    "Коли збірка не вдається",
+    "і повторна спроба"
+   ],
+   "settings": [
+    "Налаштування",
+    "мова, гілка і підказки"
+   ]
+  }
+ },
+ "tr": {
+  "play": "Oynat",
+  "pause": "Duraklat",
+  "replay": "Tekrar",
+  "mute": "Sessiz",
+  "unmute": "Sesli",
+  "subtitles": "Altyazı",
+  "off": "Kapalı",
+  "hint": "Duraklatıldı: çerçevedeki sayfa canlı. Kendin dene.",
+  "back": "image builder eğitimleri",
+  "titles": {
+   "build": [
+    "İmaj derleme",
+    "kamerayı seçmekten indirilen dosyaya kadar"
+   ],
+   "failed": [
+    "Bir derleme başarısız olunca",
+    "ve tekrar deneme"
+   ],
+   "settings": [
+    "Ayarlar",
+    "dil, branch ve yardım ipuçları"
+   ]
+  }
+ },
+ "ar": {
+  "play": "تشغيل",
+  "pause": "إيقاف مؤقت",
+  "replay": "إعادة",
+  "mute": "كتم",
+  "unmute": "إلغاء الكتم",
+  "subtitles": "الترجمة",
+  "off": "إيقاف",
+  "hint": "متوقف مؤقتًا: الصفحة داخل الإطار تعمل فعليًا. جرّبها بنفسك.",
+  "back": "دروس image builder",
+  "titles": {
+   "build": [
+    "بناء image",
+    "من اختيار الكاميرا إلى الملف المنزَّل"
+   ],
+   "failed": [
+    "حين يفشل البناء",
+    "وإعادة المحاولة"
+   ],
+   "settings": [
+    "الإعدادات",
+    "اللغة والفرع وتلميحات المساعدة"
+   ]
+  }
+ },
+ "zh-CN": {
+  "play": "播放",
+  "pause": "暂停",
+  "replay": "重播",
+  "mute": "静音",
+  "unmute": "取消静音",
+  "subtitles": "字幕",
+  "off": "关闭",
+  "hint": "已暂停：框内的页面是真实可用的，快自己点点看。",
+  "back": "image builder 教程",
+  "titles": {
+   "build": [
+    "构建镜像",
+    "从选择摄像头到下载文件"
+   ],
+   "failed": [
+    "构建失败时",
+    "以及重试"
+   ],
+   "settings": [
+    "设置",
+    "语言、分支和帮助提示"
+   ]
+  }
+ },
+ "ja": {
+  "play": "再生",
+  "pause": "一時停止",
+  "replay": "もう一度",
+  "mute": "ミュート",
+  "unmute": "ミュート解除",
+  "subtitles": "字幕",
+  "off": "オフ",
+  "hint": "一時停止中：フレーム内のページは実際に動きます。自由に操作してみてください。",
+  "back": "image builder チュートリアル",
+  "titles": {
+   "build": [
+    "イメージをビルドする",
+    "カメラ選びからダウンロードまで"
+   ],
+   "failed": [
+    "ビルドが失敗したとき",
+    "やり直し方"
+   ],
+   "settings": [
+    "設定",
+    "言語、ブランチ、ヘルプヒント"
+   ]
+  }
+ },
+ "ko": {
+  "play": "재생",
+  "pause": "일시정지",
+  "replay": "다시",
+  "mute": "음소거",
+  "unmute": "소리 켜기",
+  "subtitles": "자막",
+  "off": "끄기",
+  "hint": "일시정지: 프레임 안의 페이지는 실제로 작동해요. 직접 눌러 보세요.",
+  "back": "image builder 튜토리얼",
+  "titles": {
+   "build": [
+    "이미지 빌드하기",
+    "카메라 고르기부터 파일 다운로드까지"
+   ],
+   "failed": [
+    "빌드가 실패했을 때",
+    "그리고 다시 시도하기"
+   ],
+   "settings": [
+    "설정",
+    "언어, 브랜치, 도움말 힌트"
+   ]
+  }
+ }
+}

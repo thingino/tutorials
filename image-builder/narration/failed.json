@@ -1,5 +1,4 @@
 {
- "draft": true,
  "lines": [
   "Sometimes a build fails. You pick the camera and click Build as usual, but the build on GitHub stops with an error.",
   "The page then says Build failed. Often it's a passing problem, and trying again works. Keep in mind that a failed build still counts towards your two builds an hour.",

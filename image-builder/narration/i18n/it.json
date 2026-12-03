@@ -1,0 +1,95 @@
+{
+ "build": {
+  "captions": [
+   [
+    "Scegli la tua telecamera.",
+    "Inizia a scrivere e scegli il suo profilo dall'elenco. Il nome indica la telecamera, il suo chip, il suo sensore d'immagine e il suo Wi-Fi."
+   ],
+   [
+    "Controlla il branch, poi Build.",
+    "Il badge mostra il branch di thingino e l'esatto commit che verrà compilato."
+   ],
+   [
+    "Il tuo build aspetta il suo turno.",
+    "I build girano su GitHub, sei alla volta. La pagina mostra la tua posizione in coda."
+   ],
+   [
+    "Si compila, per 20-40 minuti.",
+    "Qui è accelerato. Tieni la pagina aperta, oppure chiudila e torna più tardi: si ricorda del tuo build."
+   ],
+   [
+    "Scarica l'immagine.",
+    "Resta disponibile per circa un'ora, poi viene rimossa. Build another ricomincia da capo."
+   ]
+  ],
+  "lines": [
+   "Per compilare thingino per la tua telecamera, parti dal suo profilo. Clicca sulla casella della telecamera e inizia a scrivere: l'elenco si restringe mentre scrivi. Il nome di un profilo indica la telecamera, il suo chip, il suo sensore d'immagine e il suo Wi-Fi, quindi scegli quello che corrisponde alla tua.",
+   "Il badge in alto mostra il branch di thingino, e l'esatto commit, da cui verrà compilata la tua immagine. Quando la telecamera è quella giusta, clicca su Build.",
+   "I build girano su GitHub, sei alla volta, quindi il tuo potrebbe dover aspettare il suo turno. La pagina mostra la tua posizione in coda.",
+   "Poi si compila, per 20-40 minuti. Qui è accelerato. Non devi stare a guardare: chiudi la pagina e torna più tardi, e il tuo build sarà ancora lì.",
+   "Quando è pronta, clicca su Download .bin per salvare l'immagine. Resta disponibile per circa un'ora, poi viene rimossa, quindi scaricala presto. Build another ricomincia da capo."
+  ]
+ },
+ "failed": {
+  "captions": [
+   [
+    "A volte un build fallisce.",
+    "Scegli la telecamera e avvii il build come al solito, ma il build su GitHub si ferma con un errore."
+   ],
+   [
+    "Build failed.",
+    "Spesso è un problema passeggero, e riprovare funziona. Un build fallito conta comunque nei tuoi due build all'ora."
+   ],
+   [
+    "Try again.",
+    "La tua telecamera è ancora compilata nel campo. Build avvia un build nuovo: uno fallito non viene mai riutilizzato."
+   ],
+   [
+    "Questa volta è pronta.",
+    "Continua a fallire? Prova l'altro branch in Settings, oppure chiedi nel Discord o nel Telegram di thingino."
+   ]
+  ],
+  "lines": [
+   "A volte un build fallisce. Scegli la telecamera e clicchi su Build come al solito, ma il build su GitHub si ferma con un errore.",
+   "La pagina allora dice Build failed. Spesso è un problema passeggero, e riprovare funziona. Tieni presente che un build fallito conta comunque nei tuoi due build all'ora.",
+   "Clicca su Try again. La tua telecamera è ancora inserita, quindi clicca su Build. Parte un build nuovo: uno fallito non viene mai riutilizzato.",
+   "Questa volta è pronta da scaricare. Se una telecamera continua a fallire, prova l'altro branch in Settings, oppure chiedi aiuto nel Discord o nel Telegram di thingino."
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "Settings: l'ingranaggio in alto.",
+    "Lì ci sono tre cose: la lingua della pagina, il branch da cui compilare e i suggerimenti."
+   ],
+   [
+    "Language.",
+    "La pagina sceglie la lingua del tuo browser. Scegline un'altra qui, e la pagina cambia subito."
+   ],
+   [
+    "Il branch di thingino.",
+    "Da quale branch di thingino viene compilato il tuo firmware. master è quello predefinito. L'elenco delle telecamere cambia in base al branch."
+   ],
+   [
+    "Show help hints.",
+    "Attivali, e puntando su un controllo qualsiasi ti spiega cosa fa."
+   ],
+   [
+    "Save o Cancel.",
+    "Lingua e suggerimenti cambiano appena li imposti. Il branch viene tenuto solo con Save, anche per le tue prossime visite."
+   ],
+   [
+    "Il badge segue il branch.",
+    "Con i suggerimenti attivi, punta su un controllo per vedere cosa fa."
+   ]
+  ],
+  "lines": [
+   "Le impostazioni dell'image builder sono dietro l'ingranaggio in alto nella pagina. Sono tre: la lingua della pagina, il branch da cui compilare e i suggerimenti.",
+   "La pagina parte nella lingua del tuo browser. Scegline un'altra qui, e la pagina cambia subito.",
+   "Poi, il branch di thingino da cui viene compilato il tuo firmware. master è quello predefinito. L'elenco delle telecamere cambia in base al branch che scegli.",
+   "Attiva i suggerimenti, e puntando su un controllo qualsiasi ti spiega cosa fa.",
+   "Lingua e suggerimenti cambiano appena li imposti. Il branch viene tenuto solo quando clicchi su Save, e viene ricordato anche per le tue prossime visite.",
+   "Il badge in alto ora mostra il branch che hai scelto, e il suo commit. Con i suggerimenti attivi, punta su un controllo per vedere cosa fa."
+  ]
+ }
+}

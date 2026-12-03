@@ -1,0 +1,95 @@
+{
+ "build": {
+  "captions": [
+   [
+    "Choisissez votre caméra.",
+    "Commencez à taper et choisissez son profil dans la liste. Le nom indique la caméra, sa puce, son capteur d’image et son Wi-Fi."
+   ],
+   [
+    "Vérifiez la branche, puis Build.",
+    "Le badge affiche la branche de thingino et le commit exact qui sera compilé."
+   ],
+   [
+    "Votre build attend son tour.",
+    "Les builds tournent sur GitHub, six à la fois. La page affiche votre place dans la file d’attente."
+   ],
+   [
+    "Il compile, pendant 20 à 40 minutes.",
+    "Accéléré ici. Gardez la page ouverte, ou fermez-la et revenez plus tard : elle se souvient de votre build."
+   ],
+   [
+    "Téléchargez l’image.",
+    "Elle reste disponible environ une heure, puis elle est supprimée. Build another repart de zéro."
+   ]
+  ],
+  "lines": [
+   "Pour compiler thingino pour votre caméra, commencez par son profil. Cliquez sur la case de la caméra et commencez à taper : la liste se réduit au fur et à mesure. Le nom d’un profil indique la caméra, sa puce, son capteur d’image et son Wi-Fi, alors choisissez celui qui correspond à la vôtre.",
+   "Le badge en haut affiche la branche de thingino, et le commit exact, à partir desquels votre image sera compilée. Quand la caméra est la bonne, cliquez sur Build.",
+   "Les builds tournent sur GitHub, six à la fois, donc le vôtre peut devoir attendre son tour. La page affiche votre place dans la file d’attente.",
+   "Ensuite il compile, pendant 20 à 40 minutes. Ici, c’est accéléré. Pas besoin de regarder : fermez la page et revenez plus tard, votre build sera toujours là.",
+   "Quand elle est prête, cliquez sur Download .bin pour enregistrer l’image. Elle est conservée environ une heure, puis supprimée, alors téléchargez-la vite. Build another repart de zéro."
+  ]
+ },
+ "failed": {
+  "captions": [
+   [
+    "Parfois un build échoue.",
+    "Vous choisissez la caméra et lancez le build comme d’habitude, mais le build sur GitHub s’arrête avec une erreur."
+   ],
+   [
+    "Build failed.",
+    "C’est souvent un problème passager, et réessayer fonctionne. Un build échoué compte quand même dans vos deux builds par heure."
+   ],
+   [
+    "Try again.",
+    "Votre caméra est toujours renseignée. Build lance un nouveau build : un build échoué n’est jamais réutilisé."
+   ],
+   [
+    "Cette fois, c’est prêt.",
+    "Ça échoue encore ? Essayez l’autre branche dans Settings, ou demandez sur le Discord ou le Telegram de thingino."
+   ]
+  ],
+  "lines": [
+   "Parfois un build échoue. Vous choisissez la caméra et cliquez sur Build comme d’habitude, mais le build sur GitHub s’arrête avec une erreur.",
+   "La page affiche alors Build failed. C’est souvent un problème passager, et réessayer fonctionne. Gardez en tête qu’un build échoué compte quand même dans vos deux builds par heure.",
+   "Cliquez sur Try again. Votre caméra est toujours renseignée, alors cliquez sur Build. Cela lance un nouveau build : un build échoué n’est jamais réutilisé.",
+   "Cette fois, il est prêt à télécharger. Si une caméra échoue sans cesse, essayez l’autre branche dans Settings, ou demandez de l’aide sur le Discord ou le Telegram de thingino."
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "Settings : la roue dentée en haut.",
+    "Trois choses s’y trouvent : la langue de la page, la branche à compiler et les astuces d’aide."
+   ],
+   [
+    "Language.",
+    "La page choisit la langue de votre navigateur. Choisissez-en une autre ici, et la page change aussitôt."
+   ],
+   [
+    "La branche de thingino.",
+    "La branche de thingino à partir de laquelle votre firmware est compilé. master est la branche par défaut. La liste des caméras change selon la branche."
+   ],
+   [
+    "Show help hints.",
+    "Activez-les, et en pointant n’importe quel contrôle, la page explique son rôle."
+   ],
+   [
+    "Save ou Cancel.",
+    "La langue et les astuces changent dès que vous les réglez. La branche n’est conservée que si vous cliquez sur Save, y compris pour vos prochaines visites."
+   ],
+   [
+    "Le badge suit la branche.",
+    "Avec les astuces activées, pointez un contrôle pour voir son rôle."
+   ]
+  ],
+  "lines": [
+   "Les réglages de l’image builder se trouvent derrière la roue dentée en haut de la page. Il y en a trois : la langue de la page, la branche à compiler et les astuces d’aide.",
+   "La page démarre dans la langue de votre navigateur. Choisissez-en une autre ici, et la page change tout de suite.",
+   "Ensuite, la branche de thingino à partir de laquelle votre firmware est compilé. master est la branche par défaut. La liste des caméras change selon la branche choisie.",
+   "Activez les astuces d’aide, et en pointant n’importe quel contrôle, la page explique son rôle.",
+   "La langue et les astuces changent dès que vous les réglez. La branche n’est conservée que lorsque vous cliquez sur Save, et elle est aussi retenue pour vos prochaines visites.",
+   "Le badge en haut affiche maintenant la branche choisie, et son commit. Avec les astuces activées, pointez un contrôle pour voir son rôle."
+  ]
+ }
+}

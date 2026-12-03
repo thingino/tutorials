@@ -1,0 +1,95 @@
+{
+ "build": {
+  "captions": [
+   [
+    "Pick your camera.",
+    "Start typing and choose its profile from the list. The name gives the camera, its chip, its image sensor and its Wi-Fi."
+   ],
+   [
+    "Check the branch, then Build.",
+    "The badge shows the thingino branch and the exact commit that will be built."
+   ],
+   [
+    "Your build waits its turn.",
+    "Builds run on GitHub, six at a time. The page shows your place in the queue."
+   ],
+   [
+    "It builds, for 20 to 40 minutes.",
+    "Sped up here. Keep the page open, or close it and come back later: it remembers your build."
+   ],
+   [
+    "Download the image.",
+    "It stays available for about an hour, then it is removed. Build another starts over."
+   ]
+  ],
+  "lines": [
+   "To build thingino for your camera, start with its profile. Click the camera box and start typing: the list narrows as you type. A profile's name gives the camera, its chip, its image sensor and its Wi-Fi, so pick the one that matches yours.",
+   "The badge at the top shows the thingino branch, and the exact commit, your image will be built from. When the camera is right, click Build.",
+   "Builds run on GitHub, six at a time, so yours may wait its turn. The page shows your place in the queue.",
+   "Then it builds, for 20 to 40 minutes. Here it's sped up. You don't have to watch: close the page and come back later, and your build will still be there.",
+   "When it's ready, click Download to save the image. It's kept for about an hour, then removed, so download it soon. Build another starts over."
+  ]
+ },
+ "failed": {
+  "captions": [
+   [
+    "Sometimes a build fails.",
+    "You pick the camera and build as usual, but the build on GitHub stops with an error."
+   ],
+   [
+    "Build failed.",
+    "Often it is a passing problem, and trying again works. A failed build still counts towards your two builds an hour."
+   ],
+   [
+    "Try again.",
+    "Your camera is still filled in. Build again starts a fresh build: a failed one is never reused."
+   ],
+   [
+    "This time it is ready.",
+    "Still failing? Try the other branch in Settings, or ask in the thingino Discord or Telegram."
+   ]
+  ],
+  "lines": [
+   "Sometimes a build fails. You pick the camera and click Build as usual, but the build on GitHub stops with an error.",
+   "The page then says Build failed. Often it's a passing problem, and trying again works. Keep in mind that a failed build still counts towards your two builds an hour.",
+   "Click Try again. Your camera is still filled in, so click Build. This starts a fresh build: a failed one is never reused.",
+   "This time it's ready to download. If a camera keeps failing, try the other branch in Settings, or ask for help in the thingino Discord or Telegram."
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "Settings: the gear at the top.",
+    "Three things live there: the page's language, the branch to build from, and help hints."
+   ],
+   [
+    "Language.",
+    "The page picks your browser's language. Choose another here, and the page changes at once."
+   ],
+   [
+    "The thingino branch.",
+    "Which branch of thingino your firmware is built from. master is the default. The camera list changes to match the branch."
+   ],
+   [
+    "Help hints.",
+    "Switch them on, and pointing at any control explains what it does."
+   ],
+   [
+    "Save, or Cancel.",
+    "Language and hints change as soon as you set them. The branch is kept only when you Save, for your next visits too."
+   ],
+   [
+    "The badge follows the branch.",
+    "With hints on, point at a control to see what it does."
+   ]
+  ],
+  "lines": [
+   "The image builder's settings are behind the gear at the top of the page. There are three: the page's language, the branch to build from, and help hints.",
+   "The page starts in your browser's language. Pick another one here, and the page changes right away.",
+   "Next, the thingino branch your firmware is built from. Master is the default. The list of cameras changes to match the branch you pick.",
+   "Switch on help hints, and pointing at any control explains what it does.",
+   "Language and hints change as soon as you set them. The branch is kept only when you click Save, and it's remembered for your next visits too.",
+   "The badge at the top now shows the branch you picked, and its commit. With hints on, point at a control to see what it does."
+  ]
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "setup": {
+  "captions": [
+   [
+    "Zainstaluj go raz, z przeglądarki.",
+    "Podłącz backpack do komputera. W Chrome lub Edge otwórz Adafruit WebSerial ESPTool, kliknij „Connect” i wybierz jego port."
+   ],
+   [
+    "Wybierz obraz i kliknij Program.",
+    "thingino-backpack-<chip>.bin ze strony wydań, offset 0. Gdy skończy, naciśnij reset na płytce. Kolejne aktualizacje idą przez Wi-Fi."
+   ],
+   [
+    "Dołącz do jego Wi-Fi.",
+    "Bez zapisanej sieci otwiera sieć THINGINO-BACKPACK-xxxx. Połącz się z niej z telefonu lub laptopa."
+   ],
+   [
+    "Wybierz swoją sieć i wpisz hasło.",
+    "Strona konfiguracji otworzy się sama (albo wejdź na 172.16.0.1). Kliknij „Save and restart”, a backpack uruchomi się ponownie i dołączy do Twojej sieci."
+   ],
+   [
+    "Potem otwórz go po nazwie.",
+    "http://thingino-backpack.local/: zasilanie kamery, pin rozruchowy i USB oraz polecenia do wgrywania firmware i dostępu do konsoli."
+   ]
+  ],
+  "lines": [
+   "Nowy backpack wymaga jednorazowej instalacji firmware, a zrobisz to z przeglądarki. Podłącz płytkę do komputera kablem USB. W Chrome lub Edge otwórz Adafruit WebSerial ESPTool, kliknij „Connect” i wybierz port płytki z listy.",
+   "Teraz wybierz obraz firmware pobrany ze strony wydań, pasujący do układu Twojej płytki. Zostaw offset na zero i kliknij „Program”. Trwa to kilka sekund. Gdy skończy, naciśnij przycisk reset na płytce. Robisz to tylko raz: późniejsze aktualizacje idą przez Wi-Fi.",
+   "Backpack bez zapisanej sieci uruchamia własne Wi-Fi o nazwie THINGINO-BACKPACK-, a po niej cztery znaki. Połącz się z nim z telefonu lub laptopa.",
+   "Strona konfiguracji otwiera się sama. Wybierz domową sieć z listy, wpisz hasło i kliknij „Save and restart”. Backpack uruchomi się ponownie i dołączy do Twojej sieci.",
+   "Gdy jesteś już w swojej sieci, otwórz w przeglądarce thingino-backpack.local. To strona backpacka: wszystko, czego potrzebujesz, żeby zasilać kamerę, wgrywać firmware i z nią rozmawiać."
+  ]
+ },
+ "tour": {
+  "captions": [
+   [
+    "Camera: zasilanie, pin rozruchowy i USB.",
+    "Zrestartuj zasilanie kamery, wprowadź ją w bootrom i skopiuj polecenie, które wgrywa firmware przez ten backpack."
+   ],
+   [
+    "Terminal: konsola kamery w przeglądarce.",
+    "Kliknij „Connect”, kliknij terminal i pisz. Do trzech UART-ów, każdy także na własnym porcie sieciowym."
+   ],
+   [
+    "Boot log: konsola od pierwszej chwili zasilania.",
+    "Nagrywany przy każdym włączeniu kamery, tak długo, jak ustawisz. Skopiuj go lub pobierz."
+   ],
+   [
+    "Flash chip: odczyt i zapis pamięci flash przez klips.",
+    "Dla kamery, która w ogóle nie startuje: flashrom przez sieć, z rysunkiem połączeń dla Twojej płytki."
+   ],
+   [
+    "Wiring: który pin dokąd idzie.",
+    "Schemat wyprowadzeń dla Twojej płytki backpack. Wybierz płytkę u góry."
+   ],
+   [
+    "Settings: konsole, start, Wi-Fi i aktualizacje.",
+    "Nazwij UART-y, wybierz, co ma robić kamera po starcie backpacka, i zaktualizuj backpack przez Wi-Fi."
+   ]
+  ],
+  "lines": [
+   "Karta Camera służy do sterowania samą kamerą. Włącz lub wyłącz jej zasilanie, przytrzymaj pin rozruchowy albo kliknij „Enter bootrom”, żeby zrobić jedno i drugie we właściwej kolejności. Strona podaje też polecenie, które wgrywa firmware do kamery przez ten backpack.",
+   "Karta Terminal to konsola kamery, prosto w przeglądarce. Kliknij „Connect” i zobaczysz wszystko, co kamera wypisuje podczas startu. Kliknij w terminalu, żeby pisać.",
+   "Karta Boot log nagrywa konsolę od pierwszej chwili, gdy kamera dostaje zasilanie, więc nigdy nie przegapisz początku startu. Wybierz, jak długo ma nagrywać, potem skopiuj lub pobierz log.",
+   "Karta Flash chip jest dla kamery, która w ogóle nie startuje. Z klipsem założonym na układ flash kamery możesz go czytać i zapisywać bezpośrednio przez sieć. Rysunek pokazuje, który przewód klipsa idzie do którego pinu.",
+   "Karta Wiring pokazuje wszystkie połączenia dla Twojej płytki backpack. Jeśli masz inną płytkę, wybierz ją u góry, a rysunek się zmieni.",
+   "Karta Settings jest do całej reszty: nazwij konsole, wybierz, czy kamera ma startować normalnie, czy wchodzić w bootrom po uruchomieniu backpacka, sprawdź sygnał Wi-Fi i zaktualizuj sam backpack."
+  ]
+ },
+ "clip": {
+  "captions": [
+   [
+    "Podłącz adapter klipsa do backpacka.",
+    "Siedem przewodów, po jednym na każdy pin układu. Pin 3, WP, zostaje niepodłączony."
+   ],
+   [
+    "Znajdź układ flash kamery. Upewnij się, że to flash.",
+    "Sprawdź obie strony płytki i nie spiesz się. Inne układy też mają 8 pinów: przeczytaj oznaczenie. W układzie flash jest w nim 25, np. W25Q128 lub XM25QH64."
+   ],
+   [
+    "Odłącz kamerę, potem znajdź pin 1.",
+    "Kamera musi być bez zasilania, gdy zakładasz klips. Backpack może zostać włączony: nie rusza pinów klipsa, dopóki nie ruszy flashrom. Kropka w rogu układu oznacza pin 1."
+   ],
+   [
+    "Załóż klips, czerwony przewód na pin 1.",
+    "Rozchyl klips, nałóż go prosto z góry na układ i puść. Sprawdź czerwony przewód: odwrócony klips zwiera zasilanie backpacka, gdy zacznie się wgrywanie."
+   ],
+   [
+    "Karta Flash chip pokazuje to samo połączenie.",
+    "Narysowane dla Twojej płytki, pin po pinie: otwórz ją i porównaj swoje przewody."
+   ],
+   [
+    "VCC: kto zasila układ podczas wgrywania?",
+    "From the backpack: kamera zostaje odłączona, a układ zasila backpack. Odczyt to same FF albo 00? Wybierz From the camera: kamera jest zasilana, a backpack trzyma ją w bootrom."
+   ],
+   [
+    "HOLD: Driven high czy Left alone?",
+    "Driven high pasuje do większości układów. Układy w trybie quad używają tego pinu do danych: wybierz Left alone. Nie znaleziono układu? Spróbuj drugiego ustawienia."
+   ],
+   [
+    "Skopiuj polecenie flashrom.",
+    "Zawiera adres tego backpacka. flashrom 1.4.0 lub nowszy, na dowolnym komputerze w Twojej sieci."
+   ],
+   [
+    "Zrób kopię układu dwa razy i porównaj.",
+    "-r czyta cały układ do pliku. Odczytaj go jeszcze raz, potem porównaj oba pliki przez sha256sum: ten sam hash dwa razy oznacza dobrą kopię i klips, który trzyma każdą nóżkę."
+   ],
+   [
+    "Potem wgraj thingino.",
+    "-w kasuje, zapisuje i sprawdza. VERIFIED oznacza, że układ zawiera dokładnie Twój obraz."
+   ]
+  ],
+  "lines": [
+   "Gdy kamera w ogóle nie startuje, możesz przepisać jej układ flash bezpośrednio, za pomocą klipsa. Najpierw podłącz adapter klipsa do backpacka: siedem przewodów, po jednym na każdy pin układu. Pin 3, ochrona zapisu (WP), zostaje niepodłączony.",
+   "Teraz znajdź układ flash kamery. To mały układ z ośmioma nóżkami, często blisko procesora, a czasem na spodzie płytki. Nie spiesz się: inne układy też mają osiem nóżek. Przeczytaj oznaczenie. W układzie flash zwykle jest w nim 25.",
+   "Odłącz kamerę, zanim założysz klips: musi być bez zasilania. Backpack może zostać włączony, bo nie rusza pinów klipsa, dopóki nie ruszy flashrom. Potem znajdź pin 1: oznacza go kropka w rogu układu.",
+   "Rozchyl klips, nałóż go prosto z góry na układ i puść, z czerwonym przewodem na pinie 1. Sprawdź dwa razy: odwrócony klips zwiera zasilanie backpacka, gdy zacznie się wgrywanie.",
+   "Karta Flash chip w backpacku pokazuje to samo połączenie, narysowane dla Twojej płytki. Porównaj z nim swoje przewody.",
+   "Teraz, kto zasila układ. Zwykle wybiera się From the backpack, przy odłączonej kamerze. Jeśli odczyt to same FF albo same 00, wybierz zamiast tego From the camera. Wtedy kamera jest zasilana, a backpack trzyma ją w bootrom, więc nie rusza układu.",
+   "Potem pin HOLD. Driven high pasuje do większości układów. Układ w trybie quad używa tego pinu do danych, więc wybierz Left alone. Jeśli nie znaleziono układu, spróbuj drugiego ustawienia.",
+   "Skopiuj polecenie flashrom. Ma już w sobie adres tego backpacka. Uruchom je na dowolnym komputerze w swojej sieci, z flashrom 1.4 lub nowszym.",
+   "Zanim cokolwiek zapiszesz, zrób kopię układu. Odczytaj go do pliku, potem jeszcze raz do drugiego pliku i porównaj oba przez sha256sum. Jeśli oba hashe się zgadzają, kopia jest dobra, a klips trzyma każdą nóżkę.",
+   "Teraz wgraj thingino. flashrom kasuje układ, zapisuje obraz i odczytuje go z powrotem, żeby sprawdzić. Gdy napisze verified, układ zawiera dokładnie Twój obraz."
+  ]
+ }
+}

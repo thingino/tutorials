@@ -1,0 +1,125 @@
+{
+ "setup": {
+  "captions": [
+   [
+    "Eén keer installeren, vanuit de browser.",
+    "Sluit de backpack aan op een computer. Open in Chrome of Edge de Adafruit WebSerial ESPTool, klik op “Connect” en kies de poort."
+   ],
+   [
+    "Kies de image en klik op Program.",
+    "thingino-backpack-<chip>.bin van de releases-pagina, offset 0. Druk daarna op de resetknop van het bordje. Latere updates gaan via Wi-Fi."
+   ],
+   [
+    "Maak verbinding met zijn Wi-Fi.",
+    "Zonder opgeslagen netwerk opent hij THINGINO-BACKPACK-xxxx. Maak verbinding met je telefoon of laptop."
+   ],
+   [
+    "Kies je netwerk en voer de wachtwoordzin in.",
+    "De instelpagina opent vanzelf (of ga naar 172.16.0.1). Klik op Save, dan herstart de backpack en maakt verbinding met je netwerk."
+   ],
+   [
+    "Open hem daarna met zijn naam.",
+    "http://thingino-backpack.local/: stroom, boot-pin en USB van de camera, plus de commando’s om te flashen en bij de console te komen."
+   ]
+  ],
+  "lines": [
+   "Op een nieuwe backpack moet één keer de firmware worden geïnstalleerd, en dat kan vanuit je browser. Sluit het bordje met een USB-kabel aan op je computer. Open in Chrome of Edge de Adafruit WebSerial ESPTool, klik op Connect en kies de poort van het bordje uit de lijst.",
+   "Kies nu de firmware-image die je van de releases-pagina hebt gehaald, die bij de chip van je bordje past. Laat de offset op nul staan en klik op Program. Dat duurt een paar seconden. Als het klaar is, druk je op de resetknop van het bordje. Dit doe je maar één keer: latere updates gaan via Wi-Fi.",
+   "Een backpack zonder opgeslagen netwerk start zijn eigen Wi-Fi, met de naam THINGINO-BACKPACK- gevolgd door vier tekens. Maak er verbinding mee met je telefoon of laptop.",
+   "De instelpagina opent vanzelf. Kies je thuisnetwerk uit de lijst, typ de wachtwoordzin en tik op Save and restart. De backpack herstart en maakt verbinding met je netwerk.",
+   "Terug op je eigen netwerk open je thingino-backpack.local in een browser. Dit is de pagina van de backpack: alles wat je nodig hebt om je camera van stroom te voorzien, te flashen en ermee te praten."
+  ]
+ },
+ "tour": {
+  "captions": [
+   [
+    "Camera: stroom, boot-pin en USB.",
+    "Zet de camera uit en weer aan, zet hem in zijn bootrom en kopieer het commando dat hem via deze backpack flasht."
+   ],
+   [
+    "Terminal: de console van de camera, in de browser.",
+    "Klik op Connect, klik in de terminal en typ. Tot drie UART’s, elk ook op een eigen netwerkpoort."
+   ],
+   [
+    "Boot log: de console vanaf het eerste moment dat er stroom is.",
+    "Wordt bij elke start van de camera opgenomen, zo lang als jij instelt. Kopieer of download het."
+   ],
+   [
+    "Flash chip: de flash lezen en schrijven met een clip.",
+    "Voor een camera die helemaal niet meer start: flashrom via het netwerk, met de bedrading getekend voor jouw bordje."
+   ],
+   [
+    "Wiring: welke pin waar heen gaat.",
+    "De pinout voor jouw backpack-bordje. Kies bovenaan het bordje."
+   ],
+   [
+    "Settings: consoles, opstarten, Wi-Fi en updates.",
+    "Geef de UART’s een naam, kies wat de camera doet als de backpack start, en update de backpack via Wi-Fi."
+   ]
+  ],
+  "lines": [
+   "Op het tabblad Camera bestuur je de camera zelf. Schakel zijn stroom, houd zijn boot-pin vast, of klik op Enter bootrom om beide in de juiste volgorde te doen. De pagina geeft je ook het commando om de camera via deze backpack te flashen.",
+   "Het tabblad Terminal is de console van de camera, gewoon in de browser. Klik op Connect en je ziet alles wat de camera tijdens het opstarten print. Klik in de terminal om te typen.",
+   "Het tabblad Boot log neemt de console op vanaf het allereerste moment dat de camera stroom krijgt, zodat je het begin van een start nooit mist. Kies hoe lang er wordt opgenomen en kopieer of download de log daarna.",
+   "Het tabblad Flash chip is voor een camera die helemaal niet meer start. Met een clip op de flashchip van de camera kun je hem rechtstreeks via het netwerk lezen en schrijven. De tekening laat zien welke draad van de clip op welke pin hoort.",
+   "Het tabblad Wiring toont elke verbinding voor jouw backpack-bordje. Gebruik je een ander bordje, kies het dan bovenaan en de tekening past zich aan.",
+   "Settings is voor al het andere: de consoles een naam geven, kiezen of de camera normaal opstart of naar zijn bootrom gaat als de backpack start, het Wi-Fi-signaal controleren en de backpack zelf updaten."
+  ]
+ },
+ "clip": {
+  "captions": [
+   [
+    "Sluit de adapter van de clip aan op de backpack.",
+    "Zeven draden, een voor elke pin van de chip. Pin 3, WP, blijft onaangesloten."
+   ],
+   [
+    "Zoek de flashchip van de camera. Controleer of het echt de flash is.",
+    "Kijk aan beide kanten van het bordje en neem de tijd. Andere chips hebben ook 8 pinnen: lees de markering. Bij een flashchip staat er 25 in, zoals W25Q128 of XM25QH64."
+   ],
+   [
+    "Haal de camera van de stroom en zoek pin 1.",
+    "De camera mag geen stroom hebben als je de clip erop zet. De backpack mag aan blijven: hij laat de pins van de clip met rust tot flashrom draait. Een stipje in een hoek van de chip markeert pin 1."
+   ],
+   [
+    "Clip erop, rode draad op pin 1.",
+    "Knijp de clip open, zet hem recht naar beneden over de chip en laat los. Controleer de rode draad: een clip die verkeerd om zit sluit de voeding van de backpack kort zodra het flashen begint."
+   ],
+   [
+    "Het tabblad Flash chip toont dezelfde bedrading.",
+    "Getekend voor jouw bordje, pin voor pin: open het om je draden ermee te vergelijken."
+   ],
+   [
+    "VCC: wie voedt de chip tijdens het flashen?",
+    "From the backpack: de camera blijft uitgeplugd en de backpack voedt de chip. Lees je alleen maar FF of 00? Kies From the camera: de camera heeft stroom en de backpack houdt hem in zijn bootrom."
+   ],
+   [
+    "HOLD: Driven high of Left alone?",
+    "Driven high past bij de meeste chips. Chips in quad-modus gebruiken die pin voor data: kies Left alone. Geen chip gevonden? Probeer de andere instelling."
+   ],
+   [
+    "Kopieer het flashrom-commando.",
+    "Het bevat het adres van deze backpack. flashrom 1.4.0 of nieuwer, op elke computer in je netwerk."
+   ],
+   [
+    "Maak twee keer een back-up van de chip en vergelijk.",
+    "-r leest de hele chip in een bestand. Lees hem nog eens en vergelijk beide met sha256sum: twee keer dezelfde hash betekent een goede back-up, en een clip die elk pootje vastpakt."
+   ],
+   [
+    "Schrijf dan thingino.",
+    "-w wist, schrijft en controleert. VERIFIED betekent dat de chip nu precies jouw image bevat."
+   ]
+  ],
+  "lines": [
+   "Als een camera helemaal niet meer start, kun je zijn flashchip rechtstreeks herschrijven, met een clip. Sluit eerst de adapter van de clip aan op de backpack: zeven draden, een voor elke pin van de chip. Pin 3, de schrijfbeveiliging (WP), blijft onaangesloten.",
+   "Zoek nu de flashchip van de camera. Het is een kleine chip met acht pootjes, vaak in de buurt van de processor en soms aan de onderkant van het bordje. Neem de tijd: andere chips hebben ook acht pootjes. Lees de markering. Bij een flashchip staat er meestal 25 in.",
+   "Haal de camera van de stroom voordat je de clip erop zet: hij mag geen stroom hebben. De backpack mag aan blijven, want hij laat de pins van de clip met rust tot flashrom draait. Zoek dan pin 1: een stipje in een hoek van de chip markeert hem.",
+   "Knijp de clip open, zet hem recht naar beneden over de chip en laat los, met de rode draad op pin 1. Controleer het twee keer: een clip die verkeerd om zit sluit de voeding van de backpack kort zodra het flashen begint.",
+   "Het tabblad Flash chip van de backpack toont dezelfde bedrading, getekend voor jouw bordje. Vergelijk je draden ermee.",
+   "Dan: wie voedt de chip? From the backpack is de gebruikelijke keuze, met de camera uitgeplugd. Komt een leesactie terug als alleen FF, of alleen 00, kies dan From the camera. Dan heeft de camera stroom en houdt de backpack hem in zijn bootrom, zodat hij de chip met rust laat.",
+   "Dan de hold-pin. Driven high past bij de meeste chips. Een chip in quad-modus gebruikt die pin voor data, dus kies Left alone. Wordt er geen chip gevonden, probeer dan de andere instelling.",
+   "Kopieer het flashrom-commando. Het bevat al het adres van deze backpack. Voer het uit op een willekeurige computer in je netwerk, met flashrom 1.4 of nieuwer.",
+   "Maak een back-up van de chip voordat je iets schrijft. Lees hem in een bestand, lees hem dan nog eens in een tweede bestand en vergelijk beide met sha256sum. Als de twee hashes overeenkomen, is de back-up goed en pakt de clip elk pootje vast.",
+   "Schrijf nu thingino. flashrom wist de chip, schrijft de image en leest hem terug om te controleren. Als er verified staat, bevat de chip precies jouw image."
+  ]
+ }
+}

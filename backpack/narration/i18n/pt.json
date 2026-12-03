@@ -1,0 +1,125 @@
+{
+ "setup": {
+  "captions": [
+   [
+    "Instale uma vez só, pelo navegador.",
+    "Conecte o backpack a um computador. No Chrome ou no Edge, abra o Adafruit WebSerial ESPTool, clique em Connect e escolha a porta dele."
+   ],
+   [
+    "Escolha a imagem e clique em Program.",
+    "thingino-backpack-<chip>.bin da página de releases, offset 0. Quando terminar, aperte o reset da placa. As próximas atualizações vão por Wi-Fi."
+   ],
+   [
+    "Entre no Wi-Fi dele.",
+    "Sem nenhuma rede salva, ele cria a THINGINO-BACKPACK-xxxx. Entre por um celular ou um notebook."
+   ],
+   [
+    "Escolha sua rede e digite a senha dela.",
+    "A página de configuração abre sozinha (ou acesse 172.16.0.1). Clique em Save and restart e o backpack reinicia e entra na sua rede."
+   ],
+   [
+    "Depois abra pelo nome.",
+    "http://thingino-backpack.local/: a alimentação, o pino de boot e o USB da câmera, e os comandos para gravá-la e acessar o console dela."
+   ]
+  ],
+  "lines": [
+   "Um backpack novo precisa ter o firmware instalado uma vez, e você faz isso pelo navegador. Conecte a placa ao computador com um cabo USB. No Chrome ou no Edge, abra o Adafruit WebSerial ESPTool, clique em Connect e escolha a porta da placa na lista.",
+   "Agora escolha a imagem de firmware que você baixou da página de releases, a que corresponde ao chip da sua placa. Deixe o offset em zero e clique em Program. Leva alguns segundos. Quando terminar, aperte o botão de reset da placa. Você só faz isso uma vez: as próximas atualizações vão por Wi-Fi.",
+   "Um backpack sem nenhuma rede salva cria o próprio Wi-Fi, chamado THINGINO-BACKPACK- seguido de quatro caracteres. Entre nele pelo celular ou pelo notebook.",
+   "A página de configuração abre sozinha. Escolha sua rede de casa na lista, digite a senha e toque em Save and restart. O backpack reinicia e entra na sua rede.",
+   "De volta à sua rede, abra thingino-backpack.local no navegador. Essa é a página do backpack: tudo o que você precisa para ligar, gravar e conversar com a sua câmera."
+  ]
+ },
+ "tour": {
+  "captions": [
+   [
+    "Camera: alimentação, pino de boot e USB.",
+    "Desligue e ligue a câmera, coloque-a no bootrom e copie o comando que grava o firmware nela por este backpack."
+   ],
+   [
+    "Terminal: o console da câmera, no navegador.",
+    "Clique em Connect, clique no terminal e digite. Até três UARTs, cada uma também na sua própria porta de rede."
+   ],
+   [
+    "Boot log: o console desde o primeiro instante de energia.",
+    "Gravado toda vez que a câmera liga, pelo tempo que você definir. Copie ou baixe."
+   ],
+   [
+    "Flash chip: leia e grave a flash com um clip.",
+    "Para uma câmera que não liga de jeito nenhum: flashrom pela rede, com a ligação desenhada para a sua placa."
+   ],
+   [
+    "Wiring: qual pino vai onde.",
+    "O pinout da sua placa backpack. Escolha a placa no topo."
+   ],
+   [
+    "Settings: consoles, inicialização, Wi-Fi e atualizações.",
+    "Dê nome às UARTs, escolha o que a câmera faz quando o backpack inicia e atualize o backpack por Wi-Fi."
+   ]
+  ],
+  "lines": [
+   "A aba Camera é onde você controla a própria câmera. Ligue ou desligue a alimentação, segure o pino de boot, ou clique em Enter bootrom para fazer as duas coisas na ordem certa. A página também mostra o comando que grava o firmware na câmera por este backpack.",
+   "A aba Terminal é o console da câmera, direto no navegador. Clique em Connect e você vê tudo o que a câmera imprime ao iniciar. Clique dentro do terminal para digitar.",
+   "A aba Boot log grava o console desde o primeiro instante em que a câmera recebe energia, então você nunca perde o começo de um boot. Escolha por quanto tempo gravar e depois copie ou baixe o log.",
+   "A aba Flash chip é para uma câmera que não liga de jeito nenhum. Com um clip no chip de flash da câmera, você pode ler e gravar nele direto pela rede. O desenho mostra qual fio do clip vai em qual pino.",
+   "A aba Wiring mostra todas as ligações da sua placa backpack. Se você usa outra placa, escolha-a no topo e o desenho muda para combinar.",
+   "Settings é para todo o resto: dê nome aos consoles, escolha se a câmera inicia normalmente ou vai para o bootrom quando o backpack inicia, confira o sinal do Wi-Fi e atualize o próprio backpack."
+  ]
+ },
+ "clip": {
+  "captions": [
+   [
+    "Ligue o adaptador do clip ao backpack.",
+    "Sete fios, um para cada pino do chip. O pino 3, WP, fica sem ligação."
+   ],
+   [
+    "Encontre o chip de flash da câmera. Confirme que é a flash.",
+    "Olhe nos dois lados da placa, com calma. Outros chips também têm 8 pinos: leia a marcação. A de uma flash costuma ter 25, como W25Q128 ou XM25QH64."
+   ],
+   [
+    "Desligue a câmera da tomada e ache o pino 1.",
+    "A câmera não pode ter energia enquanto você coloca o clip. O backpack pode ficar ligado: ele deixa os pinos do clip em paz até o flashrom rodar. Um ponto num canto do chip marca o pino 1."
+   ],
+   [
+    "Coloque o clip, fio vermelho no pino 1.",
+    "Aperte o clip para abrir, encaixe reto sobre o chip e solte. Confira o fio vermelho: um clip invertido causa curto na alimentação do backpack quando a gravação começa."
+   ],
+   [
+    "A aba Flash chip mostra a mesma ligação.",
+    "Desenhada para a sua placa, pino a pino: abra-a para conferir seus fios."
+   ],
+   [
+    "VCC: quem alimenta o chip durante a gravação?",
+    "From the backpack: a câmera fica desligada e o backpack alimenta o chip. Leu tudo FF ou 00? Escolha From the camera: a câmera fica ligada e o backpack a mantém no bootrom."
+   ],
+   [
+    "HOLD: Driven high ou Left alone?",
+    "Driven high serve para a maioria dos chips. Chips em modo quad usam esse pino para dados: escolha Left alone. Não achou o chip? Tente a outra opção."
+   ],
+   [
+    "Copie o comando do flashrom.",
+    "Ele já traz o endereço deste backpack. flashrom 1.4.0 ou mais recente, em qualquer computador da sua rede."
+   ],
+   [
+    "Faça backup do chip duas vezes e compare.",
+    "-r lê o chip inteiro para um arquivo. Leia de novo e compare os dois com sha256sum: o mesmo hash duas vezes significa um bom backup e um clip que segura todas as pernas."
+   ],
+   [
+    "Depois grave o thingino.",
+    "-w apaga, grava e confere. VERIFIED significa que o chip agora tem exatamente a sua imagem."
+   ]
+  ],
+  "lines": [
+   "Quando uma câmera não liga de jeito nenhum, dá para regravar o chip de flash dela direto, com um clip. Primeiro, ligue o adaptador do clip ao backpack: sete fios, um para cada pino do chip. O pino 3, proteção contra gravação (WP), fica sem ligação.",
+   "Agora ache o chip de flash da câmera. É um chip pequeno de oito pernas, geralmente perto do processador, e às vezes no lado de baixo da placa. Com calma: outros chips também têm oito pernas. Leia a marcação. A de uma flash costuma ter 25.",
+   "Desligue a câmera antes de colocar o clip: ela não pode ter energia. O backpack pode ficar ligado, já que ele deixa os pinos do clip em paz até o flashrom rodar. Depois ache o pino 1: um ponto num canto do chip o marca.",
+   "Aperte o clip para abrir, encaixe reto sobre o chip e solte, com o fio vermelho no pino 1. Confira duas vezes: um clip invertido causa curto na alimentação do backpack quando a gravação começa.",
+   "A aba Flash chip do backpack mostra a mesma ligação, desenhada para a sua placa. Confira seus fios com ela.",
+   "Agora, quem alimenta o chip. From the backpack é a escolha comum, com a câmera desligada. Se uma leitura vier toda em FF, ou toda em 00, escolha From the camera. Aí a câmera fica ligada e o backpack a mantém no bootrom, então ela deixa o chip em paz.",
+   "Depois, o pino HOLD. Driven high serve para a maioria dos chips. Um chip em modo quad usa esse pino para dados, então escolha Left alone. Se o chip não for encontrado, tente a outra opção.",
+   "Copie o comando do flashrom. Ele já traz o endereço deste backpack. Rode em qualquer computador da sua rede, com flashrom 1.4 ou mais recente.",
+   "Antes de gravar qualquer coisa, faça backup do chip. Leia para um arquivo, depois leia de novo para um segundo arquivo e compare os dois com sha256sum. Se os dois hashes forem iguais, o backup está bom e o clip está segurando todas as pernas.",
+   "Agora grave o thingino. O flashrom apaga o chip, grava a imagem e lê de volta para conferir. Quando disser verified, o chip tem exatamente a sua imagem."
+  ]
+ }
+}

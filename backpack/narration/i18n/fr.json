@@ -1,0 +1,125 @@
+{
+ "setup": {
+  "captions": [
+   [
+    "Une seule installation, depuis le navigateur.",
+    "Branchez le backpack à un ordinateur. Dans Chrome ou Edge, ouvrez l’Adafruit WebSerial ESPTool, cliquez sur « Connect » et choisissez son port."
+   ],
+   [
+    "Choisissez l’image et cliquez sur Program.",
+    "thingino-backpack-<chip>.bin depuis la page des versions, offset 0. Une fois fini, appuyez sur le reset de la carte. Les mises à jour suivantes passent par Wi-Fi."
+   ],
+   [
+    "Rejoignez son Wi-Fi.",
+    "Sans réseau enregistré, il ouvre THINGINO-BACKPACK-xxxx. Rejoignez-le depuis un téléphone ou un portable."
+   ],
+   [
+    "Choisissez votre réseau et saisissez sa phrase secrète.",
+    "La page de configuration s’ouvre toute seule (ou allez sur 172.16.0.1). Cliquez sur Save, et le backpack redémarre et rejoint votre réseau."
+   ],
+   [
+    "Ensuite, ouvrez-le par son nom.",
+    "http://thingino-backpack.local/ : l’alimentation, la broche de boot et l’USB de la caméra, et les commandes pour la flasher et accéder à sa console."
+   ]
+  ],
+  "lines": [
+   "Un nouveau backpack a besoin que son firmware soit installé une fois, et vous pouvez le faire depuis votre navigateur. Branchez la carte à votre ordinateur avec un câble USB. Dans Chrome ou Edge, ouvrez l’Adafruit WebSerial ESPTool, cliquez sur Connect, et choisissez le port de la carte dans la liste.",
+   "Choisissez maintenant l’image du firmware téléchargée depuis la page des versions, celle qui correspond à la puce de votre carte. Laissez l’offset à zéro et cliquez sur Program. Cela prend quelques secondes. Quand c’est fini, appuyez sur le bouton reset de la carte. Vous ne le faites qu’une fois : les mises à jour suivantes passent par Wi-Fi.",
+   "Un backpack sans réseau enregistré crée son propre Wi-Fi, nommé THINGINO-BACKPACK-, suivi de quatre caractères. Rejoignez-le depuis votre téléphone ou votre portable.",
+   "La page de configuration s’ouvre toute seule. Choisissez votre réseau domestique dans la liste, saisissez sa phrase secrète, puis touchez Save and restart. Le backpack redémarre et rejoint votre réseau.",
+   "De retour sur votre propre réseau, ouvrez thingino-backpack.local dans un navigateur. C’est la page du backpack : tout ce qu’il faut pour alimenter, flasher et dialoguer avec votre caméra."
+  ]
+ },
+ "tour": {
+  "captions": [
+   [
+    "Camera : alimentation, broche de boot et USB.",
+    "Coupez et rallumez la caméra, mettez-la en bootrom, et copiez la commande qui la flashe via ce backpack."
+   ],
+   [
+    "Terminal : la console de la caméra, dans le navigateur.",
+    "Cliquez sur Connect, cliquez dans le terminal et tapez. Jusqu’à trois UART, chacun aussi sur son propre port réseau."
+   ],
+   [
+    "Boot log : la console dès la mise sous tension.",
+    "Enregistré à chaque mise sous tension de la caméra, pendant la durée que vous choisissez. Copiez-le ou téléchargez-le."
+   ],
+   [
+    "Flash chip : lire et écrire la flash avec une pince.",
+    "Pour une caméra qui ne démarre plus du tout : flashrom via le réseau, avec le câblage dessiné pour votre carte."
+   ],
+   [
+    "Wiring : quelle broche va où.",
+    "Le brochage de votre carte backpack. Choisissez la carte en haut."
+   ],
+   [
+    "Settings : consoles, démarrage, Wi-Fi et mises à jour.",
+    "Nommez les UART, choisissez ce que fait la caméra au démarrage du backpack, et mettez à jour le backpack par Wi-Fi."
+   ]
+  ],
+  "lines": [
+   "L’onglet Camera sert à commander la caméra elle-même. Coupez ou rétablissez son alimentation, maintenez sa broche de boot, ou cliquez sur Enter bootrom pour faire les deux dans le bon ordre. La page vous donne aussi la commande pour flasher la caméra via ce backpack.",
+   "L’onglet Terminal est la console de la caméra, directement dans le navigateur. Cliquez sur Connect et vous voyez tout ce que la caméra affiche pendant son démarrage. Cliquez dans le terminal pour taper.",
+   "L’onglet Boot log enregistre la console dès la première seconde où la caméra reçoit du courant, pour ne jamais rater le début d’un démarrage. Choisissez la durée d’enregistrement, puis copiez ou téléchargez le journal.",
+   "L’onglet Flash chip sert pour une caméra qui ne démarre plus du tout. Avec une pince sur la puce flash de la caméra, vous pouvez la lire et l’écrire directement par le réseau. Le dessin montre quel fil de la pince va sur quelle broche.",
+   "L’onglet Wiring montre toutes les connexions de votre carte backpack. Si vous utilisez une autre carte, choisissez-la en haut et le dessin change en conséquence.",
+   "Settings regroupe tout le reste : nommer les consoles, choisir si la caméra démarre normalement ou passe en bootrom quand le backpack démarre, vérifier le signal Wi-Fi, et mettre à jour le backpack lui-même."
+  ]
+ },
+ "clip": {
+  "captions": [
+   [
+    "Reliez l’adaptateur de la pince au backpack.",
+    "Sept fils, un pour chaque broche de la puce. La broche 3, WP, reste non connectée."
+   ],
+   [
+    "Trouvez la puce flash de la caméra. Vérifiez que c’est bien la flash.",
+    "Regardez des deux côtés de la carte, prenez votre temps. D’autres puces ont aussi 8 broches : lisez le marquage. Celui d’une flash contient 25, comme W25Q128 ou XM25QH64."
+   ],
+   [
+    "Débranchez la caméra, puis repérez la broche 1.",
+    "La caméra ne doit pas être alimentée quand vous posez la pince. Le backpack peut rester allumé : il laisse les broches de la pince tranquilles jusqu’au lancement de flashrom. Un point dans un coin de la puce marque la broche 1."
+   ],
+   [
+    "Posez la pince, fil rouge sur la broche 1.",
+    "Ouvrez la pince, posez-la bien droit sur la puce et relâchez. Vérifiez le fil rouge : une pince à l’envers court-circuite l’alimentation du backpack dès le début du flashage."
+   ],
+   [
+    "L’onglet Flash chip montre le même câblage.",
+    "Dessiné pour votre carte, broche par broche : ouvrez-le pour comparer avec vos fils."
+   ],
+   [
+    "VCC : qui alimente la puce pendant le flashage ?",
+    "From the backpack : la caméra reste débranchée et le backpack alimente la puce. Lecture entièrement à FF ou 00 ? Choisissez From the camera : la caméra est alimentée et le backpack la maintient en bootrom."
+   ],
+   [
+    "HOLD : Driven high, ou Left alone ?",
+    "Driven high convient à la plupart des puces. Les puces en mode quad utilisent cette broche pour les données : choisissez Left alone. Aucune puce trouvée ? Essayez l’autre réglage."
+   ],
+   [
+    "Copiez la commande flashrom.",
+    "Elle contient l’adresse de ce backpack. flashrom 1.4.0 ou plus récent, sur n’importe quel ordinateur de votre réseau."
+   ],
+   [
+    "Sauvegardez la puce deux fois, puis comparez.",
+    "-r lit toute la puce dans un fichier. Relisez-la, puis comparez les deux avec sha256sum : deux hash identiques signifient une bonne sauvegarde, et une pince qui tient bien sur chaque patte."
+   ],
+   [
+    "Puis écrivez thingino.",
+    "-w efface, écrit et vérifie. VERIFIED signifie que la puce contient exactement votre image."
+   ]
+  ],
+  "lines": [
+   "Quand une caméra ne démarre plus du tout, vous pouvez réécrire sa puce flash directement, avec une pince. D’abord, reliez l’adaptateur de la pince au backpack : sept fils, un pour chaque broche de la puce. La broche 3, protection en écriture (WP), reste non connectée.",
+   "Trouvez maintenant la puce flash de la caméra. C’est une petite puce à huit pattes, souvent près du processeur, parfois sous la carte. Prenez votre temps : d’autres puces ont aussi huit pattes. Lisez le marquage. Celui d’une flash contient généralement 25.",
+   "Débranchez la caméra avant de poser la pince : elle ne doit pas être alimentée. Le backpack peut rester allumé, car il laisse les broches de la pince tranquilles jusqu’au lancement de flashrom. Repérez ensuite la broche 1 : un point dans un coin de la puce la marque.",
+   "Ouvrez la pince, posez-la bien droit sur la puce et relâchez, avec le fil rouge sur la broche 1. Vérifiez deux fois : une pince à l’envers court-circuite l’alimentation du backpack dès le début du flashage.",
+   "L’onglet Flash chip du backpack montre le même câblage, dessiné pour votre carte. Comparez-le avec vos fils.",
+   "Ensuite, qui alimente la puce. From the backpack est le choix habituel, avec la caméra débranchée. Si une lecture ne renvoie que des FF, ou que des 00, choisissez plutôt From the camera. La caméra est alors alimentée, et le backpack la maintient en bootrom, donc elle laisse la puce tranquille.",
+   "Puis la broche hold. Driven high convient à la plupart des puces. Une puce en mode quad utilise cette broche pour les données, alors choisissez Left alone. Si aucune puce n’est trouvée, essayez l’autre réglage.",
+   "Copiez la commande flashrom. Elle contient déjà l’adresse de ce backpack. Lancez-la sur n’importe quel ordinateur de votre réseau, avec flashrom 1.4 ou plus récent.",
+   "Avant d’écrire quoi que ce soit, sauvegardez la puce. Lisez-la dans un fichier, puis relisez-la dans un second fichier, et comparez les deux avec sha256sum. Si les deux hash sont identiques, la sauvegarde est bonne, et la pince tient bien sur chaque patte.",
+   "Maintenant, écrivez thingino. flashrom efface la puce, écrit l’image, puis la relit pour vérifier. Quand il affiche verified, la puce contient exactement votre image."
+  ]
+ }
+}

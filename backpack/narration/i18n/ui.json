@@ -1,0 +1,377 @@
+{
+ "en": {
+  "play": "Play",
+  "pause": "Pause",
+  "replay": "Replay",
+  "mute": "Mute",
+  "unmute": "Unmute",
+  "subtitles": "Subtitles",
+  "off": "Off",
+  "hint": "Paused: the page in the frame is live. Try it yourself.",
+  "back": "backpack tutorials",
+  "titles": {
+   "setup": [
+    "Set up the backpack",
+    "from a new board to its page on your network"
+   ],
+   "tour": [
+    "The backpack’s page",
+    "a tour, tab by tab"
+   ],
+   "clip": [
+    "Flash with a clip",
+    "for a camera that will not start at all"
+   ]
+  }
+ },
+ "es": {
+  "play": "Reproducir",
+  "pause": "Pausa",
+  "replay": "Repetir",
+  "mute": "Silenciar",
+  "unmute": "Activar sonido",
+  "subtitles": "Subtítulos",
+  "off": "No",
+  "hint": "En pausa: la página del marco es real. Pruébala tú mismo.",
+  "back": "tutoriales del backpack",
+  "titles": {
+   "setup": [
+    "Configura el backpack",
+    "de una placa nueva a su página en tu red"
+   ],
+   "tour": [
+    "La página del backpack",
+    "un recorrido, pestaña por pestaña"
+   ],
+   "clip": [
+    "Flashear con una pinza",
+    "para una cámara que no arranca en absoluto"
+   ]
+  }
+ },
+ "pt": {
+  "play": "Reproduzir",
+  "pause": "Pausar",
+  "replay": "Repetir",
+  "mute": "Silenciar",
+  "unmute": "Ativar som",
+  "subtitles": "Legendas",
+  "off": "Desligado",
+  "hint": "Em pausa: a página no quadro está funcionando. Experimente você mesmo.",
+  "back": "tutoriais do backpack",
+  "titles": {
+   "setup": [
+    "Configure o backpack",
+    "de uma placa nova até a página dele na sua rede"
+   ],
+   "tour": [
+    "A página do backpack",
+    "um tour, aba por aba"
+   ],
+   "clip": [
+    "Gravar com uma garra",
+    "para uma câmera que não liga de jeito nenhum"
+   ]
+  }
+ },
+ "it": {
+  "play": "Riproduci",
+  "pause": "Pausa",
+  "replay": "Rivedi",
+  "mute": "Muto",
+  "unmute": "Audio",
+  "subtitles": "Sottotitoli",
+  "off": "No",
+  "hint": "In pausa: la pagina nel riquadro è attiva. Provala tu stesso.",
+  "back": "tutorial del backpack",
+  "titles": {
+   "setup": [
+    "Configura il backpack",
+    "da una scheda nuova alla sua pagina sulla tua rete"
+   ],
+   "tour": [
+    "La pagina del backpack",
+    "un giro, scheda per scheda"
+   ],
+   "clip": [
+    "Flash con la clip",
+    "per una telecamera che non si avvia proprio"
+   ]
+  }
+ },
+ "fr": {
+  "play": "Lecture",
+  "pause": "Pause",
+  "replay": "Rejouer",
+  "mute": "Muet",
+  "unmute": "Son",
+  "subtitles": "Sous-titres",
+  "off": "Aucun",
+  "hint": "En pause : la page dans le cadre est bien réelle. Essayez-la vous-même.",
+  "back": "tutoriels du backpack",
+  "titles": {
+   "setup": [
+    "Configurer le backpack",
+    "d’une carte neuve à sa page sur votre réseau"
+   ],
+   "tour": [
+    "La page du backpack",
+    "une visite, onglet par onglet"
+   ],
+   "clip": [
+    "Flasher avec une pince",
+    "pour une caméra qui ne démarre plus du tout"
+   ]
+  }
+ },
+ "de": {
+  "play": "Abspielen",
+  "pause": "Pause",
+  "replay": "Neustart",
+  "mute": "Stumm",
+  "unmute": "Ton an",
+  "subtitles": "Untertitel",
+  "off": "Aus",
+  "hint": "Pausiert: Die Seite im Rahmen ist live. Probier sie einfach aus.",
+  "back": "Backpack-Tutorials",
+  "titles": {
+   "setup": [
+    "Den Backpack einrichten",
+    "von einer neuen Platine bis zu ihrer Seite in deinem Netzwerk"
+   ],
+   "tour": [
+    "Die Seite des Backpack",
+    "eine Tour, Tab für Tab"
+   ],
+   "clip": [
+    "Flashen mit der Klemme",
+    "für eine Kamera, die gar nicht mehr startet"
+   ]
+  }
+ },
+ "nl": {
+  "play": "Afspelen",
+  "pause": "Pauze",
+  "replay": "Opnieuw",
+  "mute": "Dempen",
+  "unmute": "Geluid aan",
+  "subtitles": "Ondertitels",
+  "off": "Uit",
+  "hint": "Gepauzeerd: de pagina in het kader is live. Probeer het zelf.",
+  "back": "backpack-tutorials",
+  "titles": {
+   "setup": [
+    "De backpack instellen",
+    "van een nieuw bord naar de pagina op je netwerk"
+   ],
+   "tour": [
+    "De pagina van de backpack",
+    "een rondleiding, tabblad voor tabblad"
+   ],
+   "clip": [
+    "Flashen met een klem",
+    "voor een camera die helemaal niet opstart"
+   ]
+  }
+ },
+ "pl": {
+  "play": "Odtwórz",
+  "pause": "Pauza",
+  "replay": "Od nowa",
+  "mute": "Wycisz",
+  "unmute": "Włącz dźwięk",
+  "subtitles": "Napisy",
+  "off": "Wył.",
+  "hint": "Pauza: strona w ramce działa naprawdę. Śmiało, kliknij.",
+  "back": "samouczki backpacka",
+  "titles": {
+   "setup": [
+    "Konfiguracja backpacka",
+    "od nowej płytki do jej strony w Twojej sieci"
+   ],
+   "tour": [
+    "Strona backpacka",
+    "wycieczka, zakładka po zakładce"
+   ],
+   "clip": [
+    "Flashowanie klipsem",
+    "dla kamery, która w ogóle się nie uruchamia"
+   ]
+  }
+ },
+ "ru": {
+  "play": "Пуск",
+  "pause": "Пауза",
+  "replay": "Заново",
+  "mute": "Выкл. звук",
+  "unmute": "Звук",
+  "subtitles": "Субтитры",
+  "off": "Выкл.",
+  "hint": "Пауза: страница в рамке работает по-настоящему. Попробуйте сами.",
+  "back": "уроки по backpack",
+  "titles": {
+   "setup": [
+    "Настройка backpack",
+    "от новой платы до её страницы в вашей сети"
+   ],
+   "tour": [
+    "Страница backpack",
+    "обзор вкладка за вкладкой"
+   ],
+   "clip": [
+    "Прошивка с помощью клипсы",
+    "для камеры, которая совсем не запускается"
+   ]
+  }
+ },
+ "uk": {
+  "play": "Грати",
+  "pause": "Пауза",
+  "replay": "Знову",
+  "mute": "Вимк. звук",
+  "unmute": "Звук",
+  "subtitles": "Субтитри",
+  "off": "Вимк.",
+  "hint": "Пауза: сторінка в рамці справжня. Спробуйте самі.",
+  "back": "уроки з backpack",
+  "titles": {
+   "setup": [
+    "Налаштування backpack",
+    "від нової плати до її сторінки у вашій мережі"
+   ],
+   "tour": [
+    "Сторінка backpack",
+    "огляд вкладка за вкладкою"
+   ],
+   "clip": [
+    "Прошивання за допомогою кліпси",
+    "для камери, яка зовсім не запускається"
+   ]
+  }
+ },
+ "tr": {
+  "play": "Oynat",
+  "pause": "Duraklat",
+  "replay": "Tekrar",
+  "mute": "Sessiz",
+  "unmute": "Sesli",
+  "subtitles": "Altyazı",
+  "off": "Kapalı",
+  "hint": "Duraklatıldı: çerçevedeki sayfa canlı. Kendin dene.",
+  "back": "backpack eğitimleri",
+  "titles": {
+   "setup": [
+    "backpack’i kurun",
+    "yeni bir karttan ağınızdaki sayfasına"
+   ],
+   "tour": [
+    "backpack’in sayfası",
+    "sekme sekme bir tur"
+   ],
+   "clip": [
+    "Kıskaçla flaşlama",
+    "hiç açılmayan bir kamera için"
+   ]
+  }
+ },
+ "ar": {
+  "play": "تشغيل",
+  "pause": "إيقاف مؤقت",
+  "replay": "إعادة",
+  "mute": "كتم",
+  "unmute": "إلغاء الكتم",
+  "subtitles": "الترجمة",
+  "off": "إيقاف",
+  "hint": "متوقف مؤقتًا: الصفحة داخل الإطار تعمل فعليًا. جرّبها بنفسك.",
+  "back": "دروس backpack",
+  "titles": {
+   "setup": [
+    "إعداد backpack",
+    "من لوحة جديدة إلى صفحتها على شبكتك"
+   ],
+   "tour": [
+    "صفحة backpack",
+    "جولة، تبويبًا بعد تبويب"
+   ],
+   "clip": [
+    "الفلاش باستخدام المشبك",
+    "لكاميرا لا تعمل إطلاقًا"
+   ]
+  }
+ },
+ "zh-CN": {
+  "play": "播放",
+  "pause": "暂停",
+  "replay": "重播",
+  "mute": "静音",
+  "unmute": "取消静音",
+  "subtitles": "字幕",
+  "off": "关闭",
+  "hint": "已暂停：框内的页面是真实可用的，快自己点点看。",
+  "back": "backpack 教程",
+  "titles": {
+   "setup": [
+    "设置 backpack",
+    "从一块新板子到它在你网络中的页面"
+   ],
+   "tour": [
+    "backpack 的页面",
+    "逐个标签页浏览"
+   ],
+   "clip": [
+    "用夹具刷机",
+    "适用于完全无法启动的摄像头"
+   ]
+  }
+ },
+ "ja": {
+  "play": "再生",
+  "pause": "一時停止",
+  "replay": "もう一度",
+  "mute": "ミュート",
+  "unmute": "ミュート解除",
+  "subtitles": "字幕",
+  "off": "オフ",
+  "hint": "一時停止中：フレーム内のページは実際に動きます。自由に操作してみてください。",
+  "back": "backpack チュートリアル",
+  "titles": {
+   "setup": [
+    "backpack をセットアップ",
+    "新しいボードからネットワーク上のページまで"
+   ],
+   "tour": [
+    "backpack のページ",
+    "タブごとに見ていきます"
+   ],
+   "clip": [
+    "クリップでフラッシュ",
+    "まったく起動しないカメラ向け"
+   ]
+  }
+ },
+ "ko": {
+  "play": "재생",
+  "pause": "일시정지",
+  "replay": "다시",
+  "mute": "음소거",
+  "unmute": "소리 켜기",
+  "subtitles": "자막",
+  "off": "끄기",
+  "hint": "일시정지: 프레임 안의 페이지는 실제로 작동해요. 직접 눌러 보세요.",
+  "back": "backpack 튜토리얼",
+  "titles": {
+   "setup": [
+    "backpack 설정하기",
+    "새 보드부터 네트워크의 페이지까지"
+   ],
+   "tour": [
+    "backpack의 페이지",
+    "탭별로 둘러보기"
+   ],
+   "clip": [
+    "클립으로 플래시하기",
+    "전혀 켜지지 않는 카메라용"
+   ]
+  }
+ }
+}

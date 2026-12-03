@@ -72,3 +72,17 @@ needs no key. After changing a line, its audio has to be made again:
 
 Only changed lines are voiced, and a change re-voices its whole line. Without a key, send
 the text change alone: a maintainer voices it.
+
+## Translations
+
+The voice is English; the captions, the player's words and subtitles of the voice come in
+the languages of webflash.thingino.com. Each is a file in `<set>/narration/i18n/`:
+`<code>.json` holds a scene's captions and subtitles in the shape of `en.json` (the English
+subtitles, written as read rather than as spoken: "GPIO9", not "GPIO nine"), and `ui.json`
+the player's buttons and the scenes' titles. The build refuses a file whose lists do not
+line up with the English.
+
+The translations were made by machine. Corrections from people who speak the language are
+welcome: edit the file. Labels of the pages shown in the tutorials stay English, since the
+pages do. When a caption or a line changes in English, its translations need the change too.
+

@@ -1,0 +1,125 @@
+{
+ "setup": {
+  "captions": [
+   [
+    "Bir kez kur, tarayıcıdan.",
+    "Backpack'i bilgisayara tak. Chrome veya Edge'de Adafruit WebSerial ESPTool'u aç, \"Connect\"e tıkla ve portunu seç."
+   ],
+   [
+    "İmajı seç ve \"Program\"a tıkla.",
+    "Sürümler sayfasındaki thingino-backpack-<chip>.bin, offset 0. Bitince kartın reset düğmesine bas. Sonraki güncellemeler Wi-Fi üzerinden gelir."
+   ],
+   [
+    "Wi-Fi ağına bağlan.",
+    "Kayıtlı ağ yoksa THINGINO-BACKPACK-xxxx adlı ağı açar. Telefondan veya dizüstünden bağlan."
+   ],
+   [
+    "Ağını seç ve parolasını gir.",
+    "Kurulum sayfası kendiliğinden açılır (ya da 172.16.0.1'e git). \"Save and restart\"a bas, backpack yeniden başlayıp ağına bağlanır."
+   ],
+   [
+    "Sonra adıyla aç.",
+    "http://thingino-backpack.local/: kameranın gücü, boot pini ve USB'si, ayrıca kamerayı flaşlama ve konsoluna erişme komutları."
+   ]
+  ],
+  "lines": [
+   "Yeni bir backpack'e firmware'i bir kez kurman gerekir, bunu tarayıcıdan yapabilirsin. Kartı USB kablosuyla bilgisayara tak. Chrome veya Edge'de Adafruit WebSerial ESPTool'u aç, \"Connect\"e tıkla ve listeden kartın portunu seç.",
+   "Şimdi sürümler sayfasından indirdiğin, kartının çipine uyan firmware imajını seç. Offset'i sıfır bırak ve \"Program\"a tıkla. Birkaç saniye sürer. Bitince kartın üzerindeki reset düğmesine bas. Bunu yalnızca bir kez yaparsın: sonraki güncellemeler Wi-Fi üzerinden gelir.",
+   "Kayıtlı ağı olmayan bir backpack kendi Wi-Fi ağını açar. Adı THINGINO-BACKPACK- ve ardından dört karakterdir. Telefonundan veya dizüstünden bağlan.",
+   "Kurulum sayfası kendiliğinden açılır. Listeden ev ağını seç, parolasını yaz ve \"Save and restart\"a dokun. Backpack yeniden başlar ve ağına bağlanır.",
+   "Kendi ağına döndükten sonra tarayıcıda thingino-backpack.local adresini aç. Burası backpack'in sayfası: kameranı açıp kapatmak, flaşlamak ve onunla konuşmak için gereken her şey burada."
+  ]
+ },
+ "tour": {
+  "captions": [
+   [
+    "\"Camera\": güç, boot pini ve USB.",
+    "Kamerayı kapatıp aç, bootrom'a sok ve bu backpack üzerinden flaşlayan komutu kopyala."
+   ],
+   [
+    "\"Terminal\": kameranın konsolu, tarayıcıda.",
+    "\"Connect\"e tıkla, terminale tıkla ve yaz. En fazla üç UART, her biri kendi ağ portunda da var."
+   ],
+   [
+    "\"Boot log\": güç gelir gelmez konsol kaydı.",
+    "Kamera her açıldığında, ayarladığın süre boyunca kaydedilir. Kopyala veya indir."
+   ],
+   [
+    "\"Flash chip\": klipsle flash'ı oku ve yaz.",
+    "Hiç açılmayan kamera için: ağ üzerinden flashrom, bağlantılar kartına göre çizilmiş."
+   ],
+   [
+    "\"Wiring\": hangi pin nereye.",
+    "Backpack kartının pin şeması. Kartı üstten seç."
+   ],
+   [
+    "\"Settings\": konsollar, açılış, Wi-Fi ve güncellemeler.",
+    "UART'lara ad ver, backpack başlarken kameranın ne yapacağını seç ve backpack'i Wi-Fi ile güncelle."
+   ]
+  ],
+  "lines": [
+   "\"Camera\" sekmesi kameranın kendisini kontrol ettiğin yerdir. Gücünü aç kapat, boot pinini basılı tut ya da ikisini doğru sırayla yapmak için \"Enter bootrom\"a tıkla. Sayfa ayrıca kamerayı bu backpack üzerinden flaşlayan komutu da verir.",
+   "\"Terminal\" sekmesi kameranın konsoludur, doğrudan tarayıcıda. \"Connect\"e tıkla, kameranın açılırken yazdığı her şeyi görürsün. Yazmak için terminalin içine tıkla.",
+   "\"Boot log\" sekmesi, kamera güç aldığı ilk andan itibaren konsolu kaydeder, böylece bir açılışın başını hiç kaçırmazsın. Ne kadar süre kaydedeceğini seç, sonra logu kopyala veya indir.",
+   "\"Flash chip\" sekmesi hiç açılmayan kameralar içindir. Kameranın flash çipine bir klips takınca onu doğrudan ağ üzerinden okuyup yazabilirsin. Çizim, klipsin hangi teli hangi pine gittiğini gösterir.",
+   "\"Wiring\" sekmesi backpack kartın için tüm bağlantıları gösterir. Başka bir kart kullanıyorsan üstten onu seç, çizim ona göre değişir.",
+   "\"Settings\" geri kalan her şey için: konsollara ad ver, backpack başlarken kameranın normal mi açılacağını yoksa bootrom'a mı gireceğini seç, Wi-Fi sinyalini kontrol et ve backpack'in kendisini güncelle."
+  ]
+ },
+ "clip": {
+  "captions": [
+   [
+    "Klipsin adaptörünü backpack'e bağla.",
+    "Yedi tel, çipin her pini için bir tane. 3. pin, WP, bağlanmadan kalır."
+   ],
+   [
+    "Kameranın flash çipini bul. Gerçekten flash olduğundan emin ol.",
+    "Kartın iki yüzüne de bak, acele etme. Başka çiplerin de 8 pini var: işaretine bak. Flash çipinin işaretinde 25 geçer, W25Q128 veya XM25QH64 gibi."
+   ],
+   [
+    "Kameranın fişini çek, sonra 1. pini bul.",
+    "Klipsi takarken kamerada güç olmamalı. Backpack açık kalabilir: flashrom çalışana kadar klipsin pinlerine dokunmaz. Çipin bir köşesindeki nokta 1. pini gösterir."
+   ],
+   [
+    "Klipsi tak, kırmızı tel 1. pine gelsin.",
+    "Klipsi sıkıp aç, çipin üstüne düz şekilde oturt ve bırak. Kırmızı teli kontrol et: ters takılan klips, flaşlama başlayınca backpack'in gücünü kısa devre yapar."
+   ],
+   [
+    "\"Flash chip\" sekmesi aynı bağlantıyı gösterir.",
+    "Kartına göre, pin pin çizilmiştir: açıp kendi tellerini ona göre kontrol et."
+   ],
+   [
+    "VCC: flaşlarken çipi kim besliyor?",
+    "\"From the backpack\": kameranın fişi çekili kalır, çipi backpack besler. Hep FF veya 00 mı okuyor? \"From the camera\"yı seç: kamera çalışır, backpack onu bootrom'da tutar."
+   ],
+   [
+    "HOLD: \"Driven high\" mı, \"Left alone\" mı?",
+    "\"Driven high\" çoğu çipe uyar. Quad modundaki çipler bu pini veri için kullanır: \"Left alone\"u seç. Çip bulunamadı mı? Diğer ayarı dene."
+   ],
+   [
+    "flashrom komutunu kopyala.",
+    "İçinde bu backpack'in adresi var. Ağındaki herhangi bir bilgisayarda, flashrom 1.4.0 veya üstü."
+   ],
+   [
+    "Çipi iki kez yedekle ve karşılaştır.",
+    "-r tüm çipi bir dosyaya okur. Bir daha oku, sonra ikisini sha256sum ile karşılaştır: iki kez aynı hash, yedeğin sağlam olduğu ve klipsin her bacağı tuttuğu demektir."
+   ],
+   [
+    "Sonra thingino'yu yaz.",
+    "-w siler, yazar ve doğrular. VERIFIED, çipte artık tam olarak senin imajının olduğu demektir."
+   ]
+  ],
+  "lines": [
+   "Bir kamera hiç açılmıyorsa flash çipini bir klipsle doğrudan yeniden yazabilirsin. Önce klipsin adaptörünü backpack'e bağla: yedi tel, çipin her pini için bir tane. 3. pin, yazma koruması (WP), bağlanmadan kalır.",
+   "Şimdi kameranın flash çipini bul. Sekiz bacaklı küçük bir çiptir, çoğu zaman işlemcinin yakınındadır, bazen kartın alt yüzündedir. Acele etme: başka çiplerin de sekiz bacağı var. İşaretini oku. Flash çipinin işaretinde genelde 25 geçer.",
+   "Klipsi takmadan önce kameranın fişini çek: hiç gücü olmamalı. Backpack açık kalabilir, çünkü flashrom çalışana kadar klipsin pinlerine dokunmaz. Sonra 1. pini bul: çipin bir köşesindeki nokta onu gösterir.",
+   "Klipsi sıkıp aç, çipin üstüne düz şekilde oturt ve bırak, kırmızı tel 1. pinde olsun. İki kez kontrol et: ters takılan klips, flaşlama başlayınca backpack'in gücünü kısa devre yapar.",
+   "Backpack'in \"Flash chip\" sekmesi aynı bağlantıyı, kartına göre çizilmiş olarak gösterir. Tellerini ona göre kontrol et.",
+   "Sıra çipi kimin besleyeceğinde. Genelde \"From the backpack\" seçilir, kameranın fişi çekili. Okuma hep FF ya da hep 00 çıkarsa bunun yerine \"From the camera\"yı seç. O zaman kamera çalışır ve backpack onu bootrom'da tutar, böylece çipe dokunmaz.",
+   "Sonra hold pini. \"Driven high\" çoğu çipe uyar. Quad modundaki bir çip bu pini veri için kullanır, o yüzden \"Left alone\"u seç. Çip bulunamazsa diğer ayarı dene.",
+   "flashrom komutunu kopyala. İçinde bu backpack'in adresi zaten var. Ağındaki herhangi bir bilgisayarda, flashrom 1.4 veya üstüyle çalıştır.",
+   "Bir şey yazmadan önce çipi yedekle. Çipi bir dosyaya oku, sonra ikinci bir dosyaya bir daha oku ve ikisini sha256sum ile karşılaştır. İki hash tutuyorsa yedek sağlamdır ve klips her bacağı tutuyordur.",
+   "Şimdi thingino'yu yaz. flashrom çipi siler, imajı yazar ve doğrulamak için geri okur. \"verified\" dediğinde çipte tam olarak senin imajın var demektir."
+  ]
+ }
+}

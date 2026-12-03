@@ -84,9 +84,30 @@ HEAD = """<!doctype html>
   .back:hover { color: #f3f5f1; }
 </style>
 """
+# Captions and subtitles in other languages: narration/i18n/<code>.json, each the shape of
+# en.json (the English subtitles), and ui.json for the player's own words. The same
+# languages as webflash.thingino.com, named as there.
+NAMES = {"en": "English", "es": "Español", "fr": "Français", "de": "Deutsch", "it": "Italiano",
+         "nl": "Nederlands", "pl": "Polski", "pt": "Português", "tr": "Türkçe", "uk": "Українська",
+         "ru": "Русский", "ar": "العربية", "zh-CN": "中文", "ja": "日本語", "ko": "한국어"}
+i18n_dir = os.path.join(here, "narration", "i18n")
+UI = json.loads(read(i18n_dir, "ui.json"))
+TEXT = {}
+en = json.loads(read(i18n_dir, "en.json"))
+for code in NAMES:
+    path = os.path.join(i18n_dir, code + ".json")
+    if not os.path.exists(path):
+        continue
+    t = json.loads(read(path))
+    for sc, e in en.items():
+        for k in ("captions", "lines"):
+            assert len(t[sc][k]) == len(e[k]), f"i18n/{code}.json: {sc} {k}: {len(t[sc][k])}, English has {len(e[k])}"
+    TEXT[code] = t
+
 # The scenes on live pages.
 for name in sorted(os.listdir(os.path.join(here, "scenes"))):
     scene = json.loads(read(here, "scenes", name))
+    scene["id"] = name[:-5]
     # Its narration, once voiced (tools/voice.py): one line a caption.
     base = os.path.join(here, "narration", name[:-5])
     if os.path.exists(base + ".audio.json") and not json.loads(read(base + ".json")).get("draft"):
@@ -97,6 +118,13 @@ for name in sorted(os.listdir(os.path.join(here, "scenes"))):
         for c in clips:
             copy("narration/" + c["file"], "narration/" + c["file"])
         scene["narration"] = [{"file": "narration/" + c["file"], "seconds": c["seconds"]} for c in clips]
+        sc = scene["id"]
+        if sc in en:
+            caps = [a["caption"] for st in scene["steps"] for a in st["actions"] if "caption" in a]
+            assert en[sc]["captions"] == caps, f"i18n/en.json: {sc}'s captions differ from scenes/{name}: rebuild en.json"
+            scene["i18n"] = {"names": {c: NAMES[c] for c in TEXT},
+                             "text": {c: TEXT[c][sc] for c in TEXT},
+                             "ui": {c: UI[c] for c in UI if c in TEXT}}
     write(name.replace(".json", ".html"), HEAD.replace("TITLE", scene["page"]) + f"""</head>
 <body>
 <a class="back" href="./">&larr; backpack tutorials</a>

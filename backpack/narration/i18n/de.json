@@ -1,0 +1,125 @@
+{
+ "setup": {
+  "captions": [
+   [
+    "Einmal installieren, direkt im Browser.",
+    "Schließe den Backpack an einen Computer an. Öffne in Chrome oder Edge das Adafruit WebSerial ESPTool, klicke auf „Connect“ und wähle den Port."
+   ],
+   [
+    "Image wählen und auf Program klicken.",
+    "thingino-backpack-<chip>.bin von der Releases-Seite, Offset 0. Ist es fertig, drücke den Reset-Taster der Platine. Spätere Updates laufen per Wi-Fi."
+   ],
+   [
+    "Dem Wi-Fi beitreten.",
+    "Ohne gespeichertes Netzwerk öffnet er THINGINO-BACKPACK-xxxx. Tritt ihm mit Handy oder Laptop bei."
+   ],
+   [
+    "Netzwerk wählen und Passphrase eingeben.",
+    "Die Einrichtungsseite öffnet sich von selbst (oder gehe auf 172.16.0.1). Klicke auf Save, dann startet der Backpack neu und tritt deinem Netzwerk bei."
+   ],
+   [
+    "Danach über den Namen öffnen.",
+    "http://thingino-backpack.local/: Strom, Boot-Pin und USB der Kamera, dazu die Befehle zum Flashen und für die Konsole."
+   ]
+  ],
+  "lines": [
+   "Auf einem neuen Backpack muss einmal die Firmware installiert werden, und das geht direkt im Browser. Schließe die Platine mit einem USB-Kabel an deinen Computer an. Öffne in Chrome oder Edge das Adafruit WebSerial ESPTool, klicke auf Connect und wähle den Port der Platine aus der Liste.",
+   "Wähle jetzt das Firmware-Image, das du von der Releases-Seite geladen hast, passend zum Chip deiner Platine. Lass den Offset auf null und klicke auf Program. Das dauert ein paar Sekunden. Wenn es fertig ist, drücke den Reset-Taster auf der Platine. Das machst du nur einmal: Spätere Updates laufen per Wi-Fi.",
+   "Ein Backpack ohne gespeichertes Netzwerk startet sein eigenes Wi-Fi mit dem Namen THINGINO-BACKPACK- und vier weiteren Zeichen. Tritt ihm mit Handy oder Laptop bei.",
+   "Die Einrichtungsseite öffnet sich von selbst. Wähle dein Heimnetzwerk aus der Liste, gib die Passphrase ein und tippe auf Save and restart. Der Backpack startet neu und tritt deinem Netzwerk bei.",
+   "Zurück in deinem eigenen Netzwerk, öffne thingino-backpack.local im Browser. Das ist die Seite des Backpacks: alles, was du brauchst, um deine Kamera mit Strom zu versorgen, zu flashen und mit ihr zu sprechen."
+  ]
+ },
+ "tour": {
+  "captions": [
+   [
+    "Camera: Strom, Boot-Pin und USB.",
+    "Kamera aus- und wieder einschalten, in den Bootrom versetzen und den Befehl kopieren, der sie über diesen Backpack flasht."
+   ],
+   [
+    "Terminal: die Konsole der Kamera, im Browser.",
+    "Klicke auf Connect, klicke ins Terminal und tippe los. Bis zu drei UARTs, jeder auch auf einem eigenen Netzwerk-Port."
+   ],
+   [
+    "Boot log: die Konsole ab dem ersten Moment mit Strom.",
+    "Wird bei jedem Einschalten der Kamera aufgezeichnet, so lange du willst. Kopieren oder herunterladen."
+   ],
+   [
+    "Flash chip: den Flash mit einer Klemme lesen und schreiben.",
+    "Für eine Kamera, die gar nicht mehr startet: flashrom übers Netzwerk, mit der Verdrahtung für deine Platine."
+   ],
+   [
+    "Wiring: welcher Pin wohin gehört.",
+    "Die Pinbelegung deiner Backpack-Platine. Wähle oben die Platine."
+   ],
+   [
+    "Settings: Konsolen, Start, Wi-Fi und Updates.",
+    "Benenne die UARTs, lege fest, was die Kamera beim Start des Backpacks macht, und aktualisiere den Backpack per Wi-Fi."
+   ]
+  ],
+  "lines": [
+   "Im Tab Camera steuerst du die Kamera selbst. Schalte ihren Strom, halte ihren Boot-Pin, oder klicke auf Enter bootrom, um beides in der richtigen Reihenfolge zu erledigen. Die Seite zeigt dir auch den Befehl, der die Kamera über diesen Backpack flasht.",
+   "Der Tab Terminal ist die Konsole der Kamera, direkt im Browser. Klicke auf Connect, und du siehst alles, was die Kamera beim Booten ausgibt. Klicke ins Terminal, um zu tippen.",
+   "Der Tab Boot log zeichnet die Konsole ab dem allerersten Moment auf, in dem die Kamera Strom bekommt, damit dir der Anfang eines Bootvorgangs nie entgeht. Wähle, wie lange aufgezeichnet wird, und kopiere oder lade das Log dann herunter.",
+   "Der Tab Flash chip ist für eine Kamera, die gar nicht mehr startet. Mit einer Klemme auf dem Flash-Chip der Kamera kannst du ihn direkt übers Netzwerk lesen und schreiben. Die Zeichnung zeigt, welcher Draht der Klemme an welchen Pin gehört.",
+   "Der Tab Wiring zeigt alle Verbindungen für deine Backpack-Platine. Wenn du eine andere Platine benutzt, wähle sie oben aus, und die Zeichnung passt sich an.",
+   "Settings ist für alles andere: die Konsolen benennen, festlegen, ob die Kamera normal bootet oder beim Start des Backpacks in den Bootrom geht, die Wi-Fi-Signalstärke prüfen und den Backpack selbst aktualisieren."
+  ]
+ },
+ "clip": {
+  "captions": [
+   [
+    "Den Adapter der Klemme mit dem Backpack verdrahten.",
+    "Sieben Drähte, einer für jeden Pin des Chips. Pin 3, WP, bleibt unverbunden."
+   ],
+   [
+    "Finde den Flash-Chip der Kamera. Vergewissere dich, dass es der Flash ist.",
+    "Schau auf beiden Seiten der Platine nach und nimm dir Zeit. Auch andere Chips haben 8 Pins: lies die Beschriftung. Bei einem Flash-Chip steht 25 darin, etwa W25Q128 oder XM25QH64."
+   ],
+   [
+    "Kamera abstecken, dann Pin 1 finden.",
+    "Die Kamera darf beim Aufstecken der Klemme keinen Strom haben. Der Backpack kann an bleiben: Er lässt die Pins der Klemme in Ruhe, bis flashrom läuft. Ein Punkt in einer Ecke des Chips markiert Pin 1."
+   ],
+   [
+    "Klemme aufstecken, roter Draht an Pin 1.",
+    "Klemme öffnen, gerade von oben über den Chip setzen und loslassen. Prüfe den roten Draht: Eine verkehrt herum aufgesteckte Klemme schließt die Stromversorgung des Backpacks kurz, sobald das Flashen beginnt."
+   ],
+   [
+    "Der Tab Flash chip zeigt dieselbe Verdrahtung.",
+    "Für deine Platine gezeichnet, Pin für Pin: Öffne ihn und vergleiche deine Drähte."
+   ],
+   [
+    "VCC: Wer versorgt den Chip beim Flashen mit Strom?",
+    "From the backpack: Die Kamera bleibt abgesteckt, und der Backpack versorgt den Chip. Liest du nur FF oder 00? Wähle From the camera: Die Kamera hat Strom, und der Backpack hält sie im Bootrom."
+   ],
+   [
+    "HOLD: Driven high oder Left alone?",
+    "Driven high passt für die meisten Chips. Chips im Quad-Modus nutzen diesen Pin für Daten: Wähle Left alone. Kein Chip gefunden? Probiere die andere Einstellung."
+   ],
+   [
+    "Den flashrom-Befehl kopieren.",
+    "Er enthält die Adresse dieses Backpacks. flashrom 1.4.0 oder neuer, auf jedem Computer in deinem Netzwerk."
+   ],
+   [
+    "Den Chip zweimal sichern und vergleichen.",
+    "-r liest den ganzen Chip in eine Datei. Lies ihn noch einmal und vergleiche beide mit sha256sum: Zweimal derselbe Hash heißt, das Backup ist gut und die Klemme sitzt an jedem Beinchen."
+   ],
+   [
+    "Dann thingino schreiben.",
+    "-w löscht, schreibt und prüft. VERIFIED heißt, der Chip enthält jetzt genau dein Image."
+   ]
+  ],
+  "lines": [
+   "Wenn eine Kamera gar nicht mehr startet, kannst du ihren Flash-Chip direkt mit einer Klemme neu beschreiben. Verdrahte zuerst den Adapter der Klemme mit dem Backpack: sieben Drähte, einer für jeden Pin des Chips. Pin 3, der Schreibschutz (WP), bleibt unverbunden.",
+   "Jetzt such den Flash-Chip der Kamera. Es ist ein kleiner Chip mit acht Beinchen, oft in der Nähe des Prozessors, manchmal auf der Unterseite der Platine. Nimm dir Zeit: Auch andere Chips haben acht Beinchen. Lies die Beschriftung. Bei einem Flash-Chip steht meistens 25 darin.",
+   "Stecke die Kamera ab, bevor du die Klemme aufsteckst: Sie darf keinen Strom haben. Der Backpack kann an bleiben, denn er lässt die Pins der Klemme in Ruhe, bis flashrom läuft. Dann finde Pin 1: Ein Punkt in einer Ecke des Chips markiert ihn.",
+   "Öffne die Klemme, setze sie gerade von oben über den Chip und lass los, mit dem roten Draht an Pin 1. Prüfe es zweimal: Eine verkehrt herum aufgesteckte Klemme schließt die Stromversorgung des Backpacks kurz, sobald das Flashen beginnt.",
+   "Der Tab Flash chip des Backpacks zeigt dieselbe Verdrahtung, für deine Platine gezeichnet. Vergleiche deine Drähte damit.",
+   "Als Nächstes: Wer versorgt den Chip mit Strom? From the backpack ist die übliche Wahl, mit abgesteckter Kamera. Kommt beim Lesen nur FF oder nur 00 zurück, wähle stattdessen From the camera. Dann hat die Kamera Strom, und der Backpack hält sie im Bootrom, damit sie den Chip in Ruhe lässt.",
+   "Dann der Hold-Pin. Driven high passt für die meisten Chips. Ein Chip im Quad-Modus nutzt diesen Pin für Daten, wähle also Left alone. Wird kein Chip gefunden, probiere die andere Einstellung.",
+   "Kopiere den flashrom-Befehl. Die Adresse dieses Backpacks steckt schon drin. Führe ihn auf einem beliebigen Computer in deinem Netzwerk aus, mit flashrom 1.4 oder neuer.",
+   "Bevor du etwas schreibst, sichere den Chip. Lies ihn in eine Datei, dann noch einmal in eine zweite, und vergleiche beide mit sha256sum. Stimmen die beiden Hashes überein, ist das Backup gut, und die Klemme sitzt an jedem Beinchen.",
+   "Jetzt schreibe thingino. flashrom löscht den Chip, schreibt das Image und liest es zur Kontrolle zurück. Wenn es verified meldet, enthält der Chip genau dein Image."
+  ]
+ }
+}

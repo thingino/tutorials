@@ -1,0 +1,125 @@
+{
+ "setup": {
+  "captions": [
+   [
+    "Install it once, from the browser.",
+    "Plug the backpack into a computer. In Chrome or Edge, open Adafruit’s WebSerial ESPTool, click Connect and pick its port."
+   ],
+   [
+    "Choose the image and click Program.",
+    "thingino-backpack-<chip>.bin from the releases page, offset 0. When it is done, press the board’s reset. Later updates go over Wi-Fi."
+   ],
+   [
+    "Join its Wi-Fi.",
+    "With no network saved, it opens THINGINO-BACKPACK-xxxx. Join it from a phone or a laptop."
+   ],
+   [
+    "Pick your network and enter its passphrase.",
+    "The setup page opens by itself (or go to 172.16.0.1). Save, and the backpack restarts and joins your network."
+   ],
+   [
+    "Then open it by name.",
+    "http://thingino-backpack.local/: the camera’s power, boot pin and USB, and the commands to flash it and reach its console."
+   ]
+  ],
+  "lines": [
+   "A new backpack needs its firmware installed once, and you can do it from your browser. Plug the board into your computer with a USB cable. In Chrome or Edge, open the Adafruit WebSerial ESPTool, click Connect, and pick the board's port from the list.",
+   "Now choose the firmware image you downloaded from the releases page, the one that matches your board's chip. Leave the offset at zero and click Program. It takes a few seconds. When it finishes, press the reset button on the board. You only do this once: later updates go over Wi-Fi.",
+   "A backpack with no network saved starts its own Wi-Fi, named THINGINO-BACKPACK-, followed by four characters. Join it from your phone or laptop.",
+   "The setup page opens by itself. Pick your home network from the list, type its passphrase, and tap Save and restart. The backpack restarts and joins your network.",
+   "Back on your own network, open thingino-backpack.local in a browser. This is the backpack's page: everything you need to power, flash and talk to your camera."
+  ]
+ },
+ "tour": {
+  "captions": [
+   [
+    "Camera: power, boot pin and USB.",
+    "Power cycle the camera, put it in its bootrom, and copy the command that flashes it through this backpack."
+   ],
+   [
+    "Terminal: the camera’s console, in the browser.",
+    "Connect, click the terminal and type. Up to three UARTs, each also on its own network port."
+   ],
+   [
+    "Boot log: the console from the first moment of power.",
+    "Recorded every time the camera powers on, for as long as you set. Copy or download it."
+   ],
+   [
+    "Flash chip: read and write the flash through a clip.",
+    "For a camera that will not start at all: flashrom over the network, with the wiring drawn for your board."
+   ],
+   [
+    "Wiring: which pin goes where.",
+    "The pinout for your backpack board. Pick the board at the top."
+   ],
+   [
+    "Settings: consoles, startup, Wi-Fi and updates.",
+    "Name the UARTs, choose what the camera does when the backpack starts, and update the backpack over Wi-Fi."
+   ]
+  ],
+  "lines": [
+   "The Camera tab is where you control the camera itself. Switch its power, hold its boot pin, or click Enter bootrom to do both in the right order. The page also gives you the command that flashes the camera through this backpack.",
+   "The Terminal tab is the camera's console, right in the browser. Click Connect and you see everything the camera prints as it boots. Click inside the terminal to type.",
+   "The Boot log tab records the console from the very first moment the camera gets power, so you never miss the start of a boot. Choose how long it records, then copy or download the log.",
+   "The Flash chip tab is for a camera that won't start at all. With a clip on the camera's flash chip, you can read and write it directly over the network. The drawing shows which clip wire goes to which pin.",
+   "The Wiring tab shows every connection for your backpack board. If you use a different board, pick it at the top and the drawing changes to match.",
+   "Settings is for everything else: name the consoles, choose whether the camera boots normally or goes to its bootrom when the backpack starts, check the Wi-Fi signal, and update the backpack itself."
+  ]
+ },
+ "clip": {
+  "captions": [
+   [
+    "Wire the clip’s adapter to the backpack.",
+    "Seven wires, one for each pin of the chip. Pin 3, WP, stays unconnected."
+   ],
+   [
+    "Find the camera’s flash chip. Make sure it is the flash.",
+    "Look on both sides of the board, and take your time. Other chips have 8 pins too: read the marking. A flash chip’s has 25 in it, like W25Q128 or XM25QH64."
+   ],
+   [
+    "Unplug the camera, then find pin 1.",
+    "The camera must have no power while you clip on. The backpack can stay on: it leaves the clip’s pins alone until flashrom runs. A dot in one corner of the chip marks pin 1."
+   ],
+   [
+    "Clip on, red wire to pin 1.",
+    "Squeeze the clip open, seat it straight down over the chip, and let go. Check the red wire: a clip on backwards shorts the backpack’s power when flashing starts."
+   ],
+   [
+    "The Flash chip tab shows the same wiring.",
+    "Drawn for your board, pin by pin: open it to check your wires against it."
+   ],
+   [
+    "VCC: who powers the chip while flashing?",
+    "From the backpack: the camera stays unplugged, and the backpack powers the chip. Reads all FF or 00? Choose From the camera: the camera is powered, and the backpack holds it in its bootrom."
+   ],
+   [
+    "HOLD: driven high, or left alone?",
+    "Driven high suits most chips. Chips in quad mode use that pin for data: choose Left alone. No chip found? Try the other setting."
+   ],
+   [
+    "Copy the flashrom command.",
+    "It has this backpack’s address in it. flashrom 1.4.0 or later, on any computer on your network."
+   ],
+   [
+    "Back up the chip twice, and compare.",
+    "-r reads the whole chip into a file. Read it again, then compare the two with sha256sum: the same hash twice means a good backup, and a clip that grips every leg."
+   ],
+   [
+    "Then write thingino.",
+    "-w erases, writes and checks. VERIFIED means the chip now holds exactly your image."
+   ]
+  ],
+  "lines": [
+   "When a camera won't start at all, you can rewrite its flash chip directly, with a clip. First, wire the clip's adapter to the backpack: seven wires, one for each pin of the chip. Pin 3, write protect (WP), stays unconnected.",
+   "Now find the camera's flash chip. It's a small chip with eight legs, often near the processor, and sometimes on the underside of the board. Take your time: other chips have eight legs too. Read the marking. A flash chip's usually has 25 in it.",
+   "Unplug the camera before you clip on: it must have no power. The backpack can stay on, since it leaves the clip's pins alone until flashrom runs. Then find pin 1: a dot in one corner of the chip marks it.",
+   "Squeeze the clip open, seat it straight down over the chip, and let go, with the red wire on pin 1. Check it twice: a clip on backwards shorts the backpack's power when flashing starts.",
+   "The backpack's Flash chip tab shows the same wiring, drawn for your board. Check your wires against it.",
+   "Next, who powers the chip. From the backpack is the usual choice, with the camera unplugged. If a read comes back as all FF, or all 00, choose From the camera instead. Then the camera is powered, and the backpack holds it in its bootrom, so it leaves the chip alone.",
+   "Then the hold pin. Driven high suits most chips. A chip in quad mode uses that pin for data, so choose Left alone. If no chip is found, try the other setting.",
+   "Copy the flashrom command. It already has this backpack's address in it. Run it on any computer on your network, with flashrom 1.4 or later.",
+   "Before you write anything, back up the chip. Read it into a file, then read it again into a second file, and compare the two with sha256sum. If the two hashes match, the backup is good, and the clip is gripping every leg.",
+   "Now write thingino. flashrom erases the chip, writes the image, and reads it back to check it. When it says verified, the chip holds exactly your image."
+  ]
+ }
+}

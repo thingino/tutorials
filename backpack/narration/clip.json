@@ -1,5 +1,4 @@
 {
- "draft": true,
  "lines": [
   "When a camera won't start at all, you can rewrite its flash chip directly, with a clip. First, wire the clip's adapter to the backpack: seven wires, one for each pin of the chip. Pin three, write protect, stays unconnected.",
   "Now find the camera's flash chip. It's a small chip with eight legs, often near the processor, and sometimes on the underside of the board. Take your time: other chips have eight legs too. Read the marking. A flash chip's usually has twenty-five in it.",

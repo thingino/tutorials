@@ -1,5 +1,4 @@
 {
- "draft": true,
  "lines": [
   "A new backpack needs its firmware installed once, and you can do it from your browser. Plug the board into your computer with a USB cable. In Chrome or Edge, open the Adafruit WebSerial ESPTool, click Connect, and pick the board's port from the list.",
   "Now choose the firmware image you downloaded from the releases page, the one that matches your board's chip. Leave the offset at zero and click Program. It takes a few seconds. When it finishes, press the reset button on the board. You only do this once: later updates go over Wi-Fi.",

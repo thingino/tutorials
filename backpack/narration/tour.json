@@ -1,5 +1,4 @@
 {
- "draft": true,
  "lines": [
   "The Camera tab is where you control the camera itself. Switch its power, hold its boot pin, or click Enter bootrom to do both in the right order. The page also gives you the command that flashes the camera through this backpack.",
   "The Terminal tab is the camera's console, right in the browser. Click Connect and you see everything the camera prints as it boots. Click inside the terminal to type.",

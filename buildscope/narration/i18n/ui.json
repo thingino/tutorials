@@ -1,0 +1,497 @@
+{
+ "en": {
+  "play": "Play",
+  "pause": "Pause",
+  "replay": "Replay",
+  "mute": "Mute",
+  "unmute": "Unmute",
+  "subtitles": "Subtitles",
+  "off": "Off",
+  "hint": "Paused: the page in the frame is live. Try it yourself.",
+  "back": "buildscope tutorials",
+  "titles": {
+   "release": [
+    "A release, every camera",
+    "how full each camera's flash is"
+   ],
+   "build": [
+    "One build, tab by tab",
+    "the Wyze Cam v3 in thingino's latest release"
+   ],
+   "delta": [
+    "What changed between releases",
+    "one camera, two releases"
+   ],
+   "own": [
+    "Your own image or build",
+    "analysed in your browser"
+   ],
+   "settings": [
+    "The settings",
+    "language, size units and help hints"
+   ]
+  }
+ },
+ "es": {
+  "play": "Reproducir",
+  "pause": "Pausa",
+  "replay": "Repetir",
+  "mute": "Silenciar",
+  "unmute": "Activar sonido",
+  "subtitles": "Subtítulos",
+  "off": "No",
+  "hint": "En pausa: la página del marco es real. Pruébala tú mismo.",
+  "back": "tutoriales de buildscope",
+  "titles": {
+   "release": [
+    "Un release, todas las cámaras",
+    "qué tan llena está la flash de cada cámara"
+   ],
+   "build": [
+    "Un build, pestaña por pestaña",
+    "la Wyze Cam v3 en el último release de thingino"
+   ],
+   "delta": [
+    "Qué cambió entre releases",
+    "una cámara, dos releases"
+   ],
+   "own": [
+    "Tu propia imagen o build",
+    "analizado en tu navegador"
+   ],
+   "settings": [
+    "Los ajustes",
+    "idioma, unidades de tamaño y sugerencias de ayuda"
+   ]
+  }
+ },
+ "pt": {
+  "play": "Reproduzir",
+  "pause": "Pausar",
+  "replay": "Repetir",
+  "mute": "Silenciar",
+  "unmute": "Ativar som",
+  "subtitles": "Legendas",
+  "off": "Desligado",
+  "hint": "Em pausa: a página no quadro está funcionando. Experimente você mesmo.",
+  "back": "tutoriais do buildscope",
+  "titles": {
+   "release": [
+    "Um release, todas as câmeras",
+    "o quanto a flash de cada câmera está cheia"
+   ],
+   "build": [
+    "Um build, aba por aba",
+    "a Wyze Cam v3 no último release do thingino"
+   ],
+   "delta": [
+    "O que mudou entre releases",
+    "uma câmera, dois releases"
+   ],
+   "own": [
+    "Sua própria imagem ou build",
+    "analisado no seu navegador"
+   ],
+   "settings": [
+    "As configurações",
+    "idioma, unidades de tamanho e dicas de ajuda"
+   ]
+  }
+ },
+ "it": {
+  "play": "Riproduci",
+  "pause": "Pausa",
+  "replay": "Rivedi",
+  "mute": "Muto",
+  "unmute": "Audio",
+  "subtitles": "Sottotitoli",
+  "off": "No",
+  "hint": "In pausa: la pagina nel riquadro è attiva. Provala tu stesso.",
+  "back": "tutorial di buildscope",
+  "titles": {
+   "release": [
+    "Una release, ogni telecamera",
+    "quanto è piena la flash di ogni telecamera"
+   ],
+   "build": [
+    "Una build, scheda per scheda",
+    "la Wyze Cam v3 nell'ultima release di thingino"
+   ],
+   "delta": [
+    "Cosa è cambiato tra le release",
+    "una telecamera, due release"
+   ],
+   "own": [
+    "La tua immagine o build",
+    "analizzata nel tuo browser"
+   ],
+   "settings": [
+    "Le impostazioni",
+    "lingua, unità di misura e suggerimenti di aiuto"
+   ]
+  }
+ },
+ "fr": {
+  "play": "Lecture",
+  "pause": "Pause",
+  "replay": "Rejouer",
+  "mute": "Muet",
+  "unmute": "Son",
+  "subtitles": "Sous-titres",
+  "off": "Aucun",
+  "hint": "En pause : la page dans le cadre est bien réelle. Essayez-la vous-même.",
+  "back": "tutoriels de buildscope",
+  "titles": {
+   "release": [
+    "Une release, toutes les caméras",
+    "à quel point la flash de chaque caméra est pleine"
+   ],
+   "build": [
+    "Un build, onglet par onglet",
+    "la Wyze Cam v3 dans la dernière release de thingino"
+   ],
+   "delta": [
+    "Ce qui change entre les releases",
+    "une caméra, deux releases"
+   ],
+   "own": [
+    "Votre image ou votre build",
+    "analysé dans votre navigateur"
+   ],
+   "settings": [
+    "Les paramètres",
+    "langue, unités de taille et astuces d’aide"
+   ]
+  }
+ },
+ "de": {
+  "play": "Abspielen",
+  "pause": "Pause",
+  "replay": "Neustart",
+  "mute": "Stumm",
+  "unmute": "Ton an",
+  "subtitles": "Untertitel",
+  "off": "Aus",
+  "hint": "Pausiert: Die Seite im Rahmen ist live. Probier sie einfach aus.",
+  "back": "buildscope-Tutorials",
+  "titles": {
+   "release": [
+    "Ein Release, jede Kamera",
+    "wie voll der Flash jeder Kamera ist"
+   ],
+   "build": [
+    "Ein Build, Tab für Tab",
+    "die Wyze Cam v3 im neuesten thingino-Release"
+   ],
+   "delta": [
+    "Was sich zwischen Releases geändert hat",
+    "eine Kamera, zwei Releases"
+   ],
+   "own": [
+    "Dein eigenes Image oder Build",
+    "analysiert in deinem Browser"
+   ],
+   "settings": [
+    "Die Einstellungen",
+    "Sprache, Größeneinheiten und Hilfehinweise"
+   ]
+  }
+ },
+ "nl": {
+  "play": "Afspelen",
+  "pause": "Pauze",
+  "replay": "Opnieuw",
+  "mute": "Dempen",
+  "unmute": "Geluid aan",
+  "subtitles": "Ondertitels",
+  "off": "Uit",
+  "hint": "Gepauzeerd: de pagina in het kader is live. Probeer het zelf.",
+  "back": "buildscope-tutorials",
+  "titles": {
+   "release": [
+    "Een release, elke camera",
+    "hoe vol de flash van elke camera is"
+   ],
+   "build": [
+    "Eén build, tab voor tab",
+    "de Wyze Cam v3 in de nieuwste thingino-release"
+   ],
+   "delta": [
+    "Wat er tussen releases veranderde",
+    "één camera, twee releases"
+   ],
+   "own": [
+    "Je eigen image of build",
+    "geanalyseerd in je browser"
+   ],
+   "settings": [
+    "De instellingen",
+    "taal, groottes en hulphints"
+   ]
+  }
+ },
+ "pl": {
+  "play": "Odtwórz",
+  "pause": "Pauza",
+  "replay": "Od nowa",
+  "mute": "Wycisz",
+  "unmute": "Włącz dźwięk",
+  "subtitles": "Napisy",
+  "off": "Wył.",
+  "hint": "Pauza: strona w ramce działa naprawdę. Śmiało, kliknij.",
+  "back": "samouczki buildscope",
+  "titles": {
+   "release": [
+    "Release, każda kamera",
+    "jak bardzo zapełniony jest flash każdej kamery"
+   ],
+   "build": [
+    "Jeden build, karta po karcie",
+    "Wyze Cam v3 w najnowszym release’ie thingino"
+   ],
+   "delta": [
+    "Co zmieniło się między release’ami",
+    "jedna kamera, dwa release’y"
+   ],
+   "own": [
+    "Twój własny obraz lub build",
+    "analizowany w twojej przeglądarce"
+   ],
+   "settings": [
+    "Ustawienia",
+    "język, jednostki rozmiaru i podpowiedzi"
+   ]
+  }
+ },
+ "ru": {
+  "play": "Пуск",
+  "pause": "Пауза",
+  "replay": "Заново",
+  "mute": "Выкл. звук",
+  "unmute": "Звук",
+  "subtitles": "Субтитры",
+  "off": "Выкл.",
+  "hint": "Пауза: страница в рамке работает по-настоящему. Попробуйте сами.",
+  "back": "уроки по buildscope",
+  "titles": {
+   "release": [
+    "Релиз, каждая камера",
+    "насколько заполнена флеш-память каждой камеры"
+   ],
+   "build": [
+    "Одна сборка, вкладка за вкладкой",
+    "Wyze Cam v3 в последнем релизе thingino"
+   ],
+   "delta": [
+    "Что изменилось между релизами",
+    "одна камера, два релиза"
+   ],
+   "own": [
+    "Ваш образ или сборка",
+    "анализ в вашем браузере"
+   ],
+   "settings": [
+    "Настройки",
+    "язык, единицы размера и подсказки"
+   ]
+  }
+ },
+ "uk": {
+  "play": "Грати",
+  "pause": "Пауза",
+  "replay": "Знову",
+  "mute": "Вимк. звук",
+  "unmute": "Звук",
+  "subtitles": "Субтитри",
+  "off": "Вимк.",
+  "hint": "Пауза: сторінка в рамці справжня. Спробуйте самі.",
+  "back": "уроки з buildscope",
+  "titles": {
+   "release": [
+    "Реліз, кожна камера",
+    "наскільки заповнена флеш-пам’ять кожної камери"
+   ],
+   "build": [
+    "Одна збірка, вкладка за вкладкою",
+    "Wyze Cam v3 в останньому релізі thingino"
+   ],
+   "delta": [
+    "Що змінилося між релізами",
+    "одна камера, два релізи"
+   ],
+   "own": [
+    "Ваш образ або збірка",
+    "аналіз у вашому браузері"
+   ],
+   "settings": [
+    "Налаштування",
+    "мова, одиниці розміру та підказки"
+   ]
+  }
+ },
+ "tr": {
+  "play": "Oynat",
+  "pause": "Duraklat",
+  "replay": "Tekrar",
+  "mute": "Sessiz",
+  "unmute": "Sesli",
+  "subtitles": "Altyazı",
+  "off": "Kapalı",
+  "hint": "Duraklatıldı: çerçevedeki sayfa canlı. Kendin dene.",
+  "back": "buildscope eğitimleri",
+  "titles": {
+   "release": [
+    "Bir release, her kamera",
+    "her kameranın flash’ı ne kadar dolu"
+   ],
+   "build": [
+    "Bir build, sekme sekme",
+    "thingino’nun en yeni release’inde Wyze Cam v3"
+   ],
+   "delta": [
+    "Release’ler arasında ne değişti",
+    "bir kamera, iki release"
+   ],
+   "own": [
+    "Kendi imajın ya da build’in",
+    "tarayıcında analiz edilir"
+   ],
+   "settings": [
+    "Ayarlar",
+    "dil, boyut birimleri ve yardım ipuçları"
+   ]
+  }
+ },
+ "ar": {
+  "play": "تشغيل",
+  "pause": "إيقاف مؤقت",
+  "replay": "إعادة",
+  "mute": "كتم",
+  "unmute": "إلغاء الكتم",
+  "subtitles": "الترجمة",
+  "off": "إيقاف",
+  "hint": "متوقف مؤقتًا: الصفحة داخل الإطار تعمل فعليًا. جرّبها بنفسك.",
+  "back": "دروس buildscope",
+  "titles": {
+   "release": [
+    "إصدار، وكل كاميرا",
+    "مدى امتلاء فلاش كل كاميرا"
+   ],
+   "build": [
+    "بناء واحد، تبويبًا تبويبًا",
+    "كاميرا Wyze Cam v3 في أحدث إصدار من thingino"
+   ],
+   "delta": [
+    "ما الذي تغيّر بين الإصدارات",
+    "كاميرا واحدة، وإصداران"
+   ],
+   "own": [
+    "صورتك أو بناؤك الخاص",
+    "يُحلَّل في متصفحك"
+   ],
+   "settings": [
+    "الإعدادات",
+    "اللغة ووحدات الحجم وتلميحات المساعدة"
+   ]
+  }
+ },
+ "zh-CN": {
+  "play": "播放",
+  "pause": "暂停",
+  "replay": "重播",
+  "mute": "静音",
+  "unmute": "取消静音",
+  "subtitles": "字幕",
+  "off": "关闭",
+  "hint": "已暂停：框内的页面是真实可用的，快自己点点看。",
+  "back": "buildscope 教程",
+  "titles": {
+   "release": [
+    "一个发行版，每台摄像头",
+    "每台摄像头的闪存有多满"
+   ],
+   "build": [
+    "一个构建，逐个标签页",
+    "thingino 最新发行版中的 Wyze Cam v3"
+   ],
+   "delta": [
+    "发行版之间有什么变化",
+    "一台摄像头，两个发行版"
+   ],
+   "own": [
+    "你自己的镜像或构建",
+    "在浏览器中分析"
+   ],
+   "settings": [
+    "设置",
+    "语言、大小单位和帮助提示"
+   ]
+  }
+ },
+ "ja": {
+  "play": "再生",
+  "pause": "一時停止",
+  "replay": "もう一度",
+  "mute": "ミュート",
+  "unmute": "ミュート解除",
+  "subtitles": "字幕",
+  "off": "オフ",
+  "hint": "一時停止中：フレーム内のページは実際に動きます。自由に操作してみてください。",
+  "back": "buildscope チュートリアル",
+  "titles": {
+   "release": [
+    "リリースと、すべてのカメラ",
+    "各カメラのフラッシュの使用率"
+   ],
+   "build": [
+    "ひとつのビルドを、タブごとに",
+    "thingino の最新リリースの Wyze Cam v3"
+   ],
+   "delta": [
+    "リリース間で何が変わったか",
+    "ひとつのカメラ、ふたつのリリース"
+   ],
+   "own": [
+    "自分のイメージやビルド",
+    "ブラウザ内で解析"
+   ],
+   "settings": [
+    "設定",
+    "言語、サイズの単位、ヘルプヒント"
+   ]
+  }
+ },
+ "ko": {
+  "play": "재생",
+  "pause": "일시정지",
+  "replay": "다시",
+  "mute": "음소거",
+  "unmute": "소리 켜기",
+  "subtitles": "자막",
+  "off": "끄기",
+  "hint": "일시정지: 프레임 안의 페이지는 실제로 작동해요. 직접 눌러 보세요.",
+  "back": "buildscope 튜토리얼",
+  "titles": {
+   "release": [
+    "릴리스와 모든 카메라",
+    "각 카메라의 플래시 점유율"
+   ],
+   "build": [
+    "빌드 하나, 탭별로",
+    "thingino 최신 릴리스의 Wyze Cam v3"
+   ],
+   "delta": [
+    "릴리스 사이에 바뀐 것",
+    "카메라 하나, 릴리스 둘"
+   ],
+   "own": [
+    "자신의 image나 빌드",
+    "브라우저에서 분석"
+   ],
+   "settings": [
+    "설정",
+    "언어, 크기 단위, 도움말 힌트"
+   ]
+  }
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "release": {
+  "captions": [
+   [
+    "buildscope: bir firmware imajında neler var ve flash ne kadar dolu.",
+    "Kendi imajını bırak ya da bir thingino release’i aç: her şey tarayıcında analiz edilir."
+   ],
+   [
+    "\"Open the latest\"i aç.",
+    "thingino, derlediği her kamera için her release’le birlikte bir rapor yayımlar."
+   ],
+   [
+    "Release’deki her kamera.",
+    "Flash boyutu, rootfs boyutu ve en dolu bölümü, ne kadar dolu olduğuyla."
+   ],
+   [
+    "\"fill\" sırasına göre: yeri en çabuk bitecek kameralar önce gelir.",
+    "%100’e yakın bir bölüm, o imajda yeni bir şey için az yer bırakır."
+   ],
+   [
+    "\"map\" her kameranın flash’ını ölçekli çizer.",
+    "Bölüm bölüm, böylece 8, 16 ve 32 MB düzenler yan yana durur."
+   ],
+   [
+    "Filtrele, sonra birini aç.",
+    "Kameraya, çipe ya da sensöre göre. Bir build’i açmak onunla ilgili her şeyi gösterir."
+   ]
+  ]
+ },
+ "build": {
+  "captions": [
+   [
+    "\"Flash\": her bölüm ve ne kadar dolu olduğu.",
+    "Her biri geldiği imajla karşılaştırılır. Burada rootfs %98.9 dolu."
+   ],
+   [
+    "\"Environment\": U-Boot’un değişkenleri.",
+    "İmajda saklandığı gibi: kamera, hiçbir şey değişmeden önce neyle açılıyor."
+   ],
+   [
+    "\"Packages\": yeri ne kaplıyor.",
+    "Paket paket, sıkıştırılmamış ve flash’taki haline yakın. \"map\" her birinin rootfs içindeki payını gösterir."
+   ],
+   [
+    "\"Files\": rootfs’teki her dosya.",
+    "Boyutuyla ve onu kuran paketle. İçine bakmak için bir klasör aç."
+   ],
+   [
+    "\"Kernel\": modülleri ve yapılandırması.",
+    "Hangi modüller geliyor, hangileri açılışta yükleniyor ve neler gömülü."
+   ],
+   [
+    "\"Build\": her paketin derlenmesi ne kadar sürdü.",
+    "Build’in kendi günlüğünden: dakikaların nereye gittiği."
+   ]
+  ]
+ },
+ "delta": {
+  "captions": [
+   [
+    "\"Delta\": aynı kameranın önceki bir release’i.",
+    "Karşılaştırılacak release’i seç: \"baseline\"."
+   ],
+   [
+    "Neler büyüdü, neler küçüldü.",
+    "rootfs, paketler, çekirdek modülleri ve çekirdek, build, cihaz ve ortam yapılandırmaları."
+   ],
+   [
+    "Bölüm bölüm.",
+    "Burada rootfs 46 KiB büyüdü, çekirdek 12 KiB küçüldü."
+   ],
+   [
+    "Değişiklikleri görmek için bir sayıyı aç.",
+    "Değişen her çekirdek yapılandırma seçeneği, her release’teki değeriyle."
+   ]
+  ]
+ },
+ "own": {
+  "captions": [
+   [
+    "Kendi imajın ya da build’in.",
+    "Bir firmware .bin’i, bunlardan oluşan bir klasörü ya da bir rapor bırak: hiçbir şey yüklenmez, hepsi burada analiz edilir."
+   ],
+   [
+    "En çok şeyi rapor gösterir.",
+    "buildscope export, bir build’in çıktı klasöründe çalıştırılınca her paket ve dosyayla bir rapor yazar. Çıplak bir .bin yalnızca flash’ını gösterir."
+   ],
+   [
+    "Bir release’in build’leriyle aynı sekmeler.",
+    "Yaptığın build için flash, paketler, dosyalar, çekirdek ve build süreleri."
+   ]
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "\"Settings\": üstteki dişli.",
+    "Dil, boyutların nasıl gösterileceği ve yardım ipuçları."
+   ],
+   [
+    "Boyutlar: \"KiB / MiB\", \"bytes\" ya da \"hex\".",
+    "\"hex\" boyutları flash adresleriyle hizalar."
+   ],
+   [
+    "Yardım ipuçları.",
+    "Aç, bir denetimin üzerine gelince açıklasın."
+   ]
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "page": "The Settings",
+ "title": "The settings",
+ "sub": "language, size units and help hints",
+ "steps": [
+  {
+   "src": "sim/buildscope/index.html?fleet=firmware-2026-11-05#n=wyze_cam3_t31x_gc2053_atbm6031-3.10.14-uclibc&t=flash",
+   "actions": [
+    {
+     "caption": [
+      "Settings: the gear at the top.",
+      "The language, how sizes are shown, and help hints."
+     ]
+    },
+    {
+     "wait": 5333
+    },
+    {
+     "click": "header .iconbtn:last-of-type"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "caption": [
+      "Sizes: KiB and MiB, bytes, or hex.",
+      "Hex lines sizes up with flash addresses."
+     ]
+    },
+    {
+     "wait": 4933
+    },
+    {
+     "click": ".dialog button",
+     "text": "hex"
+    },
+    {
+     "wait": 2200
+    },
+    {
+     "click": ".dialog button",
+     "text": "KiB / MiB"
+    },
+    {
+     "wait": 800
+    },
+    {
+     "caption": [
+      "Help hints.",
+      "Switch them on, and pointing at a control explains it."
+     ]
+    },
+    {
+     "wait": 4333
+    },
+    {
+     "click": "input[type=checkbox]"
+    },
+    {
+     "wait": 1000
+    },
+    {
+     "click": ".dialog button",
+     "text": "Close"
+    },
+    {
+     "wait": 800
+    },
+    {
+     "hover": ".tab:nth-child(3)"
+    },
+    {
+     "wait": 3000
+    }
+   ]
+  }
+ ]
+}

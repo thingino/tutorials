@@ -1,0 +1,110 @@
+{
+ "release": {
+  "captions": [
+   [
+    "buildscope : ce que contient une image de firmware et à quel point la flash est pleine.",
+    "Déposez votre image ou ouvrez une release de thingino : tout est analysé dans votre navigateur."
+   ],
+   [
+    "Ouvrez Open the latest.",
+    "thingino publie un rapport pour chaque caméra qu’il compile, avec chaque release."
+   ],
+   [
+    "Toutes les caméras de la release.",
+    "La taille de sa flash, celle de son rootfs et sa partition la plus pleine, avec son remplissage."
+   ],
+   [
+    "Triées par fill : les caméras les plus proches de manquer de place d’abord.",
+    "Une partition proche de 100 % laisse peu de place pour du nouveau dans cette image."
+   ],
+   [
+    "La map dessine la flash de chaque caméra à l’échelle.",
+    "Partition par partition, donc les dispositions de 8, 16 et 32 MB se côtoient."
+   ],
+   [
+    "Filtrez, puis ouvrez-en une.",
+    "Par caméra, puce ou capteur. Ouvrir un build montre tout à son sujet."
+   ]
+  ]
+ },
+ "build": {
+  "captions": [
+   [
+    "Flash : chaque partition et son remplissage.",
+    "Chacune est vérifiée par rapport à l’image d’où elle vient. Ici le rootfs est plein à 98.9 %."
+   ],
+   [
+    "Environment : les variables de U-Boot.",
+    "Telles qu’elles sont stockées dans l’image : avec quoi la caméra démarre, avant tout changement."
+   ],
+   [
+    "Packages : ce qui prend la place.",
+    "Paquet par paquet, non compressé et à peu près tel quel sur la flash. La map montre la part de chacun dans le rootfs."
+   ],
+   [
+    "Files : chaque fichier du rootfs.",
+    "Avec sa taille et le paquet qui l’a installé. Ouvrez un dossier pour regarder dedans."
+   ],
+   [
+    "Kernel : ses modules et sa config.",
+    "Quels modules sont fournis, lesquels se chargent au démarrage et ce qui est intégré."
+   ],
+   [
+    "Build : le temps de build de chaque paquet.",
+    "D’après le journal du build : où sont passées les minutes."
+   ]
+  ]
+ },
+ "delta": {
+  "captions": [
+   [
+    "Delta : la même caméra dans une release antérieure.",
+    "Choisissez la release à comparer : la baseline."
+   ],
+   [
+    "Ce qui a grossi et ce qui a rétréci.",
+    "Le rootfs, les paquets, les modules du noyau, et les configs du noyau, du build, de l’appareil et de l’environnement."
+   ],
+   [
+    "Partition par partition.",
+    "Ici le rootfs a grossi de 46 KiB et le noyau a rétréci de 12 KiB."
+   ],
+   [
+    "Ouvrez un compteur pour voir les changements.",
+    "Chaque option de config du noyau modifiée, avec sa valeur dans chaque release."
+   ]
+  ]
+ },
+ "own": {
+  "captions": [
+   [
+    "Votre image ou votre build.",
+    "Déposez un .bin de firmware, un dossier de .bin ou un rapport : rien n’est envoyé, tout est analysé ici."
+   ],
+   [
+    "Un rapport montre le plus de choses.",
+    "buildscope export, lancé sur le dossier de sortie d’un build, en écrit un avec chaque paquet et fichier. Un .bin seul montre sa flash."
+   ],
+   [
+    "Les mêmes onglets que pour les builds d’une release.",
+    "Flash, paquets, fichiers, noyau et temps de build, pour le build que vous avez fait."
+   ]
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "Settings : l’engrenage en haut.",
+    "La langue, l’affichage des tailles et les astuces d’aide."
+   ],
+   [
+    "Tailles : KiB / MiB, bytes ou hex.",
+    "hex aligne les tailles sur les adresses de la flash."
+   ],
+   [
+    "Astuces d’aide.",
+    "Activez-les, et pointer un contrôle l’explique."
+   ]
+  ]
+ }
+}

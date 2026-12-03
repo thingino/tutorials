@@ -1,0 +1,110 @@
+{
+ "release": {
+  "captions": [
+   [
+    "buildscope: what is in a firmware image, and how full the flash is.",
+    "Drop in your own image, or open a thingino release: everything is analysed in your browser."
+   ],
+   [
+    "Open the latest release.",
+    "Thingino publishes a report for every camera it builds, with each release."
+   ],
+   [
+    "Every camera in the release.",
+    "Its flash size, the size of its root filesystem, and its fullest partition, with how full it is."
+   ],
+   [
+    "Sorted by fill: the cameras closest to running out of room come first.",
+    "A partition near 100% leaves little space for anything new in that image."
+   ],
+   [
+    "The map draws every camera's flash to scale.",
+    "Partition by partition, so 8, 16 and 32 MB layouts sit side by side."
+   ],
+   [
+    "Filter, then open one.",
+    "By camera, chip or sensor. Opening a build shows everything about it."
+   ]
+  ]
+ },
+ "build": {
+  "captions": [
+   [
+    "Flash: every partition, and how full it is.",
+    "Each one is checked against the image it came from. Here the root filesystem is 98.9% full."
+   ],
+   [
+    "Environment: U-Boot's variables.",
+    "As they are stored in the image: what the camera boots with, before anything is changed."
+   ],
+   [
+    "Packages: what takes the space.",
+    "Package by package, uncompressed and roughly on flash. The map shows each one's share of the root filesystem."
+   ],
+   [
+    "Files: every file in the root filesystem.",
+    "With its size and the package that installed it. Open a folder to look inside."
+   ],
+   [
+    "Kernel: its modules and its config.",
+    "Which modules ship, which load at boot, and what is built in."
+   ],
+   [
+    "Build: how long each package took to build.",
+    "From the build's own log: where the minutes went."
+   ]
+  ]
+ },
+ "delta": {
+  "captions": [
+   [
+    "Delta: the same camera in an earlier release.",
+    "Pick the release to compare against: the baseline."
+   ],
+   [
+    "What grew, and what shrank.",
+    "The root filesystem, packages, kernel modules, and the kernel, build, device and environment configs."
+   ],
+   [
+    "Partition by partition.",
+    "Here the root filesystem grew by 46 KiB, and the kernel shrank by 12 KiB."
+   ],
+   [
+    "Open a count to see the changes.",
+    "Each kernel config option that changed, with its value in each release."
+   ]
+  ]
+ },
+ "own": {
+  "captions": [
+   [
+    "Your own image, or your own build.",
+    "Drop a firmware .bin, a folder of them, or a report: nothing is uploaded, it is all analysed here."
+   ],
+   [
+    "A report has the most to show.",
+    "buildscope export, run on a build's output folder, writes one with every package and file. A bare .bin shows its flash."
+   ],
+   [
+    "The same tabs as a release's builds.",
+    "Flash, packages, files, kernel and build times, for the build you made."
+   ]
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "Settings: the gear at the top.",
+    "The language, how sizes are shown, and help hints."
+   ],
+   [
+    "Sizes: KiB and MiB, bytes, or hex.",
+    "Hex lines sizes up with flash addresses."
+   ],
+   [
+    "Help hints.",
+    "Switch them on, and pointing at a control explains it."
+   ]
+  ]
+ }
+}

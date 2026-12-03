@@ -1,0 +1,126 @@
+{
+ "page": "A Release",
+ "title": "A release, every camera",
+ "sub": "how full each camera's flash is",
+ "steps": [
+  {
+   "src": "sim/buildscope/index.html",
+   "actions": [
+    {
+     "caption": [
+      "buildscope: what is in a firmware image, and how full the flash is.",
+      "Drop in your own image, or open a thingino release: everything is analysed in your browser."
+     ]
+    },
+    {
+     "wait": 10533
+    },
+    {
+     "hover": ".fleet-entry"
+    },
+    {
+     "wait": 1500
+    },
+    {
+     "caption": [
+      "Open the latest release.",
+      "Thingino publishes a report for every camera it builds, with each release."
+     ]
+    },
+    {
+     "wait": 6533
+    },
+    {
+     "click": ".fleet-entry .btn"
+    },
+    {
+     "waitFor": "tbody tr.rowlink",
+     "est": 1500
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "caption": [
+      "Every camera in the release.",
+      "Its flash size, the size of its root filesystem, and its fullest partition, with how full it is."
+     ]
+    },
+    {
+     "wait": 8267
+    },
+    {
+     "click": "thead th",
+     "text": "fill"
+    },
+    {
+     "wait": 1000
+    },
+    {
+     "wait": 1600
+    },
+    {
+     "caption": [
+      "Sorted by fill: the cameras closest to running out of room come first.",
+      "A partition near 100% leaves little space for anything new in that image."
+     ]
+    },
+    {
+     "wait": 9533
+    },
+    {
+     "click": ".viewtoggle-btn",
+     "text": "map"
+    },
+    {
+     "wait": 1500
+    },
+    {
+     "caption": [
+      "The map draws every camera's flash to scale.",
+      "Partition by partition, so 8, 16 and 32 MB layouts sit side by side."
+     ]
+    },
+    {
+     "wait": 7467
+    },
+    {
+     "click": ".viewtoggle-btn",
+     "text": "table"
+    },
+    {
+     "wait": 800
+    },
+    {
+     "caption": [
+      "Filter, then open one.",
+      "By camera, chip or sensor. Opening a build shows everything about it."
+     ]
+    },
+    {
+     "wait": 6067
+    },
+    {
+     "click": ".search"
+    },
+    {
+     "type": ".search",
+     "value": "wyze_cam3_t31x"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "click": "tbody tr.rowlink"
+    },
+    {
+     "waitFor": ".tab",
+     "est": 1500
+    },
+    {
+     "wait": 3000
+    }
+   ]
+  }
+ ]
+}

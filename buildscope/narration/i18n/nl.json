@@ -1,0 +1,110 @@
+{
+ "release": {
+  "captions": [
+   [
+    "buildscope: wat er in een firmware-image zit en hoe vol de flash is.",
+    "Sleep je eigen image erin of open een thingino-release: alles wordt in je browser geanalyseerd."
+   ],
+   [
+    "Open “Open the latest”.",
+    "thingino publiceert bij elke release een rapport voor elke camera die het bouwt."
+   ],
+   [
+    "Elke camera in de release.",
+    "De flashgrootte, de grootte van de rootfs en de volste partitie, met hoe vol die is."
+   ],
+   [
+    "Gesorteerd op “fill”: de camera’s die het dichtst bij een volle partitie zitten staan eerst.",
+    "Een partitie bij 100% laat weinig ruimte voor iets nieuws in die image."
+   ],
+   [
+    "De “map” tekent de flash van elke camera op schaal.",
+    "Partitie voor partitie, dus indelingen van 8, 16 en 32 MB staan naast elkaar."
+   ],
+   [
+    "Filter en open er een.",
+    "Op camera, chip of sensor. Een build openen toont alles erover."
+   ]
+  ]
+ },
+ "build": {
+  "captions": [
+   [
+    "“Flash”: elke partitie en hoe vol die is.",
+    "Elke wordt gecontroleerd tegen de image waaruit ze komt. Hier is de rootfs 98.9% vol."
+   ],
+   [
+    "“Environment”: de variabelen van U-Boot.",
+    "Zoals ze in de image staan: waarmee de camera opstart, voordat iets wordt gewijzigd."
+   ],
+   [
+    "“Packages”: wat de ruimte inneemt.",
+    "Pakket voor pakket, ongecomprimeerd en ongeveer zoals op de flash. De “map” toont het aandeel van elk in de rootfs."
+   ],
+   [
+    "“Files”: elk bestand in de rootfs.",
+    "Met zijn grootte en het pakket dat het installeerde. Open een map om erin te kijken."
+   ],
+   [
+    "“Kernel”: de modules en de config.",
+    "Welke modules meekomen, welke bij het opstarten laden en wat is ingebouwd."
+   ],
+   [
+    "“Build”: hoe lang elk pakket nodig had om te bouwen.",
+    "Uit het eigen log van de build: waar de minuten heen gingen."
+   ]
+  ]
+ },
+ "delta": {
+  "captions": [
+   [
+    "“Delta”: dezelfde camera in een eerdere release.",
+    "Kies de release om mee te vergelijken: de “baseline”."
+   ],
+   [
+    "Wat groeide en wat kromp.",
+    "De rootfs, pakketten, kernelmodules en de configs van kernel, build, apparaat en omgeving."
+   ],
+   [
+    "Partitie voor partitie.",
+    "Hier groeide de rootfs met 46 KiB en kromp de kernel met 12 KiB."
+   ],
+   [
+    "Open een aantal om de wijzigingen te zien.",
+    "Elke gewijzigde kernelconfig-optie, met zijn waarde in elke release."
+   ]
+  ]
+ },
+ "own": {
+  "captions": [
+   [
+    "Je eigen image of build.",
+    "Sleep een firmware-.bin erin, een map ervan of een rapport: er wordt niets geüpload, alles wordt hier geanalyseerd."
+   ],
+   [
+    "Een rapport laat het meest zien.",
+    "buildscope export, uitgevoerd op de uitvoermap van een build, schrijft er een met elk pakket en bestand. Een kale .bin toont zijn flash."
+   ],
+   [
+    "Dezelfde tabs als bij de builds van een release.",
+    "Flash, pakketten, bestanden, kernel en buildtijden, voor de build die je maakte."
+   ]
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "“Settings”: het tandwiel bovenaan.",
+    "De taal, hoe groottes worden getoond en hulphints."
+   ],
+   [
+    "Groottes: “KiB / MiB”, “bytes” of “hex”.",
+    "“hex” lijnt groottes uit met de flashadressen."
+   ],
+   [
+    "Hulphints.",
+    "Zet ze aan, en aanwijzen van een bedieningselement legt het uit."
+   ]
+  ]
+ }
+}

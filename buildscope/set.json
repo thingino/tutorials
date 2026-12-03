@@ -1,0 +1,18 @@
+{
+ "title": "buildscope",
+ "short": "buildscope",
+ "description": "What is in a firmware image, and how full its flash is: every camera in a thingino release, one build tab by tab, and how a build changed between releases.",
+ "back": "buildscope tutorials",
+ "scenes": [
+  "release",
+  "build",
+  "delta",
+  "own",
+  "settings"
+ ],
+ "files": [
+  "sim/buildscope-shim.js",
+  "sim/buildscope-report.json"
+ ],
+ "prepare": "prepare.py"
+}

@@ -1,0 +1,75 @@
+{
+ "page": "Your Own Build",
+ "title": "Your own image or build",
+ "sub": "analysed in your browser",
+ "steps": [
+  {
+   "src": "sim/buildscope/index.html",
+   "actions": [
+    {
+     "caption": [
+      "Your own image, or your own build.",
+      "Drop a firmware .bin, a folder of them, or a report: nothing is uploaded, it is all analysed here."
+     ]
+    },
+    {
+     "wait": 8800
+    },
+    {
+     "hover": ".drop, .dropzone, button.btn"
+    },
+    {
+     "wait": 1500
+    },
+    {
+     "caption": [
+      "A report has the most to show.",
+      "buildscope export, run on a build's output folder, writes one with every package and file. A bare .bin shows its flash."
+     ]
+    },
+    {
+     "wait": 9933
+    },
+    {
+     "click": "button.btn",
+     "text": "choose files"
+    },
+    {
+     "wait": 700
+    },
+    {
+     "file": "input[type=file]",
+     "name": "buildscope-report.json",
+     "url": "../buildscope-report.json",
+     "mime": "application/json"
+    },
+    {
+     "waitFor": ".tab",
+     "est": 1500
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "caption": [
+      "The same tabs as a release's builds.",
+      "Flash, packages, files, kernel and build times, for the build you made."
+     ]
+    },
+    {
+     "wait": 7133
+    },
+    {
+     "click": ".tab",
+     "text": "Packages"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "wait": 2000
+    }
+   ]
+  }
+ ]
+}

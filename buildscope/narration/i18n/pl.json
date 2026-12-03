@@ -1,0 +1,110 @@
+{
+ "release": {
+  "captions": [
+   [
+    "buildscope: co jest w obrazie firmware’u i jak bardzo zapełniony jest flash.",
+    "Wrzuć własny obraz albo otwórz release thingino: wszystko jest analizowane w twojej przeglądarce."
+   ],
+   [
+    "Otwórz „Open the latest”.",
+    "thingino publikuje raport dla każdej budowanej kamery, z każdym release’em."
+   ],
+   [
+    "Każda kamera w release’ie.",
+    "Rozmiar jej flasha, rozmiar rootfs i najbardziej zapełniona partycja, wraz z zapełnieniem."
+   ],
+   [
+    "Posortowane według „fill”: najpierw kamery najbliższe wyczerpania miejsca.",
+    "Partycja bliska 100% zostawia mało miejsca na cokolwiek nowego w tym obrazie."
+   ],
+   [
+    "Widok „map” rysuje flash każdej kamery w skali.",
+    "Partycja po partycji, więc układy 8, 16 i 32 MB leżą obok siebie."
+   ],
+   [
+    "Przefiltruj i otwórz jedną.",
+    "Według kamery, układu lub sensora. Otwarcie builda pokazuje o nim wszystko."
+   ]
+  ]
+ },
+ "build": {
+  "captions": [
+   [
+    "„Flash”: każda partycja i jak bardzo jest zapełniona.",
+    "Każda jest sprawdzana z obrazem, z którego pochodzi. Tu rootfs jest zapełniony w 98.9%."
+   ],
+   [
+    "„Environment”: zmienne U-Boot.",
+    "Tak, jak są zapisane w obrazie: z czym kamera startuje, zanim cokolwiek zmieni."
+   ],
+   [
+    "„Packages”: co zajmuje miejsce.",
+    "Pakiet po pakiecie, nieskompresowane i mniej więcej tak, jak we flashu. Widok „map” pokazuje udział każdego w rootfs."
+   ],
+   [
+    "„Files”: każdy plik w rootfs.",
+    "Z rozmiarem i pakietem, który go zainstalował. Otwórz folder, by zajrzeć do środka."
+   ],
+   [
+    "„Kernel”: moduły i konfiguracja.",
+    "Które moduły są dołączone, które ładują się przy starcie i co jest wbudowane."
+   ],
+   [
+    "„Build”: ile budował się każdy pakiet.",
+    "Z własnego logu builda: gdzie poszły minuty."
+   ]
+  ]
+ },
+ "delta": {
+  "captions": [
+   [
+    "„Delta”: ta sama kamera we wcześniejszym release’ie.",
+    "Wybierz release do porównania: „baseline”."
+   ],
+   [
+    "Co urosło, a co się zmniejszyło.",
+    "rootfs, pakiety, moduły jądra oraz konfiguracje jądra, builda, urządzenia i środowiska."
+   ],
+   [
+    "Partycja po partycji.",
+    "Tu rootfs urósł o 46 KiB, a jądro zmniejszyło się o 12 KiB."
+   ],
+   [
+    "Otwórz liczbę, by zobaczyć zmiany.",
+    "Każda zmieniona opcja konfiguracji jądra, z wartością w każdym release’ie."
+   ]
+  ]
+ },
+ "own": {
+  "captions": [
+   [
+    "Twój własny obraz lub build.",
+    "Upuść plik firmware .bin, folder z nimi albo raport: nic nie jest wysyłane, wszystko analizuje się tutaj."
+   ],
+   [
+    "Raport pokazuje najwięcej.",
+    "buildscope export, uruchomiony na folderze wyjściowym builda, zapisuje go z każdym pakietem i plikiem. Sam .bin pokazuje swój flash."
+   ],
+   [
+    "Te same karty co przy buildach release’u.",
+    "Flash, pakiety, pliki, jądro i czasy budowania, dla zrobionego przez ciebie builda."
+   ]
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "„Settings”: zębatka u góry.",
+    "Język, sposób pokazywania rozmiarów i podpowiedzi."
+   ],
+   [
+    "Rozmiary: „KiB / MiB”, „bytes” lub „hex”.",
+    "„hex” wyrównuje rozmiary z adresami flasha."
+   ],
+   [
+    "Podpowiedzi.",
+    "Włącz je, a najechanie na kontrolkę wyjaśni, co robi."
+   ]
+  ]
+ }
+}

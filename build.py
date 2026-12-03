@@ -87,8 +87,9 @@ def build_set(name):
         t = load(i18n, code + ".json")
         for sc in t:
             assert sc in en, f"{name}/narration/i18n/{code}.json: {sc} is not in en.json"
-            for k in ("captions", "lines"):
-                assert len(t[sc][k]) == len(en[sc][k]), f"{name}/narration/i18n/{code}.json: {sc} {k}: {len(t[sc][k])}, English has {len(en[sc][k])}"
+            for k in ("captions", "lines"):          # a silent set has captions alone
+                if k in en[sc] or k in t[sc]:
+                    assert len(t[sc].get(k, [])) == len(en[sc].get(k, [])), f"{name}/narration/i18n/{code}.json: {sc} {k}: {len(t[sc].get(k, []))}, English has {len(en[sc].get(k, []))}"
         text[code] = t
 
     on_disk = sorted(f[:-5] for f in os.listdir(os.path.join(here, "scenes")) if f.endswith(".json"))
@@ -105,12 +106,13 @@ def build_set(name):
             for c in clips:
                 put(os.path.join(here, "narration", c["file"]), "narration/" + c["file"])
             scene["narration"] = [{"file": "narration/" + c["file"], "seconds": c["seconds"]} for c in clips]
-            if sc in en:
-                assert en[sc]["captions"] == captions, f"{name}/narration/i18n/en.json: {sc}'s captions differ from scenes/{sc}.json"
-                have = [c for c in text if sc in text[c]]
-                scene["i18n"] = {"names": {c: LANGUAGES[c] for c in have},
-                                 "text": {c: text[c][sc] for c in have},
-                                 "ui": {c: ui[c] for c in ui if c in have}}
+        # Its captions in other languages, voiced or not (a silent set has captions alone).
+        if sc in en and (scene.get("narration") or not os.path.exists(base + ".json")):
+            assert en[sc]["captions"] == captions, f"{name}/narration/i18n/en.json: {sc}'s captions differ from scenes/{sc}.json"
+            have = [c for c in text if sc in text[c]]
+            scene["i18n"] = {"names": {c: LANGUAGES[c] for c in have},
+                             "text": {c: text[c][sc] for c in have},
+                             "ui": {c: ui[c] for c in ui if c in have}}
         with open(os.path.join(out, sc + ".html"), "w", encoding="utf-8") as f:
             f.write(PAGE.format(title=html.escape(f"{scene['page']} · {cfg['short']}"), back=html.escape(cfg["back"]),
                                 scene=json.dumps(scene, ensure_ascii=False).replace("</", "<\\/")))

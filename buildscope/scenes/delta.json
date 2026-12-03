@@ -1,0 +1,79 @@
+{
+ "page": "What Changed",
+ "title": "What changed between releases",
+ "sub": "one camera, two releases",
+ "steps": [
+  {
+   "src": "sim/buildscope/index.html?fleet=firmware-2026-11-05#n=wyze_cam3_t31x_gc2053_atbm6031-3.10.14-uclibc&t=flash",
+   "actions": [
+    {
+     "caption": [
+      "Delta: the same camera in an earlier release.",
+      "Pick the release to compare against: the baseline."
+     ]
+    },
+    {
+     "wait": 6333
+    },
+    {
+     "click": ".tab",
+     "text": "Delta"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "hover": ".select"
+    },
+    {
+     "wait": 1500
+    },
+    {
+     "caption": [
+      "What grew, and what shrank.",
+      "The root filesystem, packages, kernel modules, and the kernel, build, device and environment configs."
+     ]
+    },
+    {
+     "wait": 8533
+    },
+    {
+     "hover": ".stat"
+    },
+    {
+     "wait": 1500
+    },
+    {
+     "caption": [
+      "Partition by partition.",
+      "Here the root filesystem grew by 46 KiB, and the kernel shrank by 12 KiB."
+     ]
+    },
+    {
+     "wait": 6400
+    },
+    {
+     "hover": ".panel tbody tr:first-child"
+    },
+    {
+     "wait": 2000
+    },
+    {
+     "caption": [
+      "Open a count to see the changes.",
+      "Each kernel config option that changed, with its value in each release."
+     ]
+    },
+    {
+     "wait": 5867
+    },
+    {
+     "click": "button.stat-btn"
+    },
+    {
+     "wait": 3000
+    }
+   ]
+  }
+ ]
+}

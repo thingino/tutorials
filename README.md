@@ -15,6 +15,9 @@ drawn animation. Pause a live scene and the page in the frame is yours to click 
 - `webflash/`: the [thingino web flasher](https://webflash.thingino.com/). Flashing a camera
   over USB, a prebuilt release, pre-configuring Wi-Fi and SSH, flashing through a backpack,
   its settings, and the Windows driver.
+- `buildscope/`: [buildscope](https://buildscope.thingino.com/), without narration. A
+  release's cameras, one build tab by tab, what changed between releases, your own build,
+  and its settings.
 
 ## Building
 
@@ -50,6 +53,9 @@ page is in `image-builder/vendor/image-builder-ui`, refreshed by `./sync-image-b
 from a thingino-image-builder checkout. The web flasher's page is built into
 `webflash/vendor/webflash-ui` by `./sync-webflash.sh` from a thingino-dfu checkout (GPL-2);
 `webflash/sim/flasher-shim.js` stands in for its WebAssembly library and the camera.
+buildscope's viewer (MIT) is built into `buildscope/vendor/buildscope-ui` by
+`./sync-buildscope.sh` from a buildscope checkout; its scenes read a snapshot of two thingino
+releases (`buildscope/sim/make-snapshot.py`).
 
 - The install step shows the [Adafruit WebSerial ESPTool](https://github.com/adafruit/Adafruit_WebSerial_ESPTool)
   by Melissa LeBlanc-Williams for Adafruit Industries, MIT licence

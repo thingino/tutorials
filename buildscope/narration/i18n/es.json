@@ -1,0 +1,110 @@
+{
+ "release": {
+  "captions": [
+   [
+    "buildscope: qué hay en una imagen de firmware y qué tan llena está la flash.",
+    "Suelta tu propia imagen o abre un release de thingino: todo se analiza en tu navegador."
+   ],
+   [
+    "Abre Open the latest.",
+    "thingino publica un informe de cada cámara que compila, con cada release."
+   ],
+   [
+    "Todas las cámaras del release.",
+    "Su tamaño de flash, el de su rootfs y su partición más llena, con su porcentaje de ocupación."
+   ],
+   [
+    "Ordenado por fill: primero las cámaras más cerca de quedarse sin espacio.",
+    "Una partición cerca del 100% deja poco sitio para algo nuevo en esa imagen."
+   ],
+   [
+    "El map dibuja la flash de cada cámara a escala.",
+    "Partición por partición, así los diseños de 8, 16 y 32 MB quedan lado a lado."
+   ],
+   [
+    "Filtra y abre una.",
+    "Por cámara, chip o sensor. Abrir un build muestra todo sobre él."
+   ]
+  ]
+ },
+ "build": {
+  "captions": [
+   [
+    "Flash: cada partición y qué tan llena está.",
+    "Cada una se comprueba contra la imagen de la que viene. Aquí el rootfs está al 98.9% de su capacidad."
+   ],
+   [
+    "Environment: las variables de U-Boot.",
+    "Tal como están guardadas en la imagen: con qué arranca la cámara, antes de cambiar nada."
+   ],
+   [
+    "Packages: lo que ocupa el espacio.",
+    "Paquete por paquete, sin comprimir y más o menos como queda en la flash. El map muestra la parte de cada uno en el rootfs."
+   ],
+   [
+    "Files: cada archivo del rootfs.",
+    "Con su tamaño y el paquete que lo instaló. Abre una carpeta para mirar dentro."
+   ],
+   [
+    "Kernel: sus módulos y su configuración.",
+    "Qué módulos incluye, cuáles se cargan al arrancar y qué va integrado."
+   ],
+   [
+    "Build: cuánto tardó en compilarse cada paquete.",
+    "Del propio registro del build: dónde se fueron los minutos."
+   ]
+  ]
+ },
+ "delta": {
+  "captions": [
+   [
+    "Delta: la misma cámara en un release anterior.",
+    "Elige el release con el que comparar: la baseline."
+   ],
+   [
+    "Qué creció y qué se redujo.",
+    "El rootfs, los paquetes, los módulos del kernel y las configuraciones del kernel, del build, del dispositivo y del entorno."
+   ],
+   [
+    "Partición por partición.",
+    "Aquí el rootfs creció 46 KiB y el kernel se redujo 12 KiB."
+   ],
+   [
+    "Abre un contador para ver los cambios.",
+    "Cada opción de configuración del kernel que cambió, con su valor en cada release."
+   ]
+  ]
+ },
+ "own": {
+  "captions": [
+   [
+    "Tu propia imagen o tu propio build.",
+    "Suelta un .bin de firmware, una carpeta de ellos o un informe: no se sube nada, todo se analiza aquí."
+   ],
+   [
+    "Un informe es lo que más muestra.",
+    "buildscope export, ejecutado en la carpeta de salida de un build, escribe uno con cada paquete y archivo. Un .bin suelto muestra su flash."
+   ],
+   [
+    "Las mismas pestañas que en los builds de un release.",
+    "Flash, paquetes, archivos, kernel y tiempos de build, del build que hiciste."
+   ]
+  ]
+ },
+ "settings": {
+  "captions": [
+   [
+    "Settings: el engranaje de arriba.",
+    "El idioma, cómo se muestran los tamaños y las sugerencias de ayuda."
+   ],
+   [
+    "Tamaños: KiB / MiB, bytes o hex.",
+    "hex alinea los tamaños con las direcciones de la flash."
+   ],
+   [
+    "Sugerencias de ayuda.",
+    "Actívalas y, al señalar un control, te lo explica."
+   ]
+  ]
+ }
+}

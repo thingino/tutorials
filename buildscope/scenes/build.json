@@ -1,0 +1,122 @@
+{
+ "page": "One Build",
+ "title": "One build, tab by tab",
+ "sub": "the Wyze Cam v3 in thingino's latest release",
+ "steps": [
+  {
+   "src": "sim/buildscope/index.html?fleet=firmware-2026-11-05#n=wyze_cam3_t31x_gc2053_atbm6031-3.10.14-uclibc&t=flash",
+   "actions": [
+    {
+     "caption": [
+      "Flash: every partition, and how full it is.",
+      "Each one is checked against the image it came from. Here the root filesystem is 98.9% full."
+     ]
+    },
+    {
+     "wait": 8933
+    },
+    {
+     "hover": ".panel tbody tr:nth-child(5)"
+    },
+    {
+     "wait": 1500
+    },
+    {
+     "click": ".tab",
+     "text": "Environment"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "caption": [
+      "Environment: U-Boot's variables.",
+      "As they are stored in the image: what the camera boots with, before anything is changed."
+     ]
+    },
+    {
+     "wait": 8000
+    },
+    {
+     "click": ".tab",
+     "text": "Packages"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "caption": [
+      "Packages: what takes the space.",
+      "Package by package, uncompressed and roughly on flash. The map shows each one's share of the root filesystem."
+     ]
+    },
+    {
+     "wait": 9333
+    },
+    {
+     "hover": ".treemap, .panel:nth-of-type(2)"
+    },
+    {
+     "wait": 1500
+    },
+    {
+     "click": ".tab",
+     "text": "Files"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "caption": [
+      "Files: every file in the root filesystem.",
+      "With its size and the package that installed it. Open a folder to look inside."
+     ]
+    },
+    {
+     "wait": 7933
+    },
+    {
+     "click": "tbody tr.rowlink"
+    },
+    {
+     "wait": 1800
+    },
+    {
+     "click": ".tab",
+     "text": "Kernel"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "caption": [
+      "Kernel: its modules and its config.",
+      "Which modules ship, which load at boot, and what is built in."
+     ]
+    },
+    {
+     "wait": 6400
+    },
+    {
+     "click": ".tab",
+     "text": "Build"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "caption": [
+      "Build: how long each package took to build.",
+      "From the build's own log: where the minutes went."
+     ]
+    },
+    {
+     "wait": 6133
+    },
+    {
+     "wait": 1500
+    }
+   ]
+  }
+ ]
+}

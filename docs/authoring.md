@@ -61,6 +61,8 @@ page. The full list is at the top of `lib/live.js`.
 - **Seeking.** A seek reloads the step's page and runs its actions without waiting. A page
   that waits on its own (a stand-in, a fake terminal) must skip its waits while
   `window.SIM_FAST` is set.
+- **Files.** `{ "file": css, "name", "size" }` hands the page a blank file of that size;
+  with `"url"` (and `"mime"`) it hands over that file's real bytes, from beside the page.
 - **Size.** The frame is 16:9 on a wide screen and a tall rectangle on a phone, and a page
   is loaded at the frame's real size. Make frame pages responsive. A page meant for a phone
   takes `"frame": "phone"`.
@@ -87,6 +89,11 @@ captions or titles in the animation: the player shows them, in the viewer's lang
 Motion.
 
 ## Narration
+
+A set can be silent: with no `narration/<scene>.json`, its scenes play on captions alone,
+and each caption is followed by a `wait` long enough to read it (about 15 characters a
+second). Their captions can still be translated: `narration/i18n/en.json` then holds
+`captions` alone.
 
 `narration/<scene>.json` holds `{ "lines": [...] }`, one line per caption, in order. Each
 line is read while its caption is on screen, and that part of the scene lasts until the

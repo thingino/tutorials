@@ -19,5 +19,13 @@ def prepare(here, out):
     assert n == 1, "webflash's library script moved"
     page = page.replace("<head>", '<head>\n    <script src="../releases.js"></script>\n    <script src="../flasher-shim.js"></script>', 1)
     open(p, "w", encoding="utf-8").write(page)
+    # Pre-configure loads its tools from /wasm/, the root of webflash's own site: here
+    # they sit beside the page.
+    for f in os.listdir(os.path.join(dst, "assets")):
+        if f.endswith(".js"):
+            js = open(os.path.join(dst, "assets", f), encoding="utf-8").read()
+            if '"/wasm/"' in js:
+                assert js.count('"/wasm/"') == 1, "webflash's tool path moved"
+                open(os.path.join(dst, "assets", f), "w", encoding="utf-8").write(js.replace('"/wasm/"', '"../wasm/"'))
     data = open(os.path.join(here, "sim/releases.json"), encoding="utf-8").read().strip()
     open(os.path.join(out, "sim/releases.js"), "w", encoding="utf-8").write("window.WEBFLASH_RELEASES = " + data + ";\n")

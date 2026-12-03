@@ -1,0 +1,154 @@
+{
+ "page": "The Settings",
+ "title": "The settings",
+ "sub": "every option, and what it changes",
+ "steps": [
+  {
+   "src": "sim/flasher/index.html",
+   "actions": [
+    {
+     "caption": [
+      "Settings: the gear at the top.",
+      "The language, how to flash, what to do after a write, and what the main view shows."
+     ]
+    },
+    {
+     "waitFor": "#log",
+     "match": "Ready",
+     "est": 600
+    },
+    {
+     "wait": 900
+    },
+    {
+     "click": "#btn-settings"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "caption": [
+      "Language.",
+      "The page picks your browser's language. Choose another, and it changes at once."
+     ]
+    },
+    {
+     "choose": "#lang-slot select",
+     "value": "es"
+    },
+    {
+     "wait": 2000
+    },
+    {
+     "choose": "#lang-slot select",
+     "value": "en"
+    },
+    {
+     "wait": 900
+    },
+    {
+     "caption": [
+      "Flashing backend.",
+      "DFU, the default, flashes a camera plugged into this computer. Remote daemon flashes through a backpack, or dfu-remote on another machine."
+     ]
+    },
+    {
+     "click": "#setting-remote"
+    },
+    {
+     "wait": 2000
+    },
+    {
+     "click": "#setting-dfu"
+    },
+    {
+     "wait": 900
+    },
+    {
+     "caption": [
+      "Flashing options.",
+      "Verify reads the flash back after a write and compares it. Reboot restarts the camera into thingino when it is done."
+     ]
+    },
+    {
+     "click": "#setting-verify"
+    },
+    {
+     "wait": 900
+    },
+    {
+     "click": "#setting-reboot"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "caption": [
+      "What the main view shows.",
+      "The release picker, Pre-configure, and Advanced: your own SPL and U-Boot for the bootstrap."
+     ]
+    },
+    {
+     "click": "#setting-releases"
+    },
+    {
+     "wait": 700
+    },
+    {
+     "click": "#setting-inject"
+    },
+    {
+     "wait": 700
+    },
+    {
+     "hover": "#setting-advanced"
+    },
+    {
+     "wait": 1400
+    },
+    {
+     "caption": [
+      "Help hints, and debug logging.",
+      "Hints explain any control you point at. Debug logging adds the flasher's detail to the log, for a bug report."
+     ]
+    },
+    {
+     "click": "#setting-help"
+    },
+    {
+     "wait": 900
+    },
+    {
+     "hover": "#setting-debug"
+    },
+    {
+     "wait": 1500
+    },
+    {
+     "caption": [
+      "Save.",
+      "The panels you switched on now show, and with hints on, pointing at a control explains it."
+     ]
+    },
+    {
+     "click": "#settings-overlay .btn-outline-primary"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "hover": "#rel-toggle"
+    },
+    {
+     "wait": 2200
+    },
+    {
+     "hover": "#btn-connect"
+    },
+    {
+     "wait": 2600
+    }
+   ]
+  }
+ ]
+}

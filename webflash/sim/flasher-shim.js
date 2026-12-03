@@ -7,11 +7,15 @@
 // by hand, as in a real first visit. The logs are the library's own messages.
 //   ?known      the gadget was picked on an earlier visit: it reconnects by itself
 //   ?set=a,b    settings already on (releases, inject, advanced, verify, reboot, help)
+//   ?windows    the page runs "on Windows"
+// A backpack's daemon answers the page's remote mode (any POST of a TDFU frame).
 // window.SIM_FAST (the tutorial player is seeking): everything happens at once.
 (() => {
   const q = new URLSearchParams(location.search);
   const KNOWN = q.has('known');
   const SIZE = 16 << 20;                       // the camera's 16 MB flash
+  // ?windows: the page believes it runs on Windows, and offers its driver help.
+  if (q.has('windows')) Object.defineProperty(navigator, 'userAgentData', { value: { platform: 'Windows' }, configurable: true });
 
   // A fresh visit each time, with the settings a scene asks for.
   for (const k of Object.keys(localStorage)) if (k.startsWith('tdfu_') || k === 'lang') localStorage.removeItem(k);
@@ -195,14 +199,92 @@
   // The loaders the bootstrap sends (stand-ins: the library here does not read them),
   // thingino's release list (a snapshot, sim/releases.json via releases.js), and the
   // images with their published sha256sums, through the firmware proxy.
+  // An image: blank, but for its name and, where the real one has it, its flash layout,
+  // which Pre-configure reads to find the overlay it writes into.
+  const LAYOUT = 'mtdparts=jz_sfc:320k(boot),64k(env),64k(backup),1600k(kernel),5888k(rootfs),8448k(data),16384k@0(all)';
   const image = (name) => {
     const d = new Uint8Array(SIZE).fill(0xff);
     for (let i = 0; i < name.length; i++) d[i] = name.charCodeAt(i);
+    for (let i = 0; i < LAYOUT.length; i++) d[0x5053b + i] = LAYOUT.charCodeAt(i);
+    d[0x5053b + LAYOUT.length] = 0;
     return d;
   };
   const hex = async (d) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', d))].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+  // ---------- a backpack: its dfu-remote daemon, over HTTP ----------
+  // The same frames and messages the daemon (tdfu-daemon) sends: progress as percent
+  // and a "N/M bytes" line, notes as log lines, then OK or ERROR. The camera on its USB
+  // port is a bootrom, then the download gadget once bootstrapped, then gone (rebooted).
+  const MAGIC = 0x54444655, enc = new TextEncoder();
+  let onPort = 'bootrom';
+  const frame = (status, body) => {
+    const f = new Uint8Array(10 + body.length), v = new DataView(f.buffer);
+    v.setUint32(0, MAGIC); f[4] = 1; f[5] = status; v.setUint32(6, body.length); f.set(body, 10);
+    return f;
+  };
+  const note = (s) => frame(3, enc.encode(s));
+  const progress = (pct, msg) => {
+    const m = enc.encode(msg), b = new Uint8Array(4 + m.length);
+    b[0] = pct; b[2] = m.length >> 8; b[3] = m.length & 255; b.set(m, 4);
+    return frame(2, b);
+  };
+  const CRC = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c; });
+  const crc32 = (d) => { let c = 0xffffffff; for (let i = 0; i < d.length; i++) c = CRC[(c ^ d[i]) & 255] ^ (c >>> 8); return (~c) >>> 0; };
+  async function* moved(len, ms, known) {
+    const steps = fast() ? 1 : Math.max(1, Math.round(ms / 150));
+    for (let i = 1; i <= steps; i++) {
+      await sleep(ms / steps);
+      const n = Math.round(len * i / steps);
+      yield known ? progress(Math.floor(n * 100 / len), n + '/' + len + ' bytes') : progress(0, n + ' bytes');
+    }
+  }
+  async function* daemon(cmd, body) {
+    if (cmd === 0x01) {                                        // discover
+      if (onPort === 'none') return yield frame(0, new Uint8Array(0));
+      const d = new Uint8Array(8), v = new DataView(d.buffer), dfu = onPort === 'gadget';
+      d[0] = 1; d[1] = dfu ? 4 : 3; v.setUint16(2, 0xA108); v.setUint16(4, dfu ? 0x4D44 : 0xC309);
+      d[6] = dfu ? 2 : 0; d[7] = VARIANTS.indexOf('t31x');
+      return yield frame(0, d);
+    }
+    if (cmd === 0x02) {                                        // bootstrap
+      yield progress(0, 'stage1'); yield* moved(13312, 500, true);
+      yield progress(0, 'u-boot'); yield* moved(393216, 1500, true);
+      yield note('U-Boot starting; the device will re-enumerate in DFU mode\n');
+      setTimeout(() => { onPort = 'gadget'; }, fast() ? 0 : 1600);
+      return yield frame(0, new Uint8Array(0));
+    }
+    if (cmd === 0x04) {                                        // read
+      yield progress(0, 'reading'); yield* moved(SIZE, 7000, false);
+      const data = new Uint8Array(SIZE + 4).fill(0xff);
+      new DataView(data.buffer).setUint32(SIZE, crc32(data.subarray(0, SIZE)));
+      yield note('Read complete: ' + SIZE + ' bytes\n');
+      return yield frame(0, data);
+    }
+    if (cmd === 0x03) {                                        // write [idx][vlen][variant][alen][alt][len][image][crc][verify?]
+      let o = 2 + body[1]; o += 1 + body[o];
+      const len = new DataView(body.buffer, body.byteOffset).getUint32(o), verify = body[o + 4 + len + 4] === 1;
+      yield progress(0, 'writing'); yield* moved(len, 9000, true);
+      yield note('Write complete\n');
+      if (verify) { yield progress(0, 'verifying'); yield* moved(len, 5000, true); yield note('Verify OK: ' + len + ' bytes match\n'); }
+      return yield frame(0, new Uint8Array(0));
+    }
+    if (cmd === 0x08) { await sleep(600); onPort = 'none'; yield note('Reboot triggered\n'); return yield frame(0, new Uint8Array(0)); }
+    yield frame(1, enc.encode('not part of this tutorial'));
+  }
+  const daemonReply = (cmd, body) => {
+    const it = daemon(cmd, body);
+    return new Response(new ReadableStream({
+      async pull(c) { const r = await it.next(); if (r.done) c.close(); else c.enqueue(r.value); },
+    }), { headers: { 'content-type': 'application/octet-stream' } });
+  };
+
   const fetch0 = window.fetch.bind(window);
   window.fetch = async (url, opts) => {
+    const b = opts && opts.body;
+    if (opts && opts.method === 'POST' && b instanceof Uint8Array && b.length >= 10 && new DataView(b.buffer, b.byteOffset).getUint32(0) === MAGIC) {
+      await sleep(250);
+      return daemonReply(b[5], b.subarray(10));
+    }
     const u = new URL(url, location.href);
     const loader = /\/firmware\/dfu\/[^/]+\/(tpl|spl|uboot)\.bin$/.exec(u.pathname);
     if (loader) return loader[1] === 'tpl' ? new Response('', { status: 404 }) : new Response(new Uint8Array(4096));

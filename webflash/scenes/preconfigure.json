@@ -1,0 +1,174 @@
+{
+ "page": "Pre-configure",
+ "title": "Pre-configure",
+ "sub": "Wi-Fi and SSH, written into the image before flashing",
+ "steps": [
+  {
+   "src": "sim/flasher/index.html?known&set=releases,inject",
+   "actions": [
+    {
+     "caption": [
+      "Set up Wi-Fi and SSH before you flash.",
+      "Switch on Pre-configure in Settings. What you enter goes into the image, in your browser: nothing is uploaded."
+     ]
+    },
+    {
+     "waitFor": "#log",
+     "match": "Ready",
+     "est": 600
+    },
+    {
+     "wait": 900
+    },
+    {
+     "click": "#btn-connect"
+    },
+    {
+     "wait": 800
+    },
+    {
+     "click": ".usb-dev[data-pid=\"c309\"]"
+    },
+    {
+     "wait": 400
+    },
+    {
+     "click": "#usb-connect"
+    },
+    {
+     "waitFor": "#info-soc",
+     "match": "T31X",
+     "est": 900
+    },
+    {
+     "wait": 900
+    },
+    {
+     "click": "#inject-toggle"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "caption": [
+      "Your Wi-Fi network and its password.",
+      "The camera joins it on its first start."
+     ]
+    },
+    {
+     "click": "#wifi-ssid"
+    },
+    {
+     "type": "#wifi-ssid",
+     "value": "MyHomeWiFi"
+    },
+    {
+     "wait": 400
+    },
+    {
+     "click": "#wifi-psk"
+    },
+    {
+     "type": "#wifi-psk",
+     "value": "correct-horse-battery"
+    },
+    {
+     "wait": 900
+    },
+    {
+     "caption": [
+      "Your SSH key, to log in as root.",
+      "Paste your public key. + Add a file puts any other file into the image the same way."
+     ]
+    },
+    {
+     "click": "#ssh-key"
+    },
+    {
+     "choose": "#ssh-key",
+     "value": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGq0b5Yp8yJXk2v4c7Qe3RtNwz9aH1mKdLxF0sPuB6Ve you@laptop"
+    },
+    {
+     "wait": 1600
+    },
+    {
+     "hover": "#add-file-btn"
+    },
+    {
+     "wait": 1600
+    },
+    {
+     "caption": [
+      "Then flash as usual.",
+      "Here from a release. Just before writing, the flasher adds your settings to the image's overlay."
+     ]
+    },
+    {
+     "click": "#rel-toggle"
+    },
+    {
+     "waitFor": "#log",
+     "match": "releases",
+     "est": 700
+    },
+    {
+     "wait": 600
+    },
+    {
+     "choose": "#rel-release",
+     "value": "firmware-2026-11-05"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "hover": "#rel-info"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "choose": "#rel-device",
+     "value": "thingino-wyze_cam3_t31x_gc2053_atbm6031.bin"
+    },
+    {
+     "wait": 1000
+    },
+    {
+     "click": "#rel-flash"
+    },
+    {
+     "waitFor": "#log",
+     "match": "Overlay injected",
+     "est": 9000
+    },
+    {
+     "hover": "#log > div:last-child"
+    },
+    {
+     "wait": 1500
+    },
+    {
+     "waitFor": "#log",
+     "match": "written via DFU",
+     "est": 9000
+    },
+    {
+     "wait": 800
+    },
+    {
+     "caption": [
+      "Done.",
+      "Power the camera up: it joins your Wi-Fi, and your key logs you in."
+     ]
+    },
+    {
+     "hover": "#log > div:last-child"
+    },
+    {
+     "wait": 3500
+    }
+   ]
+  }
+ ]
+}

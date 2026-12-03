@@ -2,7 +2,7 @@
 //
 // Run it after python3 build.py and before a push. It serves _site, opens every scene in
 // Chromium at a few window sizes and on a phone, and fails on what would show up broken:
-//   - an error on the page;
+//   - an error on the page, or an alert;
 //   - a page that scrolls, or a frame smaller than the window allows (FRAME below);
 //   - a language whose caption, title or direction does not switch;
 //   - without --quick, playing every scene through: a narration line cut short, or a scene
@@ -77,6 +77,8 @@ async function open(scene, win, sound = false) {
   page.errors = [];
   page.on('pageerror', (e) => page.errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && page.errors.push(m.text()));
+  // A page reports some failures in an alert: one is a failure here too.
+  page.on('dialog', (d) => { page.errors.push(d.type() + ': ' + d.message()); d.dismiss().catch(() => {}); });
   if (sound) await page.addInitScript(() => {
     // Keeps how far each line got, whatever it is called.
     window.__heard = {};

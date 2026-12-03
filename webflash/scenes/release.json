@@ -1,0 +1,126 @@
+{
+ "page": "Flash a Release",
+ "title": "Flash a prebuilt release",
+ "sub": "straight from thingino's releases",
+ "steps": [
+  {
+   "src": "sim/flasher/index.html?known&set=releases,verify,reboot",
+   "actions": [
+    {
+     "caption": [
+      "No image file yet? Flash a release.",
+      "Switch on the release picker in Settings. Then connect the camera as usual: the picker uses its chip."
+     ]
+    },
+    {
+     "waitFor": "#log",
+     "match": "Ready",
+     "est": 600
+    },
+    {
+     "wait": 900
+    },
+    {
+     "click": "#btn-connect"
+    },
+    {
+     "wait": 800
+    },
+    {
+     "click": ".usb-dev[data-pid=\"c309\"]"
+    },
+    {
+     "wait": 400
+    },
+    {
+     "click": "#usb-connect"
+    },
+    {
+     "waitFor": "#info-soc",
+     "match": "T31X",
+     "est": 900
+    },
+    {
+     "wait": 900
+    },
+    {
+     "caption": [
+      "Open Flash a prebuilt thingino release.",
+      "It lists thingino's newest releases."
+     ]
+    },
+    {
+     "click": "#rel-toggle"
+    },
+    {
+     "waitFor": "#log",
+     "match": "releases",
+     "est": 700
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "caption": [
+      "Pick the release, then your camera.",
+      "Only images for the chip it found are listed. Show all devices lists every one."
+     ]
+    },
+    {
+     "choose": "#rel-release",
+     "value": "firmware-2026-11-05"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "hover": "#rel-info"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "choose": "#rel-device",
+     "value": "thingino-wyze_cam3_t31x_gc2053_atbm6031.bin"
+    },
+    {
+     "wait": 1000
+    },
+    {
+     "caption": [
+      "Flash.",
+      "It downloads the image, checks it against its published checksum, bootstraps the camera and writes it. No file to keep track of."
+     ]
+    },
+    {
+     "click": "#rel-flash"
+    },
+    {
+     "waitFor": "#log",
+     "match": "Verify OK",
+     "est": 24000
+    },
+    {
+     "wait": 600
+    },
+    {
+     "caption": [
+      "Checked, and restarted.",
+      "With Verify and Reboot on in Settings, it reads the flash back to compare, then restarts the camera into thingino."
+     ]
+    },
+    {
+     "waitFor": "#log",
+     "match": "Reboot triggered",
+     "est": 1200
+    },
+    {
+     "hover": "#log > div:last-child"
+    },
+    {
+     "wait": 3500
+    }
+   ]
+  }
+ ]
+}

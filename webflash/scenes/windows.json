@@ -1,0 +1,74 @@
+{
+ "page": "On Windows",
+ "title": "On Windows",
+ "sub": "the driver, installed once",
+ "steps": [
+  {
+   "src": "sim/flasher/index.html?windows",
+   "actions": [
+    {
+     "caption": [
+      "On Windows, a driver first.",
+      "Windows has no driver the browser can use for the camera. On Windows, the flasher shows a link to its help."
+     ]
+    },
+    {
+     "waitFor": "#log",
+     "match": "Ready",
+     "est": 600
+    },
+    {
+     "wait": 900
+    },
+    {
+     "hover": "#windows-help-link"
+    },
+    {
+     "wait": 1800
+    },
+    {
+     "caption": [
+      "Install WinUSB with Zadig.",
+      "With the camera in its bootrom, pick Ingenic USB Boot Device in Zadig, and install WinUSB."
+     ]
+    },
+    {
+     "click": "#windows-help-link"
+    },
+    {
+     "wait": 1500
+    },
+    {
+     "hover": "#windows-help-overlay [data-i18n-html=win_step4]"
+    },
+    {
+     "wait": 2600
+    },
+    {
+     "caption": [
+      "Then once more, after the first bootstrap.",
+      "The camera comes back as a new device, USB download gadget. Run Zadig again for it, and install WinUSB. Both are one-time."
+     ]
+    },
+    {
+     "hover": "#windows-help-overlay [data-i18n-html=win_step5]"
+    },
+    {
+     "wait": 4200
+    },
+    {
+     "caption": [
+      "That's all.",
+      "From then on, Windows works like any other system."
+     ]
+    },
+    {
+     "click": "#windows-help-overlay [data-i18n=\"btn_got_it\"]"
+    },
+    {
+     "wait": 2200
+    }
+   ]
+  }
+ ]
+}

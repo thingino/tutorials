@@ -1,0 +1,145 @@
+{
+ "page": "Through a Backpack",
+ "title": "Flash through a backpack",
+ "sub": "over the network, with no USB cable to your computer",
+ "steps": [
+  {
+   "src": "sim/flasher/index.html",
+   "actions": [
+    {
+     "caption": [
+      "Flash through a backpack.",
+      "The backpack holds the camera's USB and power, so the flasher reaches it over your network. First, on the backpack's page, press Enter bootrom."
+     ]
+    },
+    {
+     "waitFor": "#log",
+     "match": "Ready",
+     "est": 600
+    },
+    {
+     "wait": 900
+    },
+    {
+     "wait": 1500
+    },
+    {
+     "caption": [
+      "Settings: Remote daemon, and the backpack's address.",
+      "Its name with port 5050. Chrome asks once to allow local network access: allow it."
+     ]
+    },
+    {
+     "click": "#btn-settings"
+    },
+    {
+     "wait": 900
+    },
+    {
+     "click": "#setting-remote"
+    },
+    {
+     "wait": 600
+    },
+    {
+     "click": "#remote-url"
+    },
+    {
+     "type": "#remote-url",
+     "value": "thingino-backpack.local:5050"
+    },
+    {
+     "wait": 900
+    },
+    {
+     "click": "#settings-overlay .btn-outline-primary"
+    },
+    {
+     "wait": 900
+    },
+    {
+     "caption": [
+      "Connect Daemon.",
+      "The backpack reports the camera on its USB port: a T31X, in its bootrom."
+     ]
+    },
+    {
+     "click": "#btn-connect"
+    },
+    {
+     "waitFor": "#log",
+     "match": "Found 1 device",
+     "est": 900
+    },
+    {
+     "wait": 1600
+    },
+    {
+     "caption": [
+      "Bootstrap.",
+      "The backpack does it, and finds the camera again by itself: nothing to pick."
+     ]
+    },
+    {
+     "click": "#btn-bootstrap"
+    },
+    {
+     "waitFor": "#log",
+     "match": "re-enumerated in DFU",
+     "est": 4500
+    },
+    {
+     "wait": 1400
+    },
+    {
+     "caption": [
+      "Back up, then write.",
+      "The same buttons as over USB. The backup still downloads to your computer."
+     ]
+    },
+    {
+     "click": "#btn-read"
+    },
+    {
+     "waitFor": "#log",
+     "match": "SHA256",
+     "est": 8000
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "click": "#btn-write"
+    },
+    {
+     "wait": 800
+    },
+    {
+     "file": "#firmware-file",
+     "name": "thingino-wyze_cam3_t31x_gc2053_atbm6031.bin",
+     "size": 16777216
+    },
+    {
+     "waitFor": "#log",
+     "match": "Remote write complete",
+     "est": 10000
+    },
+    {
+     "wait": 800
+    },
+    {
+     "caption": [
+      "Done.",
+      "Power-cycle the camera from the backpack's page, and watch it start thingino in its Terminal."
+     ]
+    },
+    {
+     "hover": "#log > div:last-child"
+    },
+    {
+     "wait": 3500
+    }
+   ]
+  }
+ ]
+}

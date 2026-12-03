@@ -1,0 +1,102 @@
+{
+ "page": "The Hookup",
+ "title": "The hookup",
+ "sub": "DFU over USB: wiring the backpack to a camera",
+ "steps": [
+  {
+   "src": "sim/hookup-anim.html",
+   "actions": [
+    {
+     "caption": [
+      "The console: find the UART header. T, R and G.",
+      "Camera T to the backpack’s RX, R to its TX: they cross. G to GND. Leave V unconnected."
+     ]
+    },
+    {
+     "wait": 300
+    },
+    {
+     "call": "run",
+     "arg": 0,
+     "est": 10000,
+     "stretch": true
+    },
+    {
+     "caption": [
+      "USB: the Wi-Fi module’s pads. GND, D+, D−, 3V3.",
+      "D+ is the one next to GND. Nothing shows up later? Swap D+ and D−: it does no harm."
+     ]
+    },
+    {
+     "wait": 300
+    },
+    {
+     "call": "run",
+     "arg": 1,
+     "est": 10000,
+     "stretch": true
+    },
+    {
+     "caption": [
+      "Or: a camera with its own USB cable.",
+      "One data cable from its pigtail to the backpack’s USB port replaces the D+ and D− wires. It powers the camera too."
+     ]
+    },
+    {
+     "wait": 300
+    },
+    {
+     "call": "run",
+     "arg": 2,
+     "est": 8000,
+     "stretch": true
+    },
+    {
+     "caption": [
+      "The boot pin: flash pin 5 to GPIO9.",
+      "Pin 1 is at the dot. The backpack pulls pin 5 low to put the camera in its bootrom."
+     ]
+    },
+    {
+     "wait": 300
+    },
+    {
+     "call": "run",
+     "arg": 3,
+     "est": 10000,
+     "stretch": true
+    },
+    {
+     "caption": [
+      "No boot wire? Short pins 5 and 6 with tweezers.",
+      "Hold them there while you power the camera on: it lands in its bootrom."
+     ]
+    },
+    {
+     "wait": 300
+    },
+    {
+     "call": "run",
+     "arg": 4,
+     "est": 7000,
+     "stretch": true
+    },
+    {
+     "caption": [
+      "That’s the hookup.",
+      "Next: Enter bootrom on the backpack’s page, then flash with thingino-dfu."
+     ]
+    },
+    {
+     "wait": 300
+    },
+    {
+     "call": "run",
+     "arg": 5,
+     "est": 5000,
+     "stretch": true
+    }
+   ]
+  }
+ ]
+}

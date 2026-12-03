@@ -1,4 +1,40 @@
 {
+ "hookup": {
+  "captions": [
+   [
+    "Konsol: UART header’ını bul. T, R ve G.",
+    "Kameranın T’si backpack’in RX’ine, R’si TX’ine: çaprazlanırlar. G, GND’ye. V’yi bağlama."
+   ],
+   [
+    "USB: Wi-Fi modülünün pedleri. GND, D+, D−, 3V3.",
+    "D+ GND’nin yanındaki. Sonra bir şey görünmüyor mu? D+ ile D−’yi değiştir: zararı olmaz."
+   ],
+   [
+    "Ya da: kendi USB kablosu olan bir kamera.",
+    "Pigtail’inden backpack’in USB portuna giden tek bir veri kablosu D+ ve D− tellerinin yerini tutar. Kamerayı da besler."
+   ],
+   [
+    "Boot pini: flaşın 5. pini GPIO9’a.",
+    "1. pin noktanın yanında. Backpack, kamerayı bootrom’a sokmak için 5. pini aşağı çeker."
+   ],
+   [
+    "Boot teli yok mu? 5. ve 6. pinleri cımbızla kısa devre yap.",
+    "Kamerayı açarken onları öyle tut: kamera bootrom’a düşer."
+   ],
+   [
+    "Bağlantılar bu kadar.",
+    "Sıradaki: backpack’in sayfasında \"Enter bootrom\", sonra thingino-dfu ile flaşla."
+   ]
+  ],
+  "lines": [
+   "Önce UART konsolu. Konsol kameranın ne yaptığını görmemizi sağlar, böylece kör çalışmayız. T, R ve G pinli UART header’ını bul. Kameranın T’si backpack’in RX’ine gider, R’si de TX’ine, yani iki tel çaprazlanır. G toprağa gider. Bazı header’larda güç için bir V pedi de olur. Onu bağlama: backpack’in buna ihtiyacı yok.",
+   "Sırada USB var. Wi-Fi modülünde dört ped var: toprak, D+, D− ve 3,3 V. D+ topraktan yanındaki. Sonra bir şey görünmezse D+ ile D−’yi değiştir. Zararı olmaz.",
+   "Bazı kameralar USB’yi kendi güç kablosundan çıkarır. Seninki öyleyse Wi-Fi modülünü atla: kameranın kablosundan backpack’in USB yazan portuna tek bir USB-C kablosu tak. Veri kablosu olmalı: yalnızca şarj eden bir kablo çalışmaz. Aynı kablo kamerayı da besler.",
+   "Şimdi boot pini. Flaş çipinin 1. pini noktanın yanında. 5. pini backpack’in GPIO9’una bağla. Backpack, kamerayı bootrom’a sokmak için onu aşağı çeker.",
+   "Boot teli yok mu? 5. ve 6. pinleri cımbızla kısa devre yap ve kamerayı açarken öyle tut. Kamera bootrom’a düşer.",
+   "Bağlantılar bu kadar. Şimdi backpack’in sayfasında \"Enter bootrom\"a bas ve thingino-dfu ile flaşla."
+  ]
+ },
  "setup": {
   "captions": [
    [

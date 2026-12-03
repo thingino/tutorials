@@ -1,4 +1,40 @@
 {
+ "hookup": {
+  "captions": [
+   [
+    "La console: trova l'header UART. T, R e G.",
+    "La T della telecamera va all'RX del backpack, la R al suo TX: si incrociano. G a GND. Lascia V scollegato."
+   ],
+   [
+    "USB: i pad del modulo Wi-Fi. GND, D+, D−, 3V3.",
+    "D+ è quello accanto a GND. Poi non compare nulla? Scambia D+ e D−: non fa danni."
+   ],
+   [
+    "Oppure: una telecamera con il suo cavo USB.",
+    "Un cavo dati dal suo pigtail alla porta USB del backpack sostituisce i fili D+ e D−. Alimenta anche la telecamera."
+   ],
+   [
+    "Il pin di boot: pin 5 della flash su GPIO9.",
+    "Il pin 1 è vicino al puntino. Il backpack porta il pin 5 a livello basso per mettere la telecamera nel suo bootrom."
+   ],
+   [
+    "Niente filo di boot? Cortocircuita i pin 5 e 6 con una pinzetta.",
+    "Tienila lì mentre accendi la telecamera: finisce nel suo bootrom."
+   ],
+   [
+    "Il collegamento è fatto.",
+    "Poi: Enter bootrom nella pagina del backpack, e flash con thingino-dfu."
+   ]
+  ],
+  "lines": [
+   "Prima, la console UART. La console ci fa vedere cosa sta facendo la telecamera, così non lavoriamo alla cieca. Trova l'header UART, con i pin T, R e G. La T della telecamera va all'RX del backpack, e la R al suo TX, quindi i due fili si incrociano. G va a massa. Alcuni header hanno anche un pad V, per l'alimentazione. Lascialo scollegato: al backpack non serve.",
+   "Poi, l'USB. Il modulo Wi-Fi ha quattro pad: massa, D+, D− e 3,3 V. D+ è quello accanto alla massa. Se poi non compare nulla, scambia D+ e D−. Non fa danni.",
+   "Alcune telecamere portano l'USB fuori sul loro cavo di alimentazione. Se la tua lo fa, salta il modulo Wi-Fi: collega un cavo USB-C dal cavo della telecamera alla porta del backpack marcata USB. Deve essere un cavo dati: un cavo di sola ricarica non funziona. Lo stesso cavo alimenta anche la telecamera.",
+   "Ora il pin di boot. Il pin 1 del chip flash è vicino al puntino. Collega il pin 5 al GPIO9 del backpack. Il backpack lo porta a livello basso per mettere la telecamera nel suo bootrom.",
+   "Niente filo di boot? Cortocircuita i pin 5 e 6 con una pinzetta, e tienila lì mentre accendi la telecamera. Finisce nel suo bootrom.",
+   "Il collegamento è fatto. Poi premi Enter bootrom nella pagina del backpack, e fai il flash con thingino-dfu."
+  ]
+ },
  "setup": {
   "captions": [
    [

@@ -10,6 +10,10 @@
   "hint": "Paused: the page in the frame is live. Try it yourself.",
   "back": "backpack tutorials",
   "titles": {
+   "hookup": [
+    "The hookup",
+    "DFU over USB: wiring the backpack to a camera"
+   ],
    "setup": [
     "Set up the backpack",
     "from a new board to its page on your network"
@@ -35,6 +39,10 @@
   "hint": "En pausa: la página del marco es real. Pruébala tú mismo.",
   "back": "tutoriales del backpack",
   "titles": {
+   "hookup": [
+    "El conexionado",
+    "DFU por USB: conectar el backpack a una cámara"
+   ],
    "setup": [
     "Configura el backpack",
     "de una placa nueva a su página en tu red"
@@ -60,6 +68,10 @@
   "hint": "Em pausa: a página no quadro está funcionando. Experimente você mesmo.",
   "back": "tutoriais do backpack",
   "titles": {
+   "hookup": [
+    "A ligação",
+    "DFU por USB: ligando o backpack a uma câmera"
+   ],
    "setup": [
     "Configure o backpack",
     "de uma placa nova até a página dele na sua rede"
@@ -85,6 +97,10 @@
   "hint": "In pausa: la pagina nel riquadro è attiva. Provala tu stesso.",
   "back": "tutorial del backpack",
   "titles": {
+   "hookup": [
+    "Il collegamento",
+    "DFU via USB: collegare il backpack a una telecamera"
+   ],
    "setup": [
     "Configura il backpack",
     "da una scheda nuova alla sua pagina sulla tua rete"
@@ -110,6 +126,10 @@
   "hint": "En pause : la page dans le cadre est bien réelle. Essayez-la vous-même.",
   "back": "tutoriels du backpack",
   "titles": {
+   "hookup": [
+    "Le branchement",
+    "DFU par USB : brancher le backpack à une caméra"
+   ],
    "setup": [
     "Configurer le backpack",
     "d’une carte neuve à sa page sur votre réseau"
@@ -135,6 +155,10 @@
   "hint": "Pausiert: Die Seite im Rahmen ist live. Probier sie einfach aus.",
   "back": "Backpack-Tutorials",
   "titles": {
+   "hookup": [
+    "Der Anschluss",
+    "DFU über USB: den Backpack an eine Kamera anschließen"
+   ],
    "setup": [
     "Den Backpack einrichten",
     "von einer neuen Platine bis zu ihrer Seite in deinem Netzwerk"
@@ -160,6 +184,10 @@
   "hint": "Gepauzeerd: de pagina in het kader is live. Probeer het zelf.",
   "back": "backpack-tutorials",
   "titles": {
+   "hookup": [
+    "De aansluiting",
+    "DFU via USB: de backpack op een camera aansluiten"
+   ],
    "setup": [
     "De backpack instellen",
     "van een nieuw bord naar de pagina op je netwerk"
@@ -185,6 +213,10 @@
   "hint": "Pauza: strona w ramce działa naprawdę. Śmiało, kliknij.",
   "back": "samouczki backpacka",
   "titles": {
+   "hookup": [
+    "Podłączenie",
+    "DFU przez USB: podłączanie backpacka do kamery"
+   ],
    "setup": [
     "Konfiguracja backpacka",
     "od nowej płytki do jej strony w Twojej sieci"
@@ -210,6 +242,10 @@
   "hint": "Пауза: страница в рамке работает по-настоящему. Попробуйте сами.",
   "back": "уроки по backpack",
   "titles": {
+   "hookup": [
+    "Подключение",
+    "DFU через USB: подключаем backpack к камере"
+   ],
    "setup": [
     "Настройка backpack",
     "от новой платы до её страницы в вашей сети"
@@ -235,6 +271,10 @@
   "hint": "Пауза: сторінка в рамці справжня. Спробуйте самі.",
   "back": "уроки з backpack",
   "titles": {
+   "hookup": [
+    "Підключення",
+    "DFU через USB: підключаємо backpack до камери"
+   ],
    "setup": [
     "Налаштування backpack",
     "від нової плати до її сторінки у вашій мережі"
@@ -260,6 +300,10 @@
   "hint": "Duraklatıldı: çerçevedeki sayfa canlı. Kendin dene.",
   "back": "backpack eğitimleri",
   "titles": {
+   "hookup": [
+    "Bağlantılar",
+    "USB üzerinden DFU: backpack’i kameraya bağlama"
+   ],
    "setup": [
     "backpack’i kurun",
     "yeni bir karttan ağınızdaki sayfasına"
@@ -285,6 +329,10 @@
   "hint": "متوقف مؤقتًا: الصفحة داخل الإطار تعمل فعليًا. جرّبها بنفسك.",
   "back": "دروس backpack",
   "titles": {
+   "hookup": [
+    "التوصيل",
+    "DFU عبر USB: توصيل الـ backpack بكاميرا"
+   ],
    "setup": [
     "إعداد backpack",
     "من لوحة جديدة إلى صفحتها على شبكتك"
@@ -310,6 +358,10 @@
   "hint": "已暂停：框内的页面是真实可用的，快自己点点看。",
   "back": "backpack 教程",
   "titles": {
+   "hookup": [
+    "接线",
+    "通过 USB 做 DFU：把 backpack 接到摄像头"
+   ],
    "setup": [
     "设置 backpack",
     "从一块新板子到它在你网络中的页面"
@@ -335,6 +387,10 @@
   "hint": "一時停止中：フレーム内のページは実際に動きます。自由に操作してみてください。",
   "back": "backpack チュートリアル",
   "titles": {
+   "hookup": [
+    "配線",
+    "USB 経由の DFU：backpack をカメラにつなぐ"
+   ],
    "setup": [
     "backpack をセットアップ",
     "新しいボードからネットワーク上のページまで"
@@ -360,6 +416,10 @@
   "hint": "일시정지: 프레임 안의 페이지는 실제로 작동해요. 직접 눌러 보세요.",
   "back": "backpack 튜토리얼",
   "titles": {
+   "hookup": [
+    "배선",
+    "USB로 DFU: backpack을 카메라에 연결하기"
+   ],
    "setup": [
     "backpack 설정하기",
     "새 보드부터 네트워크의 페이지까지"

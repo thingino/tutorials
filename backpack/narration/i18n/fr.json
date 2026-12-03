@@ -1,4 +1,40 @@
 {
+ "hookup": {
+  "captions": [
+   [
+    "La console : repérez le connecteur UART. T, R et G.",
+    "T de la caméra au RX du backpack, R à son TX : ils se croisent. G à GND. Laissez V non connecté."
+   ],
+   [
+    "USB : les pastilles du module Wi-Fi. GND, D+, D−, 3V3.",
+    "D+ est celle à côté de GND. Rien n’apparaît ensuite ? Inversez D+ et D− : ça ne risque rien."
+   ],
+   [
+    "Ou : une caméra avec son propre câble USB.",
+    "Un câble de données entre sa queue de câble (pigtail) et le port USB du backpack remplace les fils D+ et D−. Il alimente aussi la caméra."
+   ],
+   [
+    "La broche de boot : broche 5 de la flash vers GPIO9.",
+    "La broche 1 est au niveau du point. Le backpack tire la broche 5 à l’état bas pour mettre la caméra en bootrom."
+   ],
+   [
+    "Pas de fil de boot ? Court-circuitez les broches 5 et 6 avec une pince à épiler.",
+    "Maintenez-les ainsi pendant que vous allumez la caméra : elle passe en bootrom."
+   ],
+   [
+    "Voilà le branchement.",
+    "Ensuite : Enter bootrom sur la page du backpack, puis flashez avec thingino-dfu."
+   ]
+  ],
+  "lines": [
+   "D’abord, la console UART. La console nous permet de voir ce que fait la caméra, pour ne pas travailler à l’aveugle. Repérez le connecteur UART, avec les broches T, R et G. Le T de la caméra va au RX du backpack, et le R va à son TX : les deux fils se croisent. Le G va à la masse. Certains connecteurs ont aussi une pastille V, pour l’alimentation. Laissez-la non connectée : le backpack n’en a pas besoin.",
+   "Ensuite, l’USB. Le module Wi-Fi a quatre pastilles : masse, D+, D− et 3,3 V. D+ est celle à côté de la masse. Si rien n’apparaît ensuite, inversez D+ et D−. Ça ne risque rien.",
+   "Certaines caméras sortent l’USB sur leur propre câble d’alimentation. Si c’est le cas de la vôtre, oubliez le module Wi-Fi : branchez un câble USB-C entre le câble de la caméra et le port du backpack marqué USB. Ce doit être un câble de données : un câble de charge seule ne marchera pas. Le même câble alimente aussi la caméra.",
+   "Maintenant, la broche de boot. La broche 1 de la puce flash est au niveau du point. Reliez la broche 5 au GPIO9 du backpack. Le backpack la tire à l’état bas pour mettre la caméra en bootrom.",
+   "Pas de fil de boot ? Court-circuitez les broches 5 et 6 avec une pince à épiler, et maintenez-les ainsi pendant que vous allumez la caméra. Elle passe en bootrom.",
+   "Voilà le branchement. Ensuite, appuyez sur Enter bootrom sur la page du backpack, et flashez avec thingino-dfu."
+  ]
+ },
  "setup": {
   "captions": [
    [

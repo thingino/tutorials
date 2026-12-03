@@ -35,8 +35,9 @@ file when asked, as GitHub Pages does: narration seeks within its audio, and
 - The pages are the real ones, with a stand-in for the hardware loaded ahead of their own
   script: `backpack/sim/backpack-shim.js` answers the backpack page's requests the way the
   firmware would, and plays a captured camera boot into its terminal.
-- `lib/player.js` and `lib/anim.js` play a drawn animation with an optional narration
-  (`backpack/hookup/`).
+- The hookup's drawing (`backpack/sim/hookup-anim.html`, with `lib/anim.js`) draws any
+  moment from its time alone. Its `run(n, from, need)` plays step n, slowed to last `need`
+  ms when the step's narration is longer.
 - A drawn animation inside a live scene (`backpack/sim/clip-anim.html`) is written as
   [Motion](https://motion.dev) sequences: lists of what moves and when, which can be started
   from any time. Its `run(n, from)` and `setPaused()` are what `lib/live.js` calls.

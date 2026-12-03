@@ -1,4 +1,40 @@
 {
+ "hookup": {
+  "captions": [
+   [
+    "The console: find the UART header. T, R and G.",
+    "Camera T to the backpack’s RX, R to its TX: they cross. G to GND. Leave V unconnected."
+   ],
+   [
+    "USB: the Wi-Fi module’s pads. GND, D+, D−, 3V3.",
+    "D+ is the one next to GND. Nothing shows up later? Swap D+ and D−: it does no harm."
+   ],
+   [
+    "Or: a camera with its own USB cable.",
+    "One data cable from its pigtail to the backpack’s USB port replaces the D+ and D− wires. It powers the camera too."
+   ],
+   [
+    "The boot pin: flash pin 5 to GPIO9.",
+    "Pin 1 is at the dot. The backpack pulls pin 5 low to put the camera in its bootrom."
+   ],
+   [
+    "No boot wire? Short pins 5 and 6 with tweezers.",
+    "Hold them there while you power the camera on: it lands in its bootrom."
+   ],
+   [
+    "That’s the hookup.",
+    "Next: Enter bootrom on the backpack’s page, then flash with thingino-dfu."
+   ]
+  ],
+  "lines": [
+   "First, the UART console. The console will let us see what the camera is doing, so we don't work blind. Find the UART header, with pins T, R and G. The camera's T goes to the backpack's RX, and R goes to its TX, so the two wires cross. G goes to ground. Some headers also have a V pad, for power. Leave it unconnected: the backpack doesn't need it.",
+   "Next, USB. The Wi-Fi module has four pads: ground, D+, D−, and 3.3 V. D+ is the one next to ground. If nothing shows up later, swap D+ and D−. It does no harm.",
+   "Some cameras bring USB out on their own power cable. If yours does, skip the Wi-Fi module: plug one USB-C cable from the camera's cable into the backpack's port marked USB. It has to be a data cable: a charge-only cable won't work. The same cable powers the camera, too.",
+   "Now the boot pin. Pin 1 of the flash chip is at the dot. Wire pin 5 to the backpack's GPIO9. The backpack pulls it low to put the camera in its bootrom.",
+   "No boot wire? Short pins 5 and 6 with tweezers, and hold them there while you power the camera on. It lands in its bootrom.",
+   "That's the hookup. Next, press Enter bootrom on the backpack's page, and flash with thingino-dfu."
+  ]
+ },
  "setup": {
   "captions": [
    [

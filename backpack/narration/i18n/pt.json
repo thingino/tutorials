@@ -1,4 +1,40 @@
 {
+ "hookup": {
+  "captions": [
+   [
+    "O console: ache o header UART. T, R e G.",
+    "T da câmera no RX do backpack, R no TX dele: eles se cruzam. G no GND. Deixe o V sem ligar."
+   ],
+   [
+    "USB: os pads do módulo Wi-Fi. GND, D+, D−, 3V3.",
+    "D+ é o que fica ao lado do GND. Nada aparece depois? Troque D+ e D−: não faz mal."
+   ],
+   [
+    "Ou: uma câmera com cabo USB próprio.",
+    "Um cabo de dados do rabicho (pigtail) dela até a porta USB do backpack substitui os fios D+ e D−. Ele também alimenta a câmera."
+   ],
+   [
+    "O pino de boot: pino 5 do flash no GPIO9.",
+    "O pino 1 fica no ponto. O backpack puxa o pino 5 para baixo para colocar a câmera no bootrom."
+   ],
+   [
+    "Sem fio de boot? Una os pinos 5 e 6 com uma pinça.",
+    "Segure assim enquanto liga a câmera: ela entra no bootrom."
+   ],
+   [
+    "Essa é a ligação.",
+    "Agora: Enter bootrom na página do backpack e depois grave com thingino-dfu."
+   ]
+  ],
+  "lines": [
+   "Primeiro, o console UART. O console nos deixa ver o que a câmera está fazendo, para não trabalharmos às cegas. Ache o header UART, com os pinos T, R e G. O T da câmera vai no RX do backpack, e o R vai no TX dele, então os dois fios se cruzam. O G vai no terra. Alguns headers também têm um pad V, de alimentação. Deixe-o sem ligar: o backpack não precisa dele.",
+   "Agora, o USB. O módulo Wi-Fi tem quatro pads: terra, D+, D− e 3,3 V. D+ é o que fica ao lado do terra. Se depois nada aparecer, troque D+ e D−. Não faz mal nenhum.",
+   "Algumas câmeras trazem o USB no próprio cabo de alimentação. Se a sua faz isso, pule o módulo Wi-Fi: ligue um cabo USB-C do cabo da câmera até a porta do backpack marcada USB. Tem que ser um cabo de dados: um cabo só de carga não funciona. O mesmo cabo também alimenta a câmera.",
+   "Agora o pino de boot. O pino 1 do chip de flash fica no ponto. Ligue o pino 5 ao GPIO9 do backpack. O backpack o puxa para baixo para colocar a câmera no bootrom.",
+   "Sem fio de boot? Una os pinos 5 e 6 com uma pinça e segure assim enquanto liga a câmera. Ela entra no bootrom.",
+   "Essa é a ligação. Agora aperte Enter bootrom na página do backpack e grave com thingino-dfu."
+  ]
+ },
  "setup": {
   "captions": [
    [

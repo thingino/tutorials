@@ -2,11 +2,12 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>DFU hookup</title>
+<title>The hookup</title>
 <style>
-  @font-face { font-family: Montserrat; src: url(../fonts/Montserrat.ttf); font-weight: 100 900; }
-  html, body { margin: 0; background: #0d1210; }
-  svg { display: block; width: 1920px; height: 1080px; font-family: Montserrat, sans-serif; }
+  @font-face { font-family: Montserrat; font-weight: 400; src: url(montserrat-400.woff2) format("woff2"); }
+  @font-face { font-family: Montserrat; font-weight: 600; src: url(montserrat-600.woff2) format("woff2"); }
+  html, body { margin: 0; height: 100%; background: #0d1210; overflow: hidden; }
+  svg { display: block; width: 100%; height: 100%; font-family: Montserrat, sans-serif; }
   .silk { fill: #d8dcd4; font-size: 15px; font-weight: 600; }
   .label { fill: #e9ece6; font-size: 22px; font-weight: 600; }
   .muted { fill: #8f9a92; font-size: 18px; font-weight: 500; }
@@ -15,8 +16,8 @@
 </style>
 </head>
 <body>
-<svg id="s" viewBox="0 0 1920 1080"></svg>
-<script src="../lib/anim.js"></script>
+<svg id="s" viewBox="120 90 1680 850" preserveAspectRatio="xMidYMid meet"></svg>
+<script src="anim.js"></script>
 <script>
 // The USB wires in the standard's colours: D+ green, D− white, ground black (drawn grey
 // to show on the dark page). The console wires take colours USB does not use.
@@ -264,6 +265,7 @@ const capNum = el('text', { x: 120, y: 1024, 'text-anchor': 'middle', fill: '#0d
 const capText = el('text', { x: 180, y: 1000, class: 'cap' }, capBox);
 const capSub = el('text', { x: 180, y: 1043, fill: '#aeb8b0', 'font-size': 26, 'font-weight': 500 }, capBox);
 
+title.style.display = capBox.style.display = 'none';
 const CAPTIONS = [
   [3, 12, '1', C.uart, 'The console: find the UART header. T, R and G.', 'Camera T to the backpack’s RX, R to its TX: they cross. G to GND. Leave V unconnected.'],
   [12, 22, '2', C.usb, 'USB: the Wi-Fi module’s pads. GND, D+, D−, 3V3.', 'D+ is the one next to GND. Nothing shows up later? Swap D+ and D−: it does no harm.'],
@@ -327,27 +329,28 @@ function view(t) {
   world.setAttribute('transform', `translate(${fx * (1 - s) + z * (960 - fx)},${fy * (1 - s) + z * (470 - fy)}) scale(${s})`);
 }
 
-// The steps' bounds, as animated. A narrated render stretches each step to its line
-// (setTiming), and the animation with it.
-// The USB-cable step (ALT) sits between steps 2 and 3; the animation around it is
-// written in the times it had without it, so the steps after it run 8 s later.
-const STEPS = [0, 3, 12, 22, 30, 40, 47, 52];
-let REAL = STEPS.slice();
-window.DURATION = 52;
-window.setTiming = (lengths) => {
-  REAL = [0];
-  lengths.forEach((len, i) => REAL.push(REAL[i] + Math.max(STEPS[i + 1] - STEPS[i], len)));
-  window.DURATION = REAL[REAL.length - 1];
-  return REAL;
-};
-// Real time to animation time.
-function sceneTime(t) {
-  const i = Math.max(0, REAL.findIndex((end, k) => k > 0 && t < end) - 1);
-  if (i < 0 || t >= REAL[REAL.length - 1]) return Math.min(t, STEPS[STEPS.length - 1]);
-  return STEPS[i] + (t - REAL[i]) * (STEPS[i + 1] - STEPS[i]) / (REAL[i + 1] - REAL[i]);
-}
-window.render = (real) => {
-  const u = sceneTime(real);
+// The live player's steps: each plays a span of the timeline (u, with the USB-cable step in
+// it), stretched to the step's narration when that is longer: run(n, fromMs, needMs).
+const SPANS = [[2, 12], [12, 22], [22, 30], [30, 40], [40, 47], [47, 52]];
+window.SEEKS = true;
+let paused = false, job = 0;
+window.setPaused = (p) => { paused = p; };
+window.run = (n, fromMs = 0, needMs = 0) => new Promise((done) => {
+  const id = ++job, [a, b] = SPANS[n];
+  const len = Math.max((b - a) * 1000, needMs);
+  if (window.SIM_FAST) { window.render(b); return done(); }
+  let at = fromMs, last = performance.now();
+  const tick = (now) => {
+    if (id !== job) return done();
+    if (!paused) at += now - last;
+    last = now;
+    window.render(a + (b - a) * Math.min(1, at / len));
+    if (at >= len) return done();
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+});
+window.render = (u) => {
   const shift = ALT[1] - ALT[0];
   const t = u < ALT[0] ? u : u < ALT[1] ? ALT[0] - 0.001 : u - shift;
   showAlt(u);
@@ -400,8 +403,7 @@ window.render = (real) => {
     capSub.textContent = cap[5];
   }
 };
-window.render(0);
+window.render(2);
 </script>
-<script src="../lib/player.js"></script>
 </body>
 </html>

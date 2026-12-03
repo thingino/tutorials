@@ -1,4 +1,40 @@
 {
+ "hookup": {
+  "captions": [
+   [
+    "La consola: busca el header UART. T, R y G.",
+    "T de la cámara al RX del backpack, R a su TX: se cruzan. G a GND. Deja V sin conectar."
+   ],
+   [
+    "USB: los pads del módulo Wi-Fi. GND, D+, D−, 3V3.",
+    "D+ es el que está junto a GND. ¿No aparece nada después? Intercambia D+ y D−: no pasa nada."
+   ],
+   [
+    "O: una cámara con su propio cable USB.",
+    "Un cable de datos desde su cable corto (pigtail) al puerto USB del backpack reemplaza los cables D+ y D−. También alimenta la cámara."
+   ],
+   [
+    "El pin de arranque: pin 5 del flash a GPIO9.",
+    "El pin 1 está junto al punto. El backpack pone el pin 5 en bajo para llevar la cámara a su bootrom."
+   ],
+   [
+    "¿Sin cable de arranque? Une los pines 5 y 6 con unas pinzas.",
+    "Mantenlos así mientras enciendes la cámara: entra en su bootrom."
+   ],
+   [
+    "Ese es el conexionado.",
+    "Sigue: Enter bootrom en la página del backpack, y luego flashea con thingino-dfu."
+   ]
+  ],
+  "lines": [
+   "Primero, la consola UART. La consola nos deja ver qué hace la cámara, para no trabajar a ciegas. Busca el header UART, con los pines T, R y G. La T de la cámara va al RX del backpack, y la R va a su TX, así que los dos cables se cruzan. G va a tierra. Algunos headers también tienen un pad V, para alimentación. Déjalo sin conectar: el backpack no lo necesita.",
+   "Ahora, USB. El módulo Wi-Fi tiene cuatro pads: tierra, D+, D− y 3,3 V. D+ es el que está junto a tierra. Si después no aparece nada, intercambia D+ y D−. No hace daño.",
+   "Algunas cámaras sacan el USB por su propio cable de alimentación. Si la tuya lo hace, olvida el módulo Wi-Fi: conecta un cable USB-C desde el cable de la cámara al puerto del backpack marcado USB. Tiene que ser un cable de datos: uno solo de carga no sirve. El mismo cable también alimenta la cámara.",
+   "Ahora el pin de arranque. El pin 1 del chip de flash está junto al punto. Conecta el pin 5 al GPIO9 del backpack. El backpack lo pone en bajo para llevar la cámara a su bootrom.",
+   "¿Sin cable de arranque? Une los pines 5 y 6 con unas pinzas y mantenlos así mientras enciendes la cámara. Entra en su bootrom.",
+   "Ese es el conexionado. Ahora pulsa Enter bootrom en la página del backpack y flashea con thingino-dfu."
+  ]
+ },
  "setup": {
   "captions": [
    [

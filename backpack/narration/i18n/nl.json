@@ -1,4 +1,40 @@
 {
+ "hookup": {
+  "captions": [
+   [
+    "De console: zoek de UART-header. T, R en G.",
+    "T van de camera naar RX van de backpack, R naar zijn TX: ze kruisen. G naar GND. Laat V los."
+   ],
+   [
+    "USB: de pads van de Wi-Fi-module. GND, D+, D−, 3V3.",
+    "D+ is de pad naast GND. Verschijnt er later niets? Wissel D+ en D− om: dat kan geen kwaad."
+   ],
+   [
+    "Of: een camera met een eigen USB-kabel.",
+    "Eén datakabel van zijn pigtail naar de USB-poort van de backpack vervangt de D+- en D−-draden. Hij voedt de camera ook."
+   ],
+   [
+    "De bootpin: flashpin 5 naar GPIO9.",
+    "Pin 1 zit bij de stip. De backpack trekt pin 5 laag om de camera in zijn bootrom te zetten."
+   ],
+   [
+    "Geen bootdraad? Sluit pin 5 en 6 kort met een pincet.",
+    "Houd ze zo vast terwijl je de camera aanzet: hij komt in zijn bootrom."
+   ],
+   [
+    "Dat is de aansluiting.",
+    "Straks: Enter bootrom op de pagina van de backpack, en dan flashen met thingino-dfu."
+   ]
+  ],
+  "lines": [
+   "Eerst de UART-console. Met de console zien we wat de camera doet, zodat we niet blind werken. Zoek de UART-header, met de pins T, R en G. De T van de camera gaat naar de RX van de backpack, en R gaat naar zijn TX, dus de twee draden kruisen. G gaat naar massa. Sommige headers hebben ook een V-pad, voor voeding. Laat die los: de backpack heeft hem niet nodig.",
+   "Dan USB. De Wi-Fi-module heeft vier pads: massa, D+, D− en 3,3 V. D+ is de pad naast massa. Als er later niets verschijnt, wissel dan D+ en D− om. Dat kan geen kwaad.",
+   "Sommige camera's voeren USB uit op hun eigen voedingskabel. Als de jouwe dat doet, sla dan de Wi-Fi-module over: steek één USB-C-kabel van de kabel van de camera in de poort van de backpack met het opschrift USB. Het moet een datakabel zijn: een kabel die alleen oplaadt werkt niet. Dezelfde kabel voedt de camera ook.",
+   "Nu de bootpin. Pin 1 van de flashchip zit bij de stip. Verbind pin 5 met GPIO9 van de backpack. De backpack trekt hem laag om de camera in zijn bootrom te zetten.",
+   "Geen bootdraad? Sluit pin 5 en 6 kort met een pincet en houd ze zo vast terwijl je de camera aanzet. Hij komt in zijn bootrom.",
+   "Dat is de aansluiting. Druk straks op Enter bootrom op de pagina van de backpack en flash met thingino-dfu."
+  ]
+ },
  "setup": {
   "captions": [
    [

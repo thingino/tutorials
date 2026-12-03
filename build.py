@@ -2,7 +2,7 @@
 """Builds the tutorial site into _site: python3 build.py
 
 The tutorials are not videos. A scene plays on live pages, worked by lib/live.js with a
-drawn pointer and captions, or is a drawn animation played by lib/player.js. Each set of
+drawn pointer and captions, with drawn animations (sim/*-anim.html) among them. Each set of
 tutorials is a folder; the site's front page (index.html) lists the sets.
 
 backpack/: the thingino backpack. Its scenes run the firmware's own status and portal pages
@@ -44,7 +44,7 @@ write("sim/portal.html", with_shim(read(src, "portal.html"), '<script src="porta
 write("sim/boot.js", "window.SIM_BOOT = " + read(here, "sim/boot.json").strip() + ";\n")
 for f in ("montserrat-400.woff2", "montserrat-600.woff2"):
     shutil.copy(os.path.join(src, "fonts", f), os.path.join(out, "sim", f))
-for f in ("backpack-shim.js", "portal-shim.js", "wifi.html", "terminal.html", "clip-anim.html"):
+for f in ("backpack-shim.js", "portal-shim.js", "wifi.html", "terminal.html", "clip-anim.html", "hookup-anim.html"):
     copy("sim/" + f, "sim/" + f)
 
 # Adafruit's flasher: only the tool shows, and nothing is fetched from elsewhere.
@@ -66,8 +66,8 @@ copy("sim/espflash-narrow.css", "sim/espflash/narrow.css")
 copy("sim/serial-fake.js", "sim/espflash/serial-fake.js")
 copy("vendor/motion/motion.js", "sim/motion.js")
 
-for f in ("live.js", "anim.js", "player.js"):
-    shutil.copy(os.path.join(root, "lib", f), os.path.join(out, "lib", f))
+shutil.copy(os.path.join(root, "lib", "live.js"), os.path.join(out, "lib", "live.js"))
+shutil.copy(os.path.join(root, "lib", "anim.js"), os.path.join(out, "sim", "anim.js"))
 
 HEAD = """<!doctype html>
 <html lang="en">
@@ -100,6 +100,8 @@ for code in NAMES:
         continue
     t = json.loads(read(path))
     for sc, e in en.items():
+        if sc not in t:          # not translated yet: that scene goes without this language
+            continue
         for k in ("captions", "lines"):
             assert len(t[sc][k]) == len(e[k]), f"i18n/{code}.json: {sc} {k}: {len(t[sc][k])}, English has {len(e[k])}"
     TEXT[code] = t
@@ -122,8 +124,9 @@ for name in sorted(os.listdir(os.path.join(here, "scenes"))):
         if sc in en:
             caps = [a["caption"] for st in scene["steps"] for a in st["actions"] if "caption" in a]
             assert en[sc]["captions"] == caps, f"i18n/en.json: {sc}'s captions differ from scenes/{name}: rebuild en.json"
-            scene["i18n"] = {"names": {c: NAMES[c] for c in TEXT},
-                             "text": {c: TEXT[c][sc] for c in TEXT},
+            have = [c for c in TEXT if sc in TEXT[c]]
+            scene["i18n"] = {"names": {c: NAMES[c] for c in have},
+                             "text": {c: TEXT[c][sc] for c in have},
                              "ui": {c: UI[c] for c in UI if c in TEXT}}
     write(name.replace(".json", ".html"), HEAD.replace("TITLE", scene["page"]) + f"""</head>
 <body>
@@ -134,20 +137,6 @@ for name in sorted(os.listdir(os.path.join(here, "scenes"))):
 </body>
 </html>
 """)
-
-# The hookup: a drawn animation with its narration, which player.js looks for in out/.
-os.makedirs(os.path.join(out, "out"))
-for f in ("hookup.mp3", "hookup.timing.json"):
-    copy("hookup/" + f, "out/" + f)
-s = read(here, "hookup/hookup.html")
-style = s[s.index("<style>") + len("<style>"):s.index("</style>")]
-style = re.sub(r"@font-face \{[^}]*\}", "", style)
-body = s[s.index("<body>") + len("<body>"):s.index("</body>")]
-body = body.replace('src="../lib/anim.js"', 'src="lib/anim.js"')
-body, n = re.subn(r'<script src="\.\./lib/player\.js"[^>]*></script>', '<script src="lib/player.js" data-scene="hookup" data-play></script>', body)
-assert n == 1 and "../" not in body
-write("hookup.html", HEAD.replace("TITLE", "The hookup").replace("</style>\n", style + "</style>\n", 1) + "</head>\n<body>\n"
-      '<a class="back" href="./">&larr; backpack tutorials</a>\n' + body + "</body>\n</html>\n")
 
 write("index.html", read(here, "index.html"))
 

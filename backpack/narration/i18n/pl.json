@@ -1,4 +1,40 @@
 {
+ "hookup": {
+  "captions": [
+   [
+    "Konsola: znajdź złącze UART. T, R i G.",
+    "T kamery do RX backpacka, R do jego TX: krzyżują się. G do GND. V zostaw niepodłączone."
+   ],
+   [
+    "USB: pady modułu Wi-Fi. GND, D+, D−, 3V3.",
+    "D+ to ten obok GND. Później nic się nie pojawia? Zamień D+ z D−: nic się nie stanie."
+   ],
+   [
+    "Albo: kamera z własnym kablem USB.",
+    "Jeden kabel do danych od jej pigtaila do portu USB backpacka zastępuje przewody D+ i D−. Zasila też kamerę."
+   ],
+   [
+    "Pin rozruchowy: pin 5 pamięci flash do GPIO9.",
+    "Pin 1 jest przy kropce. Backpack ściąga pin 5 do zera, żeby kamera weszła w bootrom."
+   ],
+   [
+    "Brak przewodu rozruchowego? Zewrzyj piny 5 i 6 pęsetą.",
+    "Trzymaj je tak, gdy włączasz kamerę: wejdzie w bootrom."
+   ],
+   [
+    "To całe podłączenie.",
+    "Dalej: Enter bootrom na stronie backpacka, potem wgrywanie przez thingino-dfu."
+   ]
+  ],
+  "lines": [
+   "Najpierw konsola UART. Konsola pozwala nam zobaczyć, co robi kamera, żebyśmy nie działali po omacku. Znajdź złącze UART z pinami T, R i G. T kamery idzie do RX backpacka, a R do jego TX, więc oba przewody się krzyżują. G idzie do masy. Niektóre złącza mają też pad V, do zasilania. Zostaw go niepodłączonego: backpack go nie potrzebuje.",
+   "Teraz USB. Moduł Wi-Fi ma cztery pady: masę, D+, D− i 3,3 V. D+ to ten obok masy. Jeśli później nic się nie pojawi, zamień D+ z D−. To nie zaszkodzi.",
+   "Niektóre kamery wyprowadzają USB na własnym kablu zasilającym. Jeśli twoja tak robi, pomiń moduł Wi-Fi: podłącz jeden kabel USB-C od kabla kamery do portu backpacka oznaczonego USB. To musi być kabel do danych: kabel tylko do ładowania nie zadziała. Ten sam kabel zasila też kamerę.",
+   "Teraz pin rozruchowy. Pin 1 układu flash jest przy kropce. Połącz pin 5 z GPIO9 backpacka. Backpack ściąga go do zera, żeby kamera weszła w bootrom.",
+   "Brak przewodu rozruchowego? Zewrzyj piny 5 i 6 pęsetą i trzymaj je tak, gdy włączasz kamerę. Wejdzie w bootrom.",
+   "To całe podłączenie. Teraz naciśnij Enter bootrom na stronie backpacka i wgraj firmware przez thingino-dfu."
+  ]
+ },
  "setup": {
   "captions": [
    [

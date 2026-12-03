@@ -1,4 +1,40 @@
 {
+ "hookup": {
+  "captions": [
+   [
+    "Die Konsole: Finde den UART-Header. T, R und G.",
+    "T der Kamera an RX des Backpacks, R an dessen TX: Sie kreuzen sich. G an GND. V bleibt unverbunden."
+   ],
+   [
+    "USB: die Pads des Wi-Fi-Moduls. GND, D+, D−, 3V3.",
+    "D+ ist das Pad neben GND. Später taucht nichts auf? Tausche D+ und D−: Das schadet nicht."
+   ],
+   [
+    "Oder: eine Kamera mit eigenem USB-Kabel.",
+    "Ein Datenkabel von ihrem Pigtail zum USB-Port des Backpacks ersetzt die D+- und D−-Drähte. Es versorgt auch die Kamera mit Strom."
+   ],
+   [
+    "Der Boot-Pin: Flash-Pin 5 an GPIO9.",
+    "Pin 1 liegt am Punkt. Der Backpack zieht Pin 5 auf Low, damit die Kamera in den Bootrom geht."
+   ],
+   [
+    "Kein Boot-Draht? Schließe die Pins 5 und 6 mit einer Pinzette kurz.",
+    "Halte sie so, während du die Kamera einschaltest: Sie landet im Bootrom."
+   ],
+   [
+    "Das war der Anschluss.",
+    "Als Nächstes: Enter bootrom auf der Seite des Backpacks, dann flashen mit thingino-dfu."
+   ]
+  ],
+  "lines": [
+   "Zuerst die UART-Konsole. Die Konsole zeigt uns, was die Kamera tut, damit wir nicht blind arbeiten. Finde den UART-Header mit den Pins T, R und G. Das T der Kamera geht an RX des Backpacks, und R geht an dessen TX, die beiden Drähte kreuzen sich also. G geht an Masse. Manche Header haben auch ein V-Pad für die Stromversorgung. Lass es unverbunden: Der Backpack braucht es nicht.",
+   "Als Nächstes USB. Das Wi-Fi-Modul hat vier Pads: Masse, D+, D− und 3,3 V. D+ ist das Pad neben der Masse. Wenn später nichts auftaucht, tausche D+ und D−. Das schadet nicht.",
+   "Manche Kameras führen USB an ihrem eigenen Stromkabel heraus. Wenn deine das tut, überspringe das Wi-Fi-Modul: Stecke ein USB-C-Kabel vom Kabel der Kamera in den Port des Backpacks, der mit USB beschriftet ist. Es muss ein Datenkabel sein: Ein reines Ladekabel funktioniert nicht. Dasselbe Kabel versorgt auch die Kamera mit Strom.",
+   "Jetzt der Boot-Pin. Pin 1 des Flash-Chips liegt am Punkt. Verbinde Pin 5 mit GPIO9 des Backpacks. Der Backpack zieht ihn auf Low, damit die Kamera in den Bootrom geht.",
+   "Kein Boot-Draht? Schließe die Pins 5 und 6 mit einer Pinzette kurz und halte sie so, während du die Kamera einschaltest. Sie landet im Bootrom.",
+   "Das war der Anschluss. Als Nächstes drückst du Enter bootrom auf der Seite des Backpacks und flashst mit thingino-dfu."
+  ]
+ },
  "setup": {
   "captions": [
    [

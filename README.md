@@ -8,14 +8,14 @@ drawn animation. Pause a live scene and the page in the frame is yours to click 
 
 ## Sets
 
-- `backpack/`: the [thingino backpack](https://github.com/thingino/thingino-backpack). Setting
+- `tutorials/backpack/`: the [thingino backpack](https://github.com/thingino/thingino-backpack). Setting
   it up, the hookup to a camera, flashing with a clip, and a tour of its page.
-- `image-builder/`: the [thingino image builder](https://image-builder.thingino.com/).
+- `tutorials/image-builder/`: the [thingino image builder](https://image-builder.thingino.com/).
   Building an image for a camera, what to do when a build fails, and its settings.
-- `webflash/`: the [thingino web flasher](https://webflash.thingino.com/). Flashing a camera
+- `tutorials/webflash/`: the [thingino web flasher](https://webflash.thingino.com/). Flashing a camera
   over USB, a prebuilt release, pre-configuring Wi-Fi and SSH, flashing through a backpack,
   its settings, and the Windows driver.
-- `buildscope/`: [buildscope](https://buildscope.thingino.com/), without narration. A
+- `tutorials/buildscope/`: [buildscope](https://buildscope.thingino.com/), without narration. A
   release's cameras, one build tab by tab, what changed between releases, your own build,
   and its settings.
 
@@ -47,38 +47,38 @@ node tools/check.mjs
 ## Credits and licences
 
 The site's own code is under the GNU General Public License, version 2 (`LICENSE`), as the
-backpack firmware whose pages it runs. `backpack/vendor/backpack-ui` holds those pages;
-`./sync-backpack.sh` refreshes them from a thingino-backpack checkout. The image builder's
-page is in `image-builder/vendor/image-builder-ui`, refreshed by `./sync-image-builder.sh`
+backpack firmware whose pages it runs. `tutorials/backpack/vendor/backpack-ui` holds those pages;
+`tutorials/backpack/sync.sh` refreshes them from a thingino-backpack checkout. The image builder's
+page is in `tutorials/image-builder/vendor/image-builder-ui`, refreshed by its `sync.sh`
 from a thingino-image-builder checkout. The web flasher's page is built into
-`webflash/vendor/webflash-ui` by `./sync-webflash.sh` from a thingino-dfu checkout (GPL-2);
-`webflash/sim/flasher-shim.js` stands in for its WebAssembly library and the camera.
-buildscope's viewer (MIT) is built into `buildscope/vendor/buildscope-ui` by
-`./sync-buildscope.sh` from a buildscope checkout; its scenes read a snapshot of two thingino
-releases (`buildscope/sim/make-snapshot.py`).
+`tutorials/webflash/vendor/webflash-ui` by its `sync.sh` from a thingino-dfu checkout (GPL-2);
+`tutorials/webflash/sim/flasher-shim.js` stands in for its WebAssembly library and the camera.
+buildscope's viewer (MIT) is built into `tutorials/buildscope/vendor/buildscope-ui` by
+its `sync.sh` from a buildscope checkout; its scenes read a snapshot of two thingino
+releases (`tutorials/buildscope/sim/make-snapshot.py`).
 
 - The install step shows the [Adafruit WebSerial ESPTool](https://github.com/adafruit/Adafruit_WebSerial_ESPTool)
   by Melissa LeBlanc-Williams for Adafruit Industries, MIT licence
-  (`backpack/vendor/espflash/LICENSE.md`), with its header and footer cropped and its
+  (`tutorials/backpack/vendor/espflash/LICENSE.md`), with its header and footer cropped and its
   flashing library replaced by one that only prints.
 - The image builder's page uses [Bootstrap](https://getbootstrap.com/) and
   [Bootstrap Icons](https://icons.getbootstrap.com/), MIT licence (in the headers of the
-  files in `image-builder/vendor/image-builder-ui/vendor`).
+  files in `tutorials/image-builder/vendor/image-builder-ui/vendor`).
 - Pre-configure in the web flasher runs `mkfs.jffs2` from
   [mtd-utils](http://www.linux-mtd.infradead.org/), GPL-2, built to WebAssembly by thingino-dfu
-  (`webflash/vendor/webflash-ui/wasm`).
+  (`tutorials/webflash/vendor/webflash-ui/wasm`).
 - Animations use [Motion](https://motion.dev), MIT licence (`lib/vendor/motion/LICENSE.md`).
 - Montserrat is under the SIL Open Font License 1.1 (`lib/fonts/OFL.txt`).
 - The narration is voiced with [ElevenLabs](https://elevenlabs.io/).
 
 ## Narration
 
-What a tutorial says is plain text, one file a scene: `<set>/narration/<scene>.json`. Edit a
+What a tutorial says is plain text, one file a scene: `tutorials/<set>/narration/<scene>.json`. Edit a
 line there like any other text. Write words as they are spelled (`thingino`, `UART`,
 `bootrom`); `voice.json` holds the voice, the model, and how to spell for the voice the
 words it gets wrong.
 
-The audio of every line is committed in `<set>/narration/audio/`, so building the site
+The audio of every line is committed in `tutorials/<set>/narration/audio/`, so building the site
 needs no key. After changing a line, its audio has to be made again:
 
     python3 tools/voice.py --check     # what would be voiced, and how many characters
@@ -91,7 +91,7 @@ the text change alone: a maintainer voices it.
 ## Translations
 
 The voice is English; the captions, the player's words and subtitles of the voice come in
-the languages of webflash.thingino.com. Each is a file in `<set>/narration/i18n/`:
+the languages of webflash.thingino.com. Each is a file in `tutorials/<set>/narration/i18n/`:
 `<code>.json` holds a scene's captions and subtitles in the shape of `en.json` (the English
 subtitles, written as read rather than as spoken: "GPIO9", not "GPIO nine"), and `ui.json`
 the player's buttons and the scenes' titles. The build refuses a file whose lists do not

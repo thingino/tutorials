@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Turns the tutorials' narration text into speech: python3 tools/voice.py [options]
 
-Narration is plain text, one file a scene: <set>/narration/<scene>.json, with "lines" (one
+Narration is plain text, one file a scene: tutorials/<set>/narration/<scene>.json, with "lines" (one
 per narrated step). voice.json at the top of the repo names the voice and the model, and
 "say": how to spell for the voice the words it would get wrong ("thingino" is written in the
 text, "thin-jee-no" is what the voice is given).
 
-Each line's audio is kept in <set>/narration/audio/, named by a hash of what was said and
+Each line's audio is kept in tutorials/<set>/narration/audio/, named by a hash of what was said and
 who said it, and committed. So a line is voiced once: this tool only calls the voice service
 for lines whose text (or voice) has changed, and building the site needs neither it nor a key.
 
@@ -19,7 +19,7 @@ Before spending anything it asks the service what is left of the allowance and s
 job does not fit.
 
 A scene with "track" also gets its lines joined into one file with the timings beside it
-(<set>/<out>.mp3 and .timing.json), for an animation that runs on its narration: each step
+(tutorials/<set>/<out>.mp3 and .timing.json), for an animation that runs on its narration: each step
 lasts as long as its line, and at least its "min_seconds"."""
 import glob, hashlib, json, os, re, subprocess, sys, urllib.request, urllib.error
 
@@ -64,7 +64,7 @@ def call(path, k, body=None):
 
 # ---------- what there is to say ----------
 scenes, todo = [], []
-for path in sorted(glob.glob(os.path.join(ROOT, "*", "narration", "*.json"))):
+for path in sorted(glob.glob(os.path.join(ROOT, "tutorials", "*", "narration", "*.json"))):
     if path.endswith(".audio.json"):       # this tool's own listing of a scene's clips
         continue
     scene = json.load(open(path, encoding="utf-8"))
@@ -127,7 +127,7 @@ for path, scene, folder, clips in scenes:
     print(f"{os.path.relpath(out, ROOT)}.mp3: {at:.1f} s")
 
 if "--prune" in args:
-    for path in glob.glob(os.path.join(ROOT, "*", "narration", "audio", "*.mp3")):
+    for path in glob.glob(os.path.join(ROOT, "tutorials", "*", "narration", "audio", "*.mp3")):
         if path not in used:
             os.remove(path)
             print("removed", os.path.relpath(path, ROOT))

@@ -5,7 +5,7 @@ The tutorials are not videos. A scene plays on live pages, worked by lib/live.js
 drawn pointer and captions, with drawn animations among them. docs/authoring.md says how
 to make one.
 
-A set of tutorials is a folder with a set.json: its title, its scenes in order, the files
+A set of tutorials is a folder in tutorials/ with a set.json: its title, its scenes in order, the files
 its pages need, and optionally a prepare.py for anything more (the backpack patches the
 firmware's own pages). Every set is built the same way, and the front page lists them all.
 The build refuses what would show up broken: a scene not in set.json or not linked from
@@ -59,7 +59,7 @@ def load(*p):
 
 
 def build_set(name):
-    here, out = os.path.join(ROOT, name), os.path.join(SITE, name)
+    here, out = os.path.join(ROOT, "tutorials", name), os.path.join(SITE, name)
     cfg = load(here, "set.json")
     def put(src, rel):
         os.makedirs(os.path.dirname(os.path.join(out, rel)), exist_ok=True)
@@ -131,7 +131,7 @@ def build_set(name):
 shutil.rmtree(SITE, ignore_errors=True)
 os.makedirs(SITE)
 open(os.path.join(SITE, ".nojekyll"), "w").close()
-sets = [d for d in sorted(os.listdir(ROOT)) if os.path.exists(os.path.join(ROOT, d, "set.json"))]
+sets = [d for d in sorted(os.listdir(os.path.join(ROOT, "tutorials"))) if os.path.exists(os.path.join(ROOT, "tutorials", d, "set.json"))]
 items = []
 for name in sets:
     cfg = build_set(name)

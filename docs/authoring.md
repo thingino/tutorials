@@ -26,7 +26,7 @@ It saves a screenshot of each in `_check/`, so you can see the result.
 
 ## A set
 
-A set is a folder of tutorials on one subject, like `backpack/`. It holds:
+A set is a folder of tutorials on one subject, in `tutorials/`, like `tutorials/backpack/`. Each set keeps everything of its own inside it, its sync script (`sync.sh`, refreshing a copied page) included, so the root holds only what all sets share. It holds:
 
 | | |
 |---|---|
@@ -58,7 +58,7 @@ page. The full list is at the top of `lib/live.js`.
   is the most that fits.
 - **Real pages.** Where the real page of the thing being taught can run in a browser,
   show it. Load a stand-in ahead of its own script that answers its requests the way the
-  device would (`backpack/sim/backpack-shim.js`). A paused viewer can click around in it.
+  device would (`tutorials/backpack/sim/backpack-shim.js`). A paused viewer can click around in it.
 - **Seeking.** A seek reloads the step's page and runs its actions without waiting. A page
   that waits on its own (a stand-in, a fake terminal) must skip its waits while
   `window.SIM_FAST` is set.
@@ -72,7 +72,7 @@ page. The full list is at the top of `lib/live.js`.
 
 Make it a page in `sim/`, written with [Motion](https://motion.dev) (`lib/motion.js`, loaded
 as `../lib/motion.js`): sequences of what moves and when, which can start from any time.
-`backpack/sim/clip-anim.html` is the one to copy. The player needs four things from it:
+`tutorials/backpack/sim/clip-anim.html` is the one to copy. The player needs four things from it:
 
 | | |
 |---|---|
@@ -85,7 +85,7 @@ Lay it out for both shapes of frame, as `clip-anim.html` does: panels side by si
 720 px wide and one at a time below. Use the player's font (`../lib/fonts/`). Draw no
 captions or titles in the animation: the player shows them, in the viewer's language.
 
-`backpack/sim/hookup-anim.html` is older and draws each moment from its time alone, with
+`tutorials/backpack/sim/hookup-anim.html` is older and draws each moment from its time alone, with
 `lib/anim.js`. It works the same way from the player's side, but new animations should use
 Motion.
 

@@ -97,6 +97,8 @@ def build_set(name):
     for sc in cfg["scenes"]:
         scene = load(here, "scenes", sc + ".json")
         scene["id"] = sc
+        if cfg.get("subtitles"):                 # "on": the set's scenes start with subtitles on
+            scene["subtitles"] = cfg["subtitles"]
         captions = [a["caption"] for st in scene["steps"] for a in st["actions"] if "caption" in a]
         # Its narration, once voiced (tools/voice.py): one line a caption.
         base = os.path.join(here, "narration", sc)

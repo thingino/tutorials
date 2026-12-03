@@ -14,5 +14,6 @@
   "sim/buildscope-shim.js",
   "sim/buildscope-report.json"
  ],
- "prepare": "prepare.py"
+ "prepare": "prepare.py",
+ "subtitles": "on"
 }

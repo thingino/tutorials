@@ -35,6 +35,7 @@ A set is a folder of tutorials on one subject, like `backpack/`. It holds:
 | `scenes/<scene>.json` | One file a scene |
 | `sim/` | The pages shown in the frame, and the stand-ins behind them |
 | `narration/` | What is said, and its audio and translations (below) |
+| `"subtitles": "on"` | Optional, in `set.json`: its scenes start with subtitles on, in the viewer's language (English when theirs is not covered). Off by default |
 | `prepare.py` | Only if the set needs more than copying files: the backpack's patches the firmware's pages so they talk to a stand-in (`prepare(here, out)`) |
 
 The build finds every folder with a `set.json`, builds each one the same way, and lists them

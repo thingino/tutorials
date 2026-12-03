@@ -72,7 +72,7 @@ const fail = (what) => { failures.push(what); console.log('  FAIL ' + what); };
 const pass = (what) => console.log('  ok   ' + what);
 
 async function open(scene, win, sound = false) {
-  const ctx = await browser.newContext(win.device ? { ...devices[win.device] } : { viewport: win.viewport, locale: 'en-US' });
+  const ctx = await browser.newContext(win.device ? { ...devices[win.device] } : { viewport: win.viewport, locale: win.locale || 'en-US' });
   const page = await ctx.newPage();
   page.errors = [];
   page.on('pageerror', (e) => page.errors.push(e.message));
@@ -153,7 +153,9 @@ for (const scene of scenes.filter((s) => s.def.i18n)) {
 if (!quick) {
   console.log('\nplaying every scene through (as long as the longest scene)…');
   await Promise.all(scenes.map(async (scene) => {
-    const { ctx, page } = await open(scene, WINDOWS[1], true);
+    // In a French browser: a framed page that follows the browser's language must not
+    // leave the scene looking for English labels it no longer shows.
+    const { ctx, page } = await open(scene, { ...WINDOWS[1], locale: 'fr-FR' }, true);
     await page.click('.bar button');
     const total = await page.evaluate(() => LIVE_STATE().total);
     const t0 = Date.now();

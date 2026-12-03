@@ -3,7 +3,8 @@
 // sim/fleet/<tag>/ (made by make-snapshot.py). Everything else, the analysis included, is
 // the viewer's own, running in the browser as on buildscope.thingino.com.
 (() => {
-  localStorage.removeItem('lang');                    // a fresh visit each time
+  // The page in English, as the captions describe it, whatever the browser's language.
+  localStorage.setItem('lang', 'en');
   const PROXY = 'https://buildscope-fleet.thingino.workers.dev/fleet';
   const fetch0 = window.fetch.bind(window);
   window.fetch = async (url, opts) => {

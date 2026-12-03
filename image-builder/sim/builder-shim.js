@@ -11,7 +11,9 @@
   const QUEUED = 150, BUILD = 1260;              // seconds, in the builder's time
 
   // A fresh visit each time: nothing left from an earlier run of a scene.
-  for (const k of Object.keys(localStorage)) if (k.startsWith('thingino_') || k === 'lang') localStorage.removeItem(k);
+  for (const k of Object.keys(localStorage)) if (k.startsWith('thingino_')) localStorage.removeItem(k);
+  // The page in English, as the captions describe it, whatever the browser's language.
+  localStorage.setItem('lang', 'en');
 
   // The page's clock runs fast, so the build timer moves; its polls come every second.
   const realNow = Date.now.bind(Date), t0 = realNow();

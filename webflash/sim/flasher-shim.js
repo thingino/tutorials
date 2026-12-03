@@ -18,7 +18,9 @@
   if (q.has('windows')) Object.defineProperty(navigator, 'userAgentData', { value: { platform: 'Windows' }, configurable: true });
 
   // A fresh visit each time, with the settings a scene asks for.
-  for (const k of Object.keys(localStorage)) if (k.startsWith('tdfu_') || k === 'lang') localStorage.removeItem(k);
+  for (const k of Object.keys(localStorage)) if (k.startsWith('tdfu_')) localStorage.removeItem(k);
+  // The page in English, as the captions describe it, whatever the browser's language.
+  localStorage.setItem('lang', 'en');
   for (const s of (q.get('set') || '').split(',').filter(Boolean)) localStorage.setItem('tdfu_' + s, '1');
 
   const fast = () => !!window.SIM_FAST;

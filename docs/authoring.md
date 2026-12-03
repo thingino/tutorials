@@ -136,7 +136,7 @@ scenes use, or fail the way the real thing would.
   Numbers in a caption ("98.9% full", "+46 KiB") come from the data the scene shows.
 - **Words.** Short, plain sentences, for a hobbyist. Name a button exactly as the page labels
   it, and keep that label in English in every language. Say "bootrom", not "mask ROM".
-- **Copied pages.** Credit them and their licences in the README, keep their licence files,
+- **Copied pages.** Credit them and their licences in CREDITS.md, keep their licence files,
   and change them as little as possible (`prepare.py`, not edits to `vendor/`). A bug found
   in an app goes to that app's repository, not into the copy.
 - **Nothing private.** No addresses, host names, tokens or paths from anyone's own network
@@ -224,6 +224,7 @@ language quotes them. Product names stay as they are: thingino, backpack, builds
    the words are agreed, then `python3 tools/voice.py`. A silent set skips this.
 5. Translations: `narration/i18n/en.json` and `ui.json`, then a file per language (see
    Translations). The build checks they line up.
-6. The README: the set in the list of sets, and credits for anything it copies.
+6. The README's table of sets, and CREDITS.md for anything it copies. The repository is MIT;
+   a copied page keeps its own licence (a GPL-2 one is covered by `LICENSES/GPL-2.0.txt`).
 7. `node tools/check.mjs`, and a look at `_check/`. Then commit.
 

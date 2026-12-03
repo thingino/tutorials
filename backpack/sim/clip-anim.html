@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>clip</title>
 <style>
-  @font-face { font-family: Montserrat; font-weight: 400; src: url(montserrat-400.woff2) format("woff2"); }
-  @font-face { font-family: Montserrat; font-weight: 600; src: url(montserrat-600.woff2) format("woff2"); }
+  @font-face { font-family: Montserrat; font-weight: 400; src: url(../lib/fonts/montserrat-400.woff2) format("woff2"); }
+  @font-face { font-family: Montserrat; font-weight: 600; src: url(../lib/fonts/montserrat-600.woff2) format("woff2"); }
   html, body { height: 100%; margin: 0; background: #0c0f0e; color: #f3f5f1; font-family: Montserrat, system-ui, sans-serif; }
   /* The picture is panels, each a drawing or a note about one thing. Which are on show is
      the body's data-shot, and how they are arranged is the width there is: side by side
@@ -89,7 +89,7 @@
   </div></div>
   <div class="panel close"><div class="art boxed"><svg id="close" viewBox="606 56 648 608"></svg></div></div>
 </div>
-<script src="motion.js"></script>
+<script src="../lib/motion.js"></script>
 <script>
 // A drawn animation in four parts, each a Motion sequence (motion.js). window.run(0): the
 // clip's adapter wired to the backpack, every wire to its pin. run(1): the flash chip on a

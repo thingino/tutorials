@@ -20,41 +20,34 @@ npx http-server _site   # or any server that answers range requests
 
 Building needs Python 3 and nothing else. To preview, use a server that serves part of a
 file when asked, as GitHub Pages does: narration seeks within its audio, and
-`python3 -m http.server` restarts a line from the top instead. A push to `main` builds and publishes the site
-(`.github/workflows/pages.yml`).
+`python3 -m http.server` restarts a line from the top instead. A push to `main` builds and
+publishes the site (`.github/workflows/pages.yml`).
 
-## How a set is made
+## Making one
 
-- The layout is an ordinary responsive page, not a fixed canvas: the frame takes the width
-  there is and the page in it is loaded at that size, so a phone gets each page's own
-  narrow layout. Captions and the bar are text of the page. A drawn animation is built from
-  panels that sit side by side when there is room and show one at a time when there is not.
-- `lib/live.js` plays a scene on live pages. A scene is a JSON file of steps
-  (`backpack/scenes/*.json`): each step loads a page into a frame and runs actions on it
-  (click, type, choose, wait, a caption). The actions are listed at the top of `lib/live.js`.
-- The pages are the real ones, with a stand-in for the hardware loaded ahead of their own
-  script: `backpack/sim/backpack-shim.js` answers the backpack page's requests the way the
-  firmware would, and plays a captured camera boot into its terminal.
-- The hookup's drawing (`backpack/sim/hookup-anim.html`, with `lib/anim.js`) draws any
-  moment from its time alone. Its `run(n, from, need)` plays step n, slowed to last `need`
-  ms when the step's narration is longer.
-- A drawn animation inside a live scene (`backpack/sim/clip-anim.html`) is written as
-  [Motion](https://motion.dev) sequences: lists of what moves and when, which can be started
-  from any time. Its `run(n, from)` and `setPaused()` are what `lib/live.js` calls.
-- `backpack/vendor/backpack-ui` holds the firmware's pages; `./sync-backpack.sh` refreshes
-  them from a thingino-backpack checkout.
+`docs/authoring.md`: sets, scenes, drawn animations, narration and translations. In short,
+`lib/live.js` is the one player every tutorial plays in, a scene is a JSON list of steps,
+and a set is a folder with a `set.json` that `build.py` builds like every other.
+
+Before a push, check the built site the way a viewer sees it:
+
+```sh
+npm install && npx playwright install chromium   # once
+node tools/check.mjs
+```
 
 ## Credits and licences
 
 The site's own code is under the GNU General Public License, version 2 (`LICENSE`), as the
-backpack firmware whose pages it runs.
+backpack firmware whose pages it runs. `backpack/vendor/backpack-ui` holds those pages;
+`./sync-backpack.sh` refreshes them from a thingino-backpack checkout.
 
 - The install step shows the [Adafruit WebSerial ESPTool](https://github.com/adafruit/Adafruit_WebSerial_ESPTool)
   by Melissa LeBlanc-Williams for Adafruit Industries, MIT licence
   (`backpack/vendor/espflash/LICENSE.md`), with its header and footer cropped and its
   flashing library replaced by one that only prints.
-- Animations use [Motion](https://motion.dev), MIT licence (`backpack/vendor/motion/LICENSE.md`).
-- Montserrat is under the SIL Open Font License 1.1 (`backpack/vendor/backpack-ui/fonts/OFL.txt`).
+- Animations use [Motion](https://motion.dev), MIT licence (`lib/vendor/motion/LICENSE.md`).
+- Montserrat is under the SIL Open Font License 1.1 (`lib/fonts/OFL.txt`).
 - The narration is voiced with [ElevenLabs](https://elevenlabs.io/).
 
 ## Narration

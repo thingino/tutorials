@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "description": "Only for tools/check.mjs: python3 build.py needs nothing.",
+  "scripts": { "check": "node tools/check.mjs" },
+  "devDependencies": { "playwright": "1.61.1" }
+}

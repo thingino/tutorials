@@ -1,2 +1,4 @@
 /_site
+/_check
+/node_modules
 __pycache__

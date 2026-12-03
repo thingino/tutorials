@@ -1,0 +1,10 @@
+{
+ "title": "The thingino backpack",
+ "short": "thingino backpack",
+ "description": "An ESP32 board that rides along with a camera: set it up, wire it, flash through it, and find your way around its page.",
+ "back": "backpack tutorials",
+ "scenes": ["setup", "hookup", "clip", "tour"],
+ "files": ["sim/backpack-shim.js", "sim/portal-shim.js", "sim/wifi.html", "sim/terminal.html",
+           "sim/clip-anim.html", "sim/hookup-anim.html"],
+ "prepare": "prepare.py"
+}

@@ -14,15 +14,20 @@ npm install && npx playwright install chromium   # once
 node tools/check.mjs          # or --quick to skip playing every scene through
 ```
 
-`tools/check.mjs` opens every scene at five window sizes and on a phone. It fails on:
+`tools/check.mjs` opens every scene at five window sizes and on a phone, then plays every
+scene through in a French browser. It fails on:
 
-- a page error;
+- a page error, or an alert (pages report some failures in one);
 - a page that scrolls;
 - a frame smaller than the window allows;
 - a language that does not switch;
+- a scene that does not reach its end;
 - a narration line cut short.
 
-It saves a screenshot of each in `_check/`, so you can see the result.
+It saves a screenshot of each in `_check/`, so you can see the result. With every set it takes
+over ten minutes; `node tools/check.mjs <set>/<scene> …` (for example `webflash/flash`)
+checks only those. Passing it is the minimum: also look at the screenshots,
+and at the scene playing, against what each caption says.
 
 ## A set
 
@@ -67,6 +72,75 @@ page. The full list is at the top of `lib/live.js`.
 - **Size.** The frame is 16:9 on a wide screen and a tall rectangle on a phone, and a page
   is loaded at the frame's real size. Make frame pages responsive. A page meant for a phone
   takes `"frame": "phone"`.
+- **Waiting.** Prefer `waitFor` (until the page shows something) to a long `wait` for
+  anything the page does itself: it still works when the page is slower or faster. Give it
+  `est`, the time it usually takes, so the bar is right. Match on text the page always shows
+  in English (see below), or better on an element's id.
+
+## A real web app in the frame
+
+Three sets run a real web app: the image builder, the web flasher and buildscope. Nothing in
+the frame is redrawn; the app's own page runs, and only what it talks to is stood in for.
+This is the way to teach any web app: what the viewer sees is what they will get.
+
+**The page.** `sync.sh` in the set copies or builds the app's page from a checkout of its
+repository into `vendor/`, at the version that is live, and the copy is committed. Record in
+the commit which commit of the app it is. `prepare.py` copies it into the built site and
+makes the few changes it needs, each guarded by an `assert` so that a change in the app
+fails the build instead of quietly breaking a scene:
+
+- the stand-in's `<script>` first in `<head>`, ahead of everything of the app's;
+- the app's service worker left out (it would cache the tutorial under the app's rules);
+- an absolute path made relative where the app assumes it is at a site's root.
+
+**The stand-in** (`sim/*-shim.js`) replaces what is behind the page, and nothing more:
+
+| What the app talks to | Stand in for it by |
+|---|---|
+| An HTTP API | Replacing `window.fetch` for its URLs; everything else goes to the real `fetch` |
+| A device over WebUSB | A `navigator.usb` with fake devices, and a drawn copy of the browser's device picker |
+| A WebAssembly library | Its factory function (e.g. `createTdfuModule`), answering the calls the page makes |
+| A device's own protocol | Its real frames, from the device's source (`webflash`'s backpack daemon) |
+
+What it answers comes from the real thing: log lines and messages copied from the source
+that prints them, not paraphrased; real data saved as a snapshot (`sim/releases.json`,
+`tutorials/buildscope/sim/fleet/`, with the script that makes it, so it can be refreshed);
+names and numbers that exist (a real camera, a real release). Where the real work can run
+in the browser, let it: the web flasher's Pre-configure really writes the Wi-Fi settings into
+the image with the app's own tool.
+
+Every stand-in also has to:
+
+- **Start a fresh visit.** Clear what the app saves in the browser (its `localStorage`
+  keys), so a scene never starts from an earlier run.
+- **Keep the app in English.** Set the app's saved language to `en`. An app that follows the
+  browser's language would otherwise show French labels to a French viewer, and a scene
+  that waits for "Build ready" or clicks "map" would stall. The tutorial's captions are
+  translated; the page in the frame is not.
+- **Never let anything leave the page.** Turn a download into a drawn download notice, a
+  file chooser into nothing (the scene hands the page its file), and keep every network
+  request inside the site.
+- **Be quick when told.** While `window.SIM_FAST` is set (the player is seeking), finish
+  waits and transfers at once.
+- **Take switches from the address**, so one stand-in serves every scene:
+  `?fail` (the next build fails), `?known` (a device picked on an earlier visit),
+  `?set=releases,verify` (settings already on), `?speed=60` (time passes faster).
+
+A paused viewer can click anything in the page, so a stand-in should answer more than its
+scenes use, or fail the way the real thing would.
+
+## Conventions
+
+- **Every claim is checked.** A caption or a line says only what the page shows or the
+  source does: read the code that does it, and look at the screen while the scene plays.
+  Numbers in a caption ("98.9% full", "+46 KiB") come from the data the scene shows.
+- **Words.** Short, plain sentences, for a hobbyist. Name a button exactly as the page labels
+  it, and keep that label in English in every language. Say "bootrom", not "mask ROM".
+- **Copied pages.** Credit them and their licences in the README, keep their licence files,
+  and change them as little as possible (`prepare.py`, not edits to `vendor/`). A bug found
+  in an app goes to that app's repository, not into the copy.
+- **Nothing private.** No addresses, host names, tokens or paths from anyone's own network
+  or machine, in files or in commit messages: this repository is public.
 
 ## A drawn animation
 
@@ -129,3 +203,27 @@ languages of webflash.thingino.com, from `narration/i18n/`:
 The build refuses a translation whose lists do not line up with the English. A scene a
 language does not cover yet is shown without that language. When an English caption or
 line changes, change `en.json` with it, and the translations after.
+
+The translations so far were made by machine (the README says so) and are open to
+correction by people who speak the language. Whoever makes one, person or agent, works from
+`en.json` and `ui.json`, and keeps to what the other sets already do in that language: read
+the same language's file in another set first, for its words, its quotation marks and its
+form of address. The page labels a set's captions name stay in English, quoted as that
+language quotes them. Product names stay as they are: thingino, backpack, buildscope.
+
+## A new set, step by step
+
+1. `tutorials/<set>/` with `set.json`, `index.html` (copy another set's, and link every scene)
+   and `scenes/`. The build lists the set on the front page from its `set.json`.
+2. The pages for the frame: drawn animations in `sim/`, or a real app copied by `sync.sh`
+   into `vendor/` and wired up in `prepare.py` with its stand-in (above).
+3. The scenes, one caption per point, each caption followed by what it shows. Play each one
+   (`python3 build.py`, then any server that answers range requests: `npx http-server _site`)
+   and read every caption against the screen.
+4. Narration, if the set has a voice: `narration/<scene>.json` with `"draft": true` until
+   the words are agreed, then `python3 tools/voice.py`. A silent set skips this.
+5. Translations: `narration/i18n/en.json` and `ui.json`, then a file per language (see
+   Translations). The build checks they line up.
+6. The README: the set in the list of sets, and credits for anything it copies.
+7. `node tools/check.mjs`, and a look at `_check/`. Then commit.
+

@@ -33,7 +33,8 @@ publishes the site (`.github/workflows/pages.yml`).
 
 ## Making one
 
-`docs/authoring.md`: sets, scenes, drawn animations, narration and translations. In short,
+`docs/authoring.md`: sets, scenes, drawn animations, running a real web app with a stand-in,
+narration, translations, the conventions, and a step-by-step for a new set. In short,
 `lib/live.js` is the one player every tutorial plays in, a scene is a JSON list of steps,
 and a set is a folder with a `set.json` that `build.py` builds like every other.
 

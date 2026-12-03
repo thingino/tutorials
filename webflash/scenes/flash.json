@@ -1,0 +1,167 @@
+{
+ "page": "Flash a Camera",
+ "title": "Flash a camera",
+ "sub": "over USB, from the browser",
+ "steps": [
+  {
+   "src": "sim/flasher/index.html",
+   "actions": [
+    {
+     "caption": [
+      "Put the camera in its bootrom, and plug it in.",
+      "Most cameras get there with a flash pin shorted at power-on: see the backpack's hookup. Then open webflash.thingino.com in Chrome or Edge."
+     ]
+    },
+    {
+     "waitFor": "#log",
+     "match": "Ready",
+     "est": 600
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "hover": "#btn-connect"
+    },
+    {
+     "wait": 2400
+    },
+    {
+     "caption": [
+      "Connect Device, and pick the camera.",
+      "The browser lists it as Ingenic USB Boot Device. The flasher then works out which chip it has."
+     ]
+    },
+    {
+     "click": "#btn-connect"
+    },
+    {
+     "wait": 900
+    },
+    {
+     "click": ".usb-dev[data-pid=\"c309\"]"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "click": "#usb-connect"
+    },
+    {
+     "waitFor": "#info-soc",
+     "match": "T31X",
+     "est": 900
+    },
+    {
+     "wait": 1800
+    },
+    {
+     "caption": [
+      "Bootstrap.",
+      "It loads U-Boot into the camera's memory; nothing is written yet. The camera then comes back as a new USB device."
+     ]
+    },
+    {
+     "click": "#btn-bootstrap"
+    },
+    {
+     "waitFor": "#log",
+     "match": "re-enumerating",
+     "est": 2600
+    },
+    {
+     "wait": 1600
+    },
+    {
+     "caption": [
+      "Connect once more, and pick USB download gadget.",
+      "Only the first time. After that, the flasher finds it by itself."
+     ]
+    },
+    {
+     "click": "#btn-connect"
+    },
+    {
+     "wait": 900
+    },
+    {
+     "click": ".usb-dev[data-pid=\"4d44\"]"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "click": "#usb-connect"
+    },
+    {
+     "waitFor": "#info-stage",
+     "match": "DFU",
+     "est": 600
+    },
+    {
+     "wait": 1600
+    },
+    {
+     "caption": [
+      "Back up the camera's flash first.",
+      "Read Firmware saves the whole flash to a file. Keep it: it is the way back to the original firmware."
+     ]
+    },
+    {
+     "click": "#btn-read"
+    },
+    {
+     "waitFor": "#log",
+     "match": "SHA256",
+     "est": 7000
+    },
+    {
+     "wait": 2400
+    },
+    {
+     "caption": [
+      "Write thingino.",
+      "Write Firmware, then choose the image for your camera. Don't unplug anything until it is done."
+     ]
+    },
+    {
+     "click": "#btn-write"
+    },
+    {
+     "wait": 900
+    },
+    {
+     "file": "#firmware-file",
+     "name": "thingino-wyze_cam3_t31x_gc2053_atbm6031.bin",
+     "size": 16777216
+    },
+    {
+     "waitFor": "#log",
+     "match": "written via DFU",
+     "est": 8500
+    },
+    {
+     "wait": 1800
+    },
+    {
+     "caption": [
+      "Done. Unplug the camera and power it up.",
+      "It starts thingino. In Settings, the flasher can also check the write and restart the camera for you."
+     ]
+    },
+    {
+     "hover": "#log > div:last-child"
+    },
+    {
+     "wait": 2600
+    },
+    {
+     "hover": "#btn-settings"
+    },
+    {
+     "wait": 3000
+    }
+   ]
+  }
+ ]
+}

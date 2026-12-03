@@ -1,0 +1,9 @@
+{
+ "title": "The thingino web flasher",
+ "short": "thingino web flasher",
+ "description": "Flash a camera from the browser, over USB: connect it, back it up, and write thingino, from a file or a prebuilt release.",
+ "back": "web flasher tutorials",
+ "scenes": ["flash"],
+ "files": ["sim/flasher-shim.js"],
+ "prepare": "prepare.py"
+}

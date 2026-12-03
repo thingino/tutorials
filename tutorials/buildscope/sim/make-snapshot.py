@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refreshes the release snapshot buildscope's scenes run on: python3 buildscope/sim/make-snapshot.py
+"""Refreshes the release snapshot buildscope's scenes run on: python3 tutorials/buildscope/sim/make-snapshot.py
 
 Fetches each release's fleet snapshot (fleet-index.json and fleet-reports.tar.gz) through
 buildscope's own proxy, as the viewer does, and keeps only CAMERAS: the same ones in every

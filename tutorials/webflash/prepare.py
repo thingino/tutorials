@@ -1,6 +1,6 @@
 """The webflash set's own build steps, run by build.py: prepare(here, out).
 
-Its scenes run webflash's own page (vendor/webflash-ui, built by sync-webflash.sh) with
+Its scenes run webflash's own page (vendor/webflash-ui, built by sync.sh) with
 sim/flasher-shim.js in place of the WebAssembly flashing library and the camera behind it,
 and a snapshot of thingino's releases (sim/releases.json) for the release picker."""
 import os, re, shutil

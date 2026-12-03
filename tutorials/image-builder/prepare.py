@@ -1,7 +1,7 @@
 """The image builder set's own build steps, run by build.py: prepare(here, out).
 
 Its scenes run the image builder's own page (vendor/image-builder-ui, see
-sync-image-builder.sh) with a stand-in for the API behind it (sim/builder-shim.js), which
+sync.sh) with a stand-in for the API behind it (sim/builder-shim.js), which
 offers the live service's camera lists (sim/defconfigs.json)."""
 import os, shutil
 

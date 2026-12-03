@@ -1,6 +1,6 @@
 """The buildscope set's own build steps, run by build.py: prepare(here, out).
 
-Its scenes run buildscope's own viewer (vendor/buildscope-ui, built by sync-buildscope.sh)
+Its scenes run buildscope's own viewer (vendor/buildscope-ui, built by sync.sh)
 with sim/buildscope-shim.js in place of its release proxy, answering from the snapshot in
 sim/fleet/ (sim/make-snapshot.py)."""
 import json, os, shutil

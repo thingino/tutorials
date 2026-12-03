@@ -1,7 +1,7 @@
 """The backpack set's own build steps, run by build.py: prepare(here, out).
 
 Its scenes run the firmware's own status and portal pages (vendor/backpack-ui, see
-sync-backpack.sh) with stand-ins for the device behind them (sim/*-shim.js), and Adafruit's
+sync.sh) with stand-ins for the device behind them (sim/*-shim.js), and Adafruit's
 WebSerial ESPTool (vendor/espflash) with its header and footer cropped and a flasher that
 only prints."""
 import os, re, shutil

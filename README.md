@@ -12,6 +12,9 @@ drawn animation. Pause a live scene and the page in the frame is yours to click 
   it up, the hookup to a camera, flashing with a clip, and a tour of its page.
 - `image-builder/`: the [thingino image builder](https://image-builder.thingino.com/).
   Building an image for a camera, what to do when a build fails, and its settings.
+- `webflash/`: the [thingino web flasher](https://webflash.thingino.com/). Flashing a camera
+  over USB, a prebuilt release, pre-configuring Wi-Fi and SSH, flashing through a backpack,
+  its settings, and the Windows driver.
 
 ## Building
 
@@ -44,7 +47,9 @@ The site's own code is under the GNU General Public License, version 2 (`LICENSE
 backpack firmware whose pages it runs. `backpack/vendor/backpack-ui` holds those pages;
 `./sync-backpack.sh` refreshes them from a thingino-backpack checkout. The image builder's
 page is in `image-builder/vendor/image-builder-ui`, refreshed by `./sync-image-builder.sh`
-from a thingino-image-builder checkout.
+from a thingino-image-builder checkout. The web flasher's page is built into
+`webflash/vendor/webflash-ui` by `./sync-webflash.sh` from a thingino-dfu checkout (GPL-2);
+`webflash/sim/flasher-shim.js` stands in for its WebAssembly library and the camera.
 
 - The install step shows the [Adafruit WebSerial ESPTool](https://github.com/adafruit/Adafruit_WebSerial_ESPTool)
   by Melissa LeBlanc-Williams for Adafruit Industries, MIT licence
@@ -53,6 +58,9 @@ from a thingino-image-builder checkout.
 - The image builder's page uses [Bootstrap](https://getbootstrap.com/) and
   [Bootstrap Icons](https://icons.getbootstrap.com/), MIT licence (in the headers of the
   files in `image-builder/vendor/image-builder-ui/vendor`).
+- Pre-configure in the web flasher runs `mkfs.jffs2` from
+  [mtd-utils](http://www.linux-mtd.infradead.org/), GPL-2, built to WebAssembly by thingino-dfu
+  (`webflash/vendor/webflash-ui/wasm`).
 - Animations use [Motion](https://motion.dev), MIT licence (`lib/vendor/motion/LICENSE.md`).
 - Montserrat is under the SIL Open Font License 1.1 (`lib/fonts/OFL.txt`).
 - The narration is voiced with [ElevenLabs](https://elevenlabs.io/).

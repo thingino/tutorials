@@ -1,0 +1,12 @@
+{
+ "draft": true,
+ "lines": [
+  "To flash a camera from your browser, first put it in its bootrom and plug it into your computer. Most cameras get there with a pin of the flash chip shorted while they power on: the backpack's hookup tutorial shows how. Then open webflash dot thingino dot com in Chrome or Edge.",
+  "Click Connect Device, and pick the camera from the list. The browser calls it Ingenic USB Boot Device. The flasher then works out which chip the camera has: here, a T thirty-one X.",
+  "Click Bootstrap. This loads U-Boot into the camera's memory, and nothing is written yet. The camera then disconnects, and comes back as a new USB device.",
+  "So click Connect once more, and pick USB download gadget. You only do this the first time: after that, the flasher finds it by itself.",
+  "Before you write anything, back up the camera's flash. Read Firmware saves the whole flash to a file. Keep it safe: it's your way back to the original firmware.",
+  "Now click Write Firmware, and choose the thingino image for your camera. Don't unplug anything until the log says it's done.",
+  "That's it. Unplug the camera and power it up, and it starts thingino. In Settings, the flasher can also check the write, and restart the camera for you."
+ ]
+}

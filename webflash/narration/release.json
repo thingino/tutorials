@@ -1,0 +1,10 @@
+{
+ "draft": true,
+ "lines": [
+  "No image file yet? The flasher can fetch one for you. Switch on the release picker in Settings, then connect the camera as usual: the picker uses the chip it finds.",
+  "Open Flash a prebuilt thingino release. It lists thingino's newest releases.",
+  "Pick a release, then your camera. Only the images for the camera's chip are listed. Tick Show all devices to see every one.",
+  "Click Flash. The flasher downloads the image, checks it against its published checksum, bootstraps the camera, and writes it, all in one go.",
+  "With Verify and Reboot switched on in Settings, it then reads the flash back to compare, and restarts the camera into thingino."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "draft": true,
+ "lines": [
+  "The flasher's settings are behind the gear at the top. They cover the language, how to flash, what happens after a write, and what the main view shows.",
+  "The page starts in your browser's language. Choose another, and it changes right away.",
+  "Next, the flashing backend. D F U, the default, flashes a camera plugged into this computer. Remote daemon flashes through a backpack, or through D F U remote on another machine.",
+  "Then the flashing options. Verify reads the flash back after a write, and compares it. Reboot restarts the camera into thingino when it's done.",
+  "These switches choose what the main view shows: the release picker, Pre-configure, and Advanced, for your own S P L and U-Boot.",
+  "Help hints explain any control you point at. Debug logging adds the flasher's details to the log, which helps with a bug report.",
+  "Click Save. The panels you switched on now appear, and with hints on, pointing at a control explains it."
+ ]
+}

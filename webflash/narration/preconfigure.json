@@ -1,0 +1,10 @@
+{
+ "draft": true,
+ "lines": [
+  "You can set up the camera's Wi-Fi and SSH before you even flash it. Switch on Pre-configure in Settings. Whatever you enter is written into the image right in your browser: nothing is uploaded.",
+  "Enter your Wi-Fi network and its password. The camera joins it the first time it starts.",
+  "Then paste your SSH public key, to log in as root. Add a file puts any other file into the image the same way.",
+  "Now flash as usual, here from a release. Just before writing, the flasher adds your settings to the image.",
+  "Power the camera up, and it joins your Wi-Fi, ready for you to log in with your key."
+ ]
+}

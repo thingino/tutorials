@@ -1,0 +1,9 @@
+{
+ "draft": true,
+ "lines": [
+  "On Windows, the camera needs a driver first, because Windows has none that the browser can use. When you're on Windows, the flasher shows a link to its help.",
+  "With the camera in its bootrom, run Zadig, pick Ingenic USB Boot Device, and install Win U S B.",
+  "Then, after your first bootstrap, the camera comes back as a new device: USB download gadget. Run Zadig again for it, and install Win U S B once more. Both are one-time steps.",
+  "That's all. From then on, flashing on Windows works just like anywhere else."
+ ]
+}

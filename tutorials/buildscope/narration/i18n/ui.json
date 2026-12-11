@@ -30,7 +30,10 @@
     "The settings",
     "language, size units and help hints"
    ]
-  }
+  },
+  "previous": "Previous",
+  "next": "Next",
+  "speed": "Speed"
  },
  "es": {
   "play": "Reproducir",
@@ -63,7 +66,10 @@
     "Los ajustes",
     "idioma, unidades de tamaño y sugerencias de ayuda"
    ]
-  }
+  },
+  "previous": "Anterior",
+  "next": "Siguiente",
+  "speed": "Velocidad"
  },
  "pt": {
   "play": "Reproduzir",
@@ -96,7 +102,10 @@
     "As configurações",
     "idioma, unidades de tamanho e dicas de ajuda"
    ]
-  }
+  },
+  "previous": "Anterior",
+  "next": "Próximo",
+  "speed": "Velocidade"
  },
  "it": {
   "play": "Riproduci",
@@ -129,7 +138,10 @@
     "Le impostazioni",
     "lingua, unità di misura e suggerimenti di aiuto"
    ]
-  }
+  },
+  "previous": "Precedente",
+  "next": "Successivo",
+  "speed": "Velocità"
  },
  "fr": {
   "play": "Lecture",
@@ -162,7 +174,10 @@
     "Les paramètres",
     "langue, unités de taille et astuces d’aide"
    ]
-  }
+  },
+  "previous": "Précédent",
+  "next": "Suivant",
+  "speed": "Vitesse"
  },
  "de": {
   "play": "Abspielen",
@@ -195,7 +210,10 @@
     "Die Einstellungen",
     "Sprache, Größeneinheiten und Hilfehinweise"
    ]
-  }
+  },
+  "previous": "Zurück",
+  "next": "Weiter",
+  "speed": "Tempo"
  },
  "nl": {
   "play": "Afspelen",
@@ -228,7 +246,10 @@
     "De instellingen",
     "taal, groottes en hulphints"
    ]
-  }
+  },
+  "previous": "Vorige",
+  "next": "Volgende",
+  "speed": "Snelheid"
  },
  "pl": {
   "play": "Odtwórz",
@@ -261,7 +282,10 @@
     "Ustawienia",
     "język, jednostki rozmiaru i podpowiedzi"
    ]
-  }
+  },
+  "previous": "Poprzedni",
+  "next": "Następny",
+  "speed": "Szybkość"
  },
  "ru": {
   "play": "Пуск",
@@ -294,7 +318,10 @@
     "Настройки",
     "язык, единицы размера и подсказки"
    ]
-  }
+  },
+  "previous": "Назад",
+  "next": "Далее",
+  "speed": "Скорость"
  },
  "uk": {
   "play": "Грати",
@@ -327,7 +354,10 @@
     "Налаштування",
     "мова, одиниці розміру та підказки"
    ]
-  }
+  },
+  "previous": "Назад",
+  "next": "Далі",
+  "speed": "Швидкість"
  },
  "tr": {
   "play": "Oynat",
@@ -360,7 +390,10 @@
     "Ayarlar",
     "dil, boyut birimleri ve yardım ipuçları"
    ]
-  }
+  },
+  "previous": "Önceki",
+  "next": "Sonraki",
+  "speed": "Hız"
  },
  "ar": {
   "play": "تشغيل",
@@ -393,7 +426,10 @@
     "الإعدادات",
     "اللغة ووحدات الحجم وتلميحات المساعدة"
    ]
-  }
+  },
+  "previous": "السابق",
+  "next": "التالي",
+  "speed": "السرعة"
  },
  "zh-CN": {
   "play": "播放",
@@ -426,7 +462,10 @@
     "设置",
     "语言、大小单位和帮助提示"
    ]
-  }
+  },
+  "previous": "上一个",
+  "next": "下一个",
+  "speed": "速度"
  },
  "ja": {
   "play": "再生",
@@ -459,7 +498,10 @@
     "設定",
     "言語、サイズの単位、ヘルプヒント"
    ]
-  }
+  },
+  "previous": "前へ",
+  "next": "次へ",
+  "speed": "再生速度"
  },
  "ko": {
   "play": "재생",
@@ -492,6 +534,9 @@
     "설정",
     "언어, 크기 단위, 도움말 힌트"
    ]
-  }
+  },
+  "previous": "이전",
+  "next": "다음",
+  "speed": "속도"
  }
 }

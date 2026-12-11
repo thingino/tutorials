@@ -94,9 +94,16 @@ def build_set(name):
 
     on_disk = sorted(f[:-5] for f in os.listdir(os.path.join(here, "scenes")) if f.endswith(".json"))
     assert sorted(cfg["scenes"]) == on_disk, f"{name}/set.json lists {cfg['scenes']}, scenes/ has {on_disk}"
+    # Each scene's neighbours in the set, for the player's previous and next buttons.
+    order = cfg["scenes"]
+    titles = {sc: load(here, "scenes", sc + ".json")["title"] for sc in order}
     for sc in cfg["scenes"]:
         scene = load(here, "scenes", sc + ".json")
         scene["id"] = sc
+        at = order.index(sc)
+        for key, other in (("prev", order[at - 1] if at > 0 else None), ("next", order[at + 1] if at + 1 < len(order) else None)):
+            if other:
+                scene[key] = {"id": other, "href": other + ".html", "title": titles[other]}
         if cfg.get("subtitles"):                 # "on": the set's scenes start with subtitles on
             scene["subtitles"] = cfg["subtitles"]
         captions = [a["caption"] for st in scene["steps"] for a in st["actions"] if "caption" in a]

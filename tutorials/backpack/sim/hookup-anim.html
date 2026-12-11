@@ -342,7 +342,7 @@ window.run = (n, fromMs = 0, needMs = 0) => new Promise((done) => {
   let at = fromMs, last = performance.now();
   const tick = (now) => {
     if (id !== job) return done();
-    if (!paused) at += now - last;
+    if (!paused) at += (now - last) * (window.SIM_SPEED || 1);
     last = now;
     window.render(a + (b - a) * Math.min(1, at / len));
     if (at >= len) return done();

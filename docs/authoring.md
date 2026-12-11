@@ -1,8 +1,8 @@
 # Making a tutorial
 
 Every tutorial plays in one player, `lib/live.js`. The player owns everything around the
-frame: the caption, the subtitles, the bar, the language menu, the title card, and how all
-of it fits a screen. A tutorial only supplies what goes on inside the frame, as data and as
+frame: the caption, the subtitles, the bar (with its speed menu and the previous and next
+tutorial of the set), the language menu, the title card, and how all of it fits a screen. A tutorial only supplies what goes on inside the frame, as data and as
 pages. So a new tutorial looks and behaves like the others without trying, and a change to
 the layout is made once, in `lib/live.js`, for all of them.
 
@@ -64,6 +64,11 @@ page. The full list is at the top of `lib/live.js`.
 - **Real pages.** Where the real page of the thing being taught can run in a browser,
   show it. Load a stand-in ahead of its own script that answers its requests the way the
   device would (`tutorials/backpack/sim/backpack-shim.js`). A paused viewer can click around in it.
+- **Speed.** The viewer's speed runs the scene's clock, the narration and the drawn
+  animations (`SIM_SPEED`, below) faster together. A real app's page keeps its own pace; its
+  stand-in already makes slow things quick (`?speed=`).
+- **Previous and next.** The set's order in `set.json` gives each scene its neighbours: the
+  bar's ◀ and ▶, and the next tutorial offered when one ends. Nothing to add per scene.
 - **Seeking.** A seek reloads the step's page and runs its actions without waiting. A page
   that waits on its own (a stand-in, a fake terminal) must skip its waits while
   `window.SIM_FAST` is set.
@@ -154,6 +159,7 @@ as `../lib/motion.js`): sequences of what moves and when, which can start from a
 | `window.setPaused(p)` | Hold still while the viewer has paused |
 | `window.SEEKS = true` | Says `run` can start part-way |
 | `window.SIM_FAST` | Set by the player while seeking: land on the part's last frame at once |
+| `window.SIM_SPEED` | Set by the player: the viewer's speed (0.5 to 4). Multiply the time a part counts by it, and set a Motion sequence's `speed` to it |
 
 Lay it out for both shapes of frame, as `clip-anim.html` does: panels side by side above
 720 px wide and one at a time below. Use the player's font (`../lib/fonts/`). Draw no

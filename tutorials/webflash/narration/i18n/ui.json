@@ -34,7 +34,10 @@
     "On Windows",
     "the driver, installed once"
    ]
-  }
+  },
+  "previous": "Previous",
+  "next": "Next",
+  "speed": "Speed"
  },
  "es": {
   "play": "Reproducir",
@@ -71,7 +74,10 @@
     "En Windows",
     "el driver, instalado una sola vez"
    ]
-  }
+  },
+  "previous": "Anterior",
+  "next": "Siguiente",
+  "speed": "Velocidad"
  },
  "pt": {
   "play": "Reproduzir",
@@ -108,7 +114,10 @@
     "No Windows",
     "o driver, instalado uma vez"
    ]
-  }
+  },
+  "previous": "Anterior",
+  "next": "Próximo",
+  "speed": "Velocidade"
  },
  "it": {
   "play": "Riproduci",
@@ -145,7 +154,10 @@
     "Su Windows",
     "il driver, installato una volta"
    ]
-  }
+  },
+  "previous": "Precedente",
+  "next": "Successivo",
+  "speed": "Velocità"
  },
  "fr": {
   "play": "Lecture",
@@ -182,7 +194,10 @@
     "Sous Windows",
     "le driver, installé une seule fois"
    ]
-  }
+  },
+  "previous": "Précédent",
+  "next": "Suivant",
+  "speed": "Vitesse"
  },
  "de": {
   "play": "Abspielen",
@@ -219,7 +234,10 @@
     "Unter Windows",
     "der Treiber, einmal installiert"
    ]
-  }
+  },
+  "previous": "Zurück",
+  "next": "Weiter",
+  "speed": "Tempo"
  },
  "nl": {
   "play": "Afspelen",
@@ -256,7 +274,10 @@
     "Op Windows",
     "de driver, één keer geïnstalleerd"
    ]
-  }
+  },
+  "previous": "Vorige",
+  "next": "Volgende",
+  "speed": "Snelheid"
  },
  "pl": {
   "play": "Odtwórz",
@@ -293,7 +314,10 @@
     "W Windows",
     "sterownik, instalowany raz"
    ]
-  }
+  },
+  "previous": "Poprzedni",
+  "next": "Następny",
+  "speed": "Szybkość"
  },
  "ru": {
   "play": "Пуск",
@@ -330,7 +354,10 @@
     "В Windows",
     "драйвер, устанавливаемый один раз"
    ]
-  }
+  },
+  "previous": "Назад",
+  "next": "Далее",
+  "speed": "Скорость"
  },
  "uk": {
   "play": "Грати",
@@ -367,7 +394,10 @@
     "У Windows",
     "драйвер, який встановлюється один раз"
    ]
-  }
+  },
+  "previous": "Назад",
+  "next": "Далі",
+  "speed": "Швидкість"
  },
  "tr": {
   "play": "Oynat",
@@ -404,7 +434,10 @@
     "Windows’ta",
     "sürücü, bir kez kurulur"
    ]
-  }
+  },
+  "previous": "Önceki",
+  "next": "Sonraki",
+  "speed": "Hız"
  },
  "ar": {
   "play": "تشغيل",
@@ -441,7 +474,10 @@
     "على Windows",
     "برنامج التشغيل، يُثبَّت مرة واحدة"
    ]
-  }
+  },
+  "previous": "السابق",
+  "next": "التالي",
+  "speed": "السرعة"
  },
  "zh-CN": {
   "play": "播放",
@@ -478,7 +514,10 @@
     "在 Windows 上",
     "驱动，只需安装一次"
    ]
-  }
+  },
+  "previous": "上一个",
+  "next": "下一个",
+  "speed": "速度"
  },
  "ja": {
   "play": "再生",
@@ -515,7 +554,10 @@
     "Windows の場合",
     "ドライバーは一度だけインストール"
    ]
-  }
+  },
+  "previous": "前へ",
+  "next": "次へ",
+  "speed": "再生速度"
  },
  "ko": {
   "play": "재생",
@@ -552,6 +594,9 @@
     "Windows에서",
     "드라이버는 한 번만 설치"
    ]
-  }
+  },
+  "previous": "이전",
+  "next": "다음",
+  "speed": "속도"
  }
 }

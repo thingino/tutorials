@@ -103,7 +103,7 @@ for (const scene of scenes) {
   console.log(`\n${scene.id}: layout`);
   for (const win of WINDOWS) {
     const { ctx, page } = await open(scene, win);
-    await page.click('.bar button');
+    await page.click('.bar button.play');
     await page.waitForTimeout(3500);
     const m = await measure(page);
     const small = (win.frame.h && m.h < win.frame.h * m.vh) || (win.frame.w && m.w < win.frame.w * m.vw);
@@ -113,7 +113,7 @@ for (const scene of scenes) {
     else pass(tag);
     await page.screenshot({ path: path.join(OUT, `${scene.id.replace('/', '-')}-${win.name}.png`) });
     if (scene.def.i18n) {
-      await page.selectOption('.bar select', 'en');
+      await page.selectOption('.bar select.lang', 'en');
       await page.waitForTimeout(400);
       const s = await measure(page);
       if (s.scrolls) fail(`${scene.id} ${win.name}: the page scrolls with subtitles on`);
@@ -127,11 +127,11 @@ for (const scene of scenes) {
 for (const scene of scenes.filter((s) => s.def.i18n)) {
   console.log(`\n${scene.id}: languages`);
   const { ctx, page } = await open(scene, WINDOWS[1]);
-  await page.click('.bar button');
+  await page.click('.bar button.play');
   await page.waitForFunction(() => document.querySelector('.says b').textContent !== '', null, { timeout: 15000 }).catch(() => {});
   const bad = [];
   for (const [code, t] of Object.entries(scene.def.i18n.text)) {
-    await page.selectOption('.bar select', code);
+    await page.selectOption('.bar select.lang', code);
     await page.waitForTimeout(150);
     const got = await page.evaluate(() => ({ cap: document.querySelector('.says h2').textContent, n: +document.querySelector('.says b').textContent,
       title: document.querySelector('.card h1').textContent, dir: document.querySelector('.says').dir, lang: document.documentElement.lang }));
@@ -156,7 +156,7 @@ if (!quick) {
     // In a French browser: a framed page that follows the browser's language must not
     // leave the scene looking for English labels it no longer shows.
     const { ctx, page } = await open(scene, { ...WINDOWS[1], locale: 'fr-FR' }, true);
-    await page.click('.bar button');
+    await page.click('.bar button.play');
     const total = await page.evaluate(() => LIVE_STATE().total);
     const t0 = Date.now();
     let ended = false;

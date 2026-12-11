@@ -337,8 +337,10 @@ window.run = (n, from = 0) => new Promise((done) => {
   // Our own count of the time played, which is what ends the part.
   let acc = from, last = performance.now();
   (function frame() {
-    const now = performance.now();
-    if (!paused) acc += now - last;
+    const now = performance.now(), speed = window.SIM_SPEED || 1;
+    // The player's speed: Motion's clock and ours together.
+    if (q.speed !== speed) q.speed = speed;
+    if (!paused) acc += (now - last) * speed;
     last = now;
     const shot = SHOTS[n].filter(([at]) => acc >= at || window.SIM_FAST).at(-1)[1];
     if (document.body.dataset.shot !== shot) document.body.dataset.shot = shot;

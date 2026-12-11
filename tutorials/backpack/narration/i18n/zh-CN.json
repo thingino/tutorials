@@ -38,8 +38,12 @@
  "setup": {
   "captions": [
    [
+    "把板子接到电脑上。",
+    "用 USB 线连接电脑和板子上标着“USB”的端口。"
+   ],
+   [
     "只需在浏览器里安装一次。",
-    "把 backpack 插到电脑上。在 Chrome 或 Edge 中打开 Adafruit WebSerial ESPTool，点击“Connect”，选择它的端口。"
+    "在 Chrome 或 Edge 中打开 Adafruit WebSerial ESPTool，点击“Connect”，选择它的端口。"
    ],
    [
     "选好镜像，点击“Program”。",
@@ -59,7 +63,8 @@
    ]
   ],
   "lines": [
-   "新的 backpack 需要先装一次固件，在浏览器里就能完成。用 USB 线把板子接到电脑上。在 Chrome 或 Edge 中打开 Adafruit WebSerial ESPTool，点击“Connect”，然后在列表里选择板子的端口。",
+   "新的 backpack 需要先装一次固件，在浏览器里就能完成。首先，用 USB 线把板子接到电脑上，插在标着 USB 的端口。",
+   "然后在 Chrome 或 Edge 中打开 Adafruit WebSerial ESPTool，点击“Connect”，在列表里选择板子的端口。",
    "接着选择你从发布页面下载的固件镜像，要和你板子的芯片对应。偏移量保持为零，点击“Program”。只需几秒钟。完成后，按一下板子上的复位键。这一步只做一次，以后的更新都通过 Wi-Fi 进行。",
    "还没有保存网络的 backpack 会自己开一个 Wi-Fi，名字是 THINGINO-BACKPACK-，后面跟四个字符。用手机或笔记本连上它。",
    "设置页面会自动打开。从列表里选你家的网络，输入密码，然后点“Save and restart”。backpack 会重启并加入你的网络。",

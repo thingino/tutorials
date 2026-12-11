@@ -4,12 +4,34 @@
   "sub": "from a new board to its page on your network",
   "steps": [
     {
+      "src": "sim/plug-anim.html",
+      "actions": [
+        {
+          "caption": [
+            "Plug the board into your computer.",
+            "A USB cable from the computer to the board’s port marked USB."
+          ]
+        },
+        {
+          "wait": 400
+        },
+        {
+          "call": "run",
+          "arg": 0,
+          "est": 5500
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
       "src": "sim/espflash/index.html",
       "actions": [
         {
           "caption": [
             "Install it once, from the browser.",
-            "Plug the backpack into a computer. In Chrome or Edge, open Adafruit’s WebSerial ESPTool, click Connect and pick its port."
+            "In Chrome or Edge, open Adafruit’s WebSerial ESPTool, click Connect and pick its port."
           ]
         },
         {

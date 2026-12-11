@@ -38,8 +38,12 @@
  "setup": {
   "captions": [
    [
+    "Sluit het bordje aan op je computer.",
+    "Een USB-kabel van de computer naar de poort van het bordje met het opschrift “USB”."
+   ],
+   [
     "Eén keer installeren, vanuit de browser.",
-    "Sluit de backpack aan op een computer. Open in Chrome of Edge de Adafruit WebSerial ESPTool, klik op “Connect” en kies de poort."
+    "Open in Chrome of Edge de Adafruit WebSerial ESPTool, klik op “Connect” en kies de poort."
    ],
    [
     "Kies de image en klik op Program.",
@@ -59,7 +63,8 @@
    ]
   ],
   "lines": [
-   "Op een nieuwe backpack moet één keer de firmware worden geïnstalleerd, en dat kan vanuit je browser. Sluit het bordje met een USB-kabel aan op je computer. Open in Chrome of Edge de Adafruit WebSerial ESPTool, klik op Connect en kies de poort van het bordje uit de lijst.",
+   "Op een nieuwe backpack moet één keer de firmware worden geïnstalleerd, en dat kan vanuit je browser. Sluit eerst het bordje met een USB-kabel aan op je computer, op de poort met het opschrift USB.",
+   "Open daarna in Chrome of Edge de Adafruit WebSerial ESPTool, klik op Connect en kies de poort van het bordje uit de lijst.",
    "Kies nu de firmware-image die je van de releases-pagina hebt gehaald, die bij de chip van je bordje past. Laat de offset op nul staan en klik op Program. Dat duurt een paar seconden. Als het klaar is, druk je op de resetknop van het bordje. Dit doe je maar één keer: latere updates gaan via Wi-Fi.",
    "Een backpack zonder opgeslagen netwerk start zijn eigen Wi-Fi, met de naam THINGINO-BACKPACK- gevolgd door vier tekens. Maak er verbinding mee met je telefoon of laptop.",
    "De instelpagina opent vanzelf. Kies je thuisnetwerk uit de lijst, typ de wachtwoordzin en tik op Save and restart. De backpack herstart en maakt verbinding met je netwerk.",

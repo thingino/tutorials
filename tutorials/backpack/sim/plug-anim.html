@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>plug</title>
+<style>
+  @font-face { font-family: Montserrat; font-weight: 400; src: url(../lib/fonts/montserrat-400.woff2) format("woff2"); }
+  @font-face { font-family: Montserrat; font-weight: 600; src: url(../lib/fonts/montserrat-600.woff2) format("woff2"); }
+  html, body { height: 100%; margin: 0; background: #0c0f0e; overflow: hidden; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  svg text { font-family: Montserrat, sans-serif; font-weight: 600; }
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ff5a5a" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a5a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- The computer. -->
+  <g id="laptop">
+    <rect x="140" y="130" width="640" height="420" rx="18" fill="#1b2120" stroke="#3a4a40" stroke-width="3"/>
+    <rect x="165" y="155" width="590" height="370" rx="6" fill="#0f1513"/>
+    <rect x="165" y="155" width="590" height="34" rx="6" fill="#1e2724"/>
+    <circle cx="186" cy="172" r="6" fill="#ff6b6b"/><circle cx="206" cy="172" r="6" fill="#e3b341"/><circle cx="226" cy="172" r="6" fill="#3fb950"/>
+    <rect x="250" y="163" width="300" height="18" rx="9" fill="#141b18"/>
+    <rect x="200" y="230" width="360" height="16" rx="8" fill="#1d2622"/>
+    <rect x="200" y="262" width="260" height="16" rx="8" fill="#1d2622"/>
+    <rect x="200" y="294" width="310" height="16" rx="8" fill="#1d2622"/>
+    <!-- What the computer shows once the board is in: a new device. -->
+    <g id="toast">
+      <rect x="455" y="420" width="280" height="84" rx="12" fill="#13201b" stroke="#199e70" stroke-width="3"/>
+      <g transform="translate(493 462)" fill="none" stroke="#5fd3a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 22V-22M0-22l-8 10M0-22l8 10M0 8l-16-10v-8M0 0l16-10v-10"/>
+        <circle cx="0" cy="26" r="5" fill="#5fd3a6"/><rect x="-21" y="-23" width="10" height="7"/><circle cx="16" cy="-24" r="5"/>
+      </g>
+      <rect x="530" y="444" width="170" height="14" rx="7" fill="#5fd3a6"/>
+      <rect x="530" y="468" width="120" height="12" rx="6" fill="#2f5a48"/>
+    </g>
+    <path d="M100 552H820L868 600H52Z" fill="#232b29" stroke="#3a4a40" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="410" y="556" width="100" height="8" rx="4" fill="#3a4a40"/>
+    <rect x="846" y="566" width="10" height="16" rx="3" fill="#0f1513" stroke="#5a6660" stroke-width="2"/>
+  </g>
+  <!-- The ESP32-S3 DevKitC, its two USB-C ports on the end that faces the computer. -->
+  <g id="board">
+    <rect x="1040" y="350" width="440" height="190" rx="10" fill="#1b2a1f" stroke="#2f4a35" stroke-width="3"/>
+    <g fill="#c9a227" id="headers"></g>
+    <rect x="1250" y="382" width="200" height="126" rx="6" fill="#9aa3a8" stroke="#6b7479" stroke-width="2"/>
+    <rect x="1420" y="382" width="30" height="126" fill="#2c3438"/>
+    <text x="1335" y="452" text-anchor="middle" font-size="19" fill="#3b4347">ESP32-S3</text>
+    <rect x="1020" y="383" width="34" height="34" rx="7" fill="#b8bec3" stroke="#7c8489" stroke-width="2"/>
+    <rect x="1020" y="460" width="34" height="34" rx="7" fill="#b8bec3" stroke="#7c8489" stroke-width="2"/>
+    <rect x="1024" y="395" width="6" height="10" rx="2" fill="#20262a"/>
+    <rect x="1024" y="472" width="6" height="10" rx="2" fill="#20262a"/>
+    <text x="1066" y="406" font-size="17" fill="#e8ece6">UART</text>
+    <text x="1066" y="483" font-size="17" fill="#e8ece6">USB</text>
+    <circle id="ring" cx="1037" cy="477" r="32" fill="none" stroke="#5fd3a6" stroke-width="4"/>
+    <circle id="halo" cx="1170" cy="444" r="34" fill="url(#glow)"/>
+    <rect x="1162" y="439" width="16" height="10" rx="2" fill="#4a1d1d"/>
+    <rect id="led" x="1162" y="439" width="16" height="10" rx="2" fill="#ff5a5a"/>
+  </g>
+  <!-- The cable, and its plug, which slides into the port marked USB. -->
+  <path id="cable" fill="none" stroke="#2b3236" stroke-width="12" stroke-linecap="round"/>
+  <g id="plug">
+    <rect x="0" y="-14" width="44" height="28" rx="8" fill="#2b3236" stroke="#4a5458" stroke-width="2"/>
+    <rect x="42" y="-8" width="28" height="16" rx="4" fill="#c9ced3"/>
+  </g>
+</svg>
+<script src="../lib/motion.js"></script>
+<script>
+// The board plugged into the computer: the cable comes out of the computer, the port marked
+// USB is shown, the plug goes into it, the board's LED comes on and the computer finds a new
+// device. One part: window.run(0, fromMs). The player sets window.SIM_FAST while seeking
+// (land on the last frame) and window.SIM_SPEED (play that much faster).
+const $ = (id) => document.getElementById(id);
+const art = $('art'), cable = $('cable'), plug = $('plug');
+for (let i = 0; i < 18; i++) {
+  for (const y of [366, 524]) {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    Object.entries({ cx: 1110 + i * 20, cy: y, r: 4.5 }).forEach(([k, v]) => c.setAttribute(k, v));
+    $('headers').append(c);
+  }
+}
+// Two arrangements: side by side in a wide frame, the computer above the board in a tall one.
+// The plug's tip seats 26 units into the port; it starts this far short of it.
+const SHORT = 70;
+let lay = null;
+function layout() {
+  const narrow = innerWidth / innerHeight < 1.1;
+  if (narrow) {
+    lay = { vb: '0 60 900 1120', laptop: 'translate(20 60)', board: 'translate(-790 560)', sx: 880, sy: 636, px: 1020 - 790, py: 477 + 560, mid: [560, 790] };
+  } else {
+    lay = { vb: '0 0 1600 900', laptop: '', board: '', sx: 860, sy: 574, px: 1020, py: 477, mid: null };
+  }
+  art.setAttribute('viewBox', lay.vb);
+  $('laptop').setAttribute('transform', lay.laptop);
+  $('board').setAttribute('transform', lay.board);
+  place();
+}
+const into = Motion.motionValue(0);
+function place() {
+  const seat = lay.px - 44, x = seat - SHORT * (1 - into.get()), y = lay.py;
+  plug.setAttribute('transform', `translate(${x} ${y})`);
+  const { sx, sy, mid } = lay;
+  cable.setAttribute('d', mid
+    ? `M${sx} ${sy}C${sx + 15} ${sy + 70} ${sx - 20} ${mid[1]} ${mid[0]} ${mid[1]}S${x - 110} ${y} ${x} ${y}`
+    : `M${sx} ${sy}C${sx + 60} ${sy} ${x - 70} ${y} ${x} ${y}`);
+}
+into.on('change', place);
+addEventListener('resize', layout);
+layout();
+
+for (const g of [plug, $('toast'), $('ring'), $('halo'), $('led')]) g.style.opacity = 0;
+const seq = Motion.animate([
+  [cable, { pathLength: [0, 1] }, { duration: 1.3, at: 0.4, ease: 'easeInOut' }],
+  [plug, { opacity: [0, 1] }, { duration: 0.3, at: 1.5 }],
+  [$('ring'), { opacity: [0, 1, 0.3, 1, 0] }, { duration: 1.4, at: 1.7 }],
+  [into, 1, { duration: 0.8, at: 2.6, ease: 'easeInOut' }],
+  [$('led'), { opacity: [0, 1] }, { duration: 0.2, at: 3.4 }],
+  [$('halo'), { opacity: [0, 1] }, { duration: 0.4, at: 3.4 }],
+  [$('toast'), { opacity: [0, 1] }, { duration: 0.5, at: 4.0 }],
+  [Motion.motionValue(0), 1, { duration: 5.5, at: 0 }],
+]);
+seq.pause(); seq.time = 0;
+
+window.SEEKS = true;
+window.LENGTHS = [Math.ceil(seq.duration * 1000)];
+let paused = false;
+window.setPaused = (p) => { paused = p; if (p) seq.pause(); };
+window.run = (n, from = 0) => new Promise((done) => {
+  const ms = seq.duration * 1000;
+  seq.time = Math.min(from, ms) / 1000;
+  // Our own count of the time played, which is what ends the part; Motion keeps pace.
+  let acc = from, last = performance.now();
+  (function frame() {
+    const now = performance.now(), speed = window.SIM_SPEED || 1;
+    if (!paused && !window.SIM_FAST) acc += (now - last) * speed;
+    last = now;
+    if (window.SIM_FAST) acc = ms;
+    seq.time = Math.min(acc, ms) / 1000;
+    if (acc < ms) return requestAnimationFrame(frame);
+    seq.time = seq.duration;
+    done();
+  })();
+});
+</script>
+</body>
+</html>

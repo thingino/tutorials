@@ -38,8 +38,12 @@
  "setup": {
   "captions": [
    [
+    "Branchez la carte à votre ordinateur.",
+    "Un câble USB, de l’ordinateur au port de la carte marqué « USB »."
+   ],
+   [
     "Une seule installation, depuis le navigateur.",
-    "Branchez le backpack à un ordinateur. Dans Chrome ou Edge, ouvrez l’Adafruit WebSerial ESPTool, cliquez sur « Connect » et choisissez son port."
+    "Dans Chrome ou Edge, ouvrez l’Adafruit WebSerial ESPTool, cliquez sur « Connect » et choisissez son port."
    ],
    [
     "Choisissez l’image et cliquez sur Program.",
@@ -59,7 +63,8 @@
    ]
   ],
   "lines": [
-   "Un nouveau backpack a besoin que son firmware soit installé une fois, et vous pouvez le faire depuis votre navigateur. Branchez la carte à votre ordinateur avec un câble USB. Dans Chrome ou Edge, ouvrez l’Adafruit WebSerial ESPTool, cliquez sur Connect, et choisissez le port de la carte dans la liste.",
+   "Un nouveau backpack a besoin que son firmware soit installé une fois, et vous pouvez le faire depuis votre navigateur. D’abord, branchez la carte à votre ordinateur avec un câble USB, sur le port marqué USB.",
+   "Ensuite, dans Chrome ou Edge, ouvrez l’Adafruit WebSerial ESPTool, cliquez sur Connect, et choisissez le port de la carte dans la liste.",
    "Choisissez maintenant l’image du firmware téléchargée depuis la page des versions, celle qui correspond à la puce de votre carte. Laissez l’offset à zéro et cliquez sur Program. Cela prend quelques secondes. Quand c’est fini, appuyez sur le bouton reset de la carte. Vous ne le faites qu’une fois : les mises à jour suivantes passent par Wi-Fi.",
    "Un backpack sans réseau enregistré crée son propre Wi-Fi, nommé THINGINO-BACKPACK-, suivi de quatre caractères. Rejoignez-le depuis votre téléphone ou votre portable.",
    "La page de configuration s’ouvre toute seule. Choisissez votre réseau domestique dans la liste, saisissez sa phrase secrète, puis touchez Save and restart. Le backpack redémarre et rejoint votre réseau.",

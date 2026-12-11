@@ -38,8 +38,12 @@
  "setup": {
   "captions": [
    [
+    "Kartı bilgisayara tak.",
+    "Bilgisayardan kartın üzerinde USB yazan portuna bir USB kablosu."
+   ],
+   [
     "Bir kez kur, tarayıcıdan.",
-    "Backpack'i bilgisayara tak. Chrome veya Edge'de Adafruit WebSerial ESPTool'u aç, \"Connect\"e tıkla ve portunu seç."
+    "Chrome veya Edge'de Adafruit WebSerial ESPTool'u aç, \"Connect\"e tıkla ve portunu seç."
    ],
    [
     "İmajı seç ve \"Program\"a tıkla.",
@@ -59,7 +63,8 @@
    ]
   ],
   "lines": [
-   "Yeni bir backpack'e firmware'i bir kez kurman gerekir, bunu tarayıcıdan yapabilirsin. Kartı USB kablosuyla bilgisayara tak. Chrome veya Edge'de Adafruit WebSerial ESPTool'u aç, \"Connect\"e tıkla ve listeden kartın portunu seç.",
+   "Yeni bir backpack'e firmware'i bir kez kurman gerekir, bunu tarayıcıdan yapabilirsin. Önce kartı USB kablosuyla bilgisayara, üzerinde USB yazan porta tak.",
+   "Sonra Chrome veya Edge'de Adafruit WebSerial ESPTool'u aç, \"Connect\"e tıkla ve listeden kartın portunu seç.",
    "Şimdi sürümler sayfasından indirdiğin, kartının çipine uyan firmware imajını seç. Offset'i sıfır bırak ve \"Program\"a tıkla. Birkaç saniye sürer. Bitince kartın üzerindeki reset düğmesine bas. Bunu yalnızca bir kez yaparsın: sonraki güncellemeler Wi-Fi üzerinden gelir.",
    "Kayıtlı ağı olmayan bir backpack kendi Wi-Fi ağını açar. Adı THINGINO-BACKPACK- ve ardından dört karakterdir. Telefonundan veya dizüstünden bağlan.",
    "Kurulum sayfası kendiliğinden açılır. Listeden ev ağını seç, parolasını yaz ve \"Save and restart\"a dokun. Backpack yeniden başlar ve ağına bağlanır.",

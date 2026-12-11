@@ -38,8 +38,12 @@
  "setup": {
   "captions": [
    [
+    "Schließe die Platine an den Computer an.",
+    "Ein USB-Kabel vom Computer an den Port der Platine mit der Aufschrift „USB“."
+   ],
+   [
     "Einmal installieren, direkt im Browser.",
-    "Schließe den Backpack an einen Computer an. Öffne in Chrome oder Edge das Adafruit WebSerial ESPTool, klicke auf „Connect“ und wähle den Port."
+    "Öffne in Chrome oder Edge das Adafruit WebSerial ESPTool, klicke auf „Connect“ und wähle den Port."
    ],
    [
     "Image wählen und auf Program klicken.",
@@ -59,7 +63,8 @@
    ]
   ],
   "lines": [
-   "Auf einem neuen Backpack muss einmal die Firmware installiert werden, und das geht direkt im Browser. Schließe die Platine mit einem USB-Kabel an deinen Computer an. Öffne in Chrome oder Edge das Adafruit WebSerial ESPTool, klicke auf Connect und wähle den Port der Platine aus der Liste.",
+   "Auf einem neuen Backpack muss einmal die Firmware installiert werden, und das geht direkt im Browser. Schließe die Platine zuerst mit einem USB-Kabel an deinen Computer an, an den Port mit der Aufschrift USB.",
+   "Öffne dann in Chrome oder Edge das Adafruit WebSerial ESPTool, klicke auf Connect und wähle den Port der Platine aus der Liste.",
    "Wähle jetzt das Firmware-Image, das du von der Releases-Seite geladen hast, passend zum Chip deiner Platine. Lass den Offset auf null und klicke auf Program. Das dauert ein paar Sekunden. Wenn es fertig ist, drücke den Reset-Taster auf der Platine. Das machst du nur einmal: Spätere Updates laufen per Wi-Fi.",
    "Ein Backpack ohne gespeichertes Netzwerk startet sein eigenes Wi-Fi mit dem Namen THINGINO-BACKPACK- und vier weiteren Zeichen. Tritt ihm mit Handy oder Laptop bei.",
    "Die Einrichtungsseite öffnet sich von selbst. Wähle dein Heimnetzwerk aus der Liste, gib die Passphrase ein und tippe auf Save and restart. Der Backpack startet neu und tritt deinem Netzwerk bei.",

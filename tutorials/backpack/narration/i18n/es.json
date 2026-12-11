@@ -38,8 +38,12 @@
  "setup": {
   "captions": [
    [
+    "Conecta la placa al computador.",
+    "Un cable USB del computador al puerto de la placa marcado USB."
+   ],
+   [
     "Se instala una sola vez, desde el navegador.",
-    "Conecta el backpack a un computador. En Chrome o Edge, abre Adafruit WebSerial ESPTool, haz clic en Connect y elige su puerto."
+    "En Chrome o Edge, abre Adafruit WebSerial ESPTool, haz clic en Connect y elige su puerto."
    ],
    [
     "Elige la imagen y haz clic en Program.",
@@ -59,7 +63,8 @@
    ]
   ],
   "lines": [
-   "Un backpack nuevo necesita que le instales el firmware una sola vez, y puedes hacerlo desde el navegador. Conecta la placa al computador con un cable USB. En Chrome o Edge, abre Adafruit WebSerial ESPTool, haz clic en Connect y elige el puerto de la placa en la lista.",
+   "Un backpack nuevo necesita que le instales el firmware una sola vez, y puedes hacerlo desde el navegador. Primero, conecta la placa al computador con un cable USB, en el puerto marcado USB.",
+   "Luego, en Chrome o Edge, abre Adafruit WebSerial ESPTool, haz clic en Connect y elige el puerto de la placa en la lista.",
    "Ahora elige la imagen de firmware que descargaste de la página de releases, la que corresponde al chip de tu placa. Deja el offset en cero y haz clic en Program. Tarda unos segundos. Cuando termine, pulsa el botón de reset de la placa. Esto se hace una sola vez: las siguientes actualizaciones van por Wi-Fi.",
    "Un backpack sin ninguna red guardada crea su propia red Wi-Fi, llamada THINGINO-BACKPACK- seguido de cuatro caracteres. Únete desde tu móvil o tu portátil.",
    "La página de configuración se abre sola. Elige tu red doméstica en la lista, escribe su contraseña y toca Save and restart. El backpack se reinicia y se une a tu red.",
